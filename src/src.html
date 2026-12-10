@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zajcobraní</title>
-<meta name="claude:search" content="Karetní hra Zajcobraní hratelná v prohlížeči: v noční mýtině sedí v kruhu ručně kreslení zajíci a uprostřed leží dobírací a odhazovací balíček. Hraješ karty PRAVÁ, LEVÁ, DOMU, STROM, ČUMÍ, ŤAPŤAP a ZÁDA proti 1 až 4 počítačovým zajícům a snižuješ jim MAX karet. Podobné hrám typu Uno nebo Exploding Kittens, s nastavitelným balíčkem a tabulkou simulací.">
+<meta name="claude:search" content="Karetní hra Zajcobraní hratelná v prohlížeči: v noční 3D mýtině sedí v kruhu ručně kreslení zajíci jako papírové vystřižené kulisy a uprostřed leží dobírací a odhazovací balíček. Hraješ karty PRAVÁ, LEVÁ, DOMU, STROM, ČUMÍ, ŤAPŤAP a ZÁDA proti 1 až 4 počítačovým zajícům a snižuješ jim MAX karet. Nastavitelný balíček, obtížnost, zvuky a tabulka simulací. Podobné hrám typu Uno nebo Exploding Kittens.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: hravá, trochu drzá hospodská hra, krátké věty, strojopis z tištěného návodu.
-   IDEA: noční mýtina; hráči sedí v kruhu a koukají na hromádky uprostřed, karty jsou tištěné černou tuší.
-   PICTURE: scéna z pohledu hráče: zajíci na elipse, balíčky ve světle uprostřed, stromy z tvých kreseb.
+   IDEA: papírové divadlo: ručně kreslené siluety zajíců a stromů stojí v hloubce noční mýtiny, karty jsou tištěné tuší.
+   PICTURE: 3D scéna z pohledu hráče: zajíci na elipse, balíčky ve světle uprostřed, mlha a světlušky; bez WebGL ploché 2D.
    COLOUR and TYPE: noc #07161a, mech #2a4a2c, papír #f4efdf, tuš #14130f, mrkev #ff8a3d jen pro zásah; Courier Prime a Work Sans.
    LAYOUT: scéna + ruka vlevo, deník vpravo (na mobilu v šuplíku), nastavení v okně, pod tím tabulka simulací. */
 :root{--i-cumi:url(__CUMI__);--i-domu:url(__DOMU__);--i-taptap:url(__TAPTAP__);--i-leva:url(__LEVA__);--i-prava:url(__PRAVA__);--i-strom:url(__STROM__);--i-zada:url(__ZADA__);
@@ -32,50 +32,62 @@ button.pri{background:var(--paper);color:var(--ink)}
 .bar h1{font-size:24px;flex:1}
 .bar button{min-height:44px;padding:6px 14px}
 #bLog{display:none}
+.bar button[aria-pressed=false]{text-decoration:line-through;opacity:.7}
 @media(max-width:1000px){#bLog{display:block}}
+@media(max-width:480px){.bar{gap:6px;padding:8px 10px}.bar h1{font-size:19px}.bar button{padding:6px 9px;font-size:14px}}
 </style>
-<header class="bar"><h1>Zajcobraní</h1><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
+<header class="bar"><h1>Zajcobraní</h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
 
 <style>
 .game{display:grid;grid-template-columns:minmax(0,1fr) 280px;min-height:calc(100svh - 56px)}
 .col{display:flex;flex-direction:column;min-height:0}
-.stage{position:relative;flex:1;min-height:430px;overflow:hidden;background:linear-gradient(180deg,#07161a 0,#0d2724 26%,#15362a 27%,#10281f 100%)}
+.stage{position:relative;flex:1;min-height:430px;overflow:hidden;background:linear-gradient(180deg,#07161a 0,#0d2724 26%,#15362a 27%,#10281f 100%);touch-action:pan-y}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:none}
+.stage.gl{background:linear-gradient(180deg,#05110f 0,#0d2724 46%,#0d2724 100%)}
+.stage.gl #gl{display:block}
+.stage.gl .forest,.stage.gl .fire,.stage.gl .clear,.stage.gl .ring,.stage.gl .piles2d,.stage.gl .rb{display:none}
 .forest i{position:absolute;aspect-ratio:250/350;transform:translate(-50%,-100%)}
 .clear{position:absolute;left:5%;top:15%;width:90%;height:76%;border-radius:50%;background:radial-gradient(ellipse at 50% 52%,rgba(255,206,130,.22) 0,rgba(255,206,130,0) 42%),radial-gradient(ellipse,#3d6138 0,#2c502d 58%,#1d3d29 72%,rgba(29,61,41,0) 74%)}
 .ring,.beam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .ring ellipse{fill:none;stroke:rgba(244,239,223,.38);stroke-width:2;stroke-dasharray:4 10;vector-effect:non-scaling-stroke;animation:flow 2.2s linear infinite}
 .ring.ccw ellipse{animation-name:flowr}
 @keyframes flow{to{stroke-dashoffset:-28}}@keyframes flowr{to{stroke-dashoffset:28}}
-.beam line{stroke:var(--acc);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 9;vector-effect:non-scaling-stroke;animation:flow .5s linear infinite}
+.beam{z-index:3}.beam line{stroke:var(--acc);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 9;vector-effect:non-scaling-stroke;animation:flow .5s linear infinite}
 .fire i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px 2px #ffd36b;animation:fly 7s ease-in-out infinite alternate}
 @keyframes fly{to{transform:translate(26px,-34px);opacity:.2}}
 .seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;animation:in .6s both;animation-delay:var(--d)}
 @keyframes in{from{opacity:0;transform:translate(-50%,-30%)}}
+.stage.gl .seat{transform:translate(-50%,0);animation:none;z-index:2}
 .rb{position:relative;width:calc(clamp(62px,10vw,92px)*var(--s));aspect-ratio:250/350;color:#f4efdf;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));transform:rotate(var(--t))}
 .rb .fig{position:absolute;inset:0}
 .rb .home{position:absolute;left:50%;bottom:-6%;width:62%;aspect-ratio:250/350;transform:translateX(-50%);color:var(--acc)}
 .rb .tr{position:absolute;right:-26%;top:8%;width:46%;aspect-ratio:250/350;color:var(--mint)}
 .seat.cur .rb{filter:drop-shadow(0 0 14px #ffc27a) drop-shadow(0 4px 6px rgba(0,0,0,.55));animation:bob 1s ease-in-out infinite alternate}
 @keyframes bob{to{transform:rotate(var(--t)) translateY(-6px)}}
-.seat.out{opacity:.28;filter:grayscale(1)}
+.seat.out{opacity:.35;filter:grayscale(1)}
 .seat.shake .rb{animation:shake .5s}.seat.hop .rb{animation:hop .5s}.seat.stare .rb{animation:stare .6s}
 @keyframes shake{20%,60%{transform:rotate(var(--t)) translateX(-8px)}40%,80%{transform:rotate(var(--t)) translateX(8px)}}
 @keyframes hop{50%{transform:rotate(var(--t)) translateY(-24px)}}
 @keyframes stare{40%{transform:rotate(var(--t)) scale(1.25)}}
-.plate{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 14px/1.1 "Courier Prime",monospace;background:rgba(5,15,16,.68);padding:4px 8px;border-radius:8px;white-space:nowrap}
+.plate{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 14px/1.1 "Courier Prime",monospace;background:rgba(5,15,16,.72);padding:4px 8px;border-radius:8px;white-space:nowrap}
 .seat.cur .plate{background:var(--paper);color:var(--ink)}
+.seat.tgt .plate{outline:3px solid var(--acc);outline-offset:2px;cursor:pointer;animation:pulse .7s ease-in-out infinite alternate}
+@keyframes pulse{to{outline-offset:5px}}
 .pp{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;max-width:112px}.pp s{width:8px;height:12px;border-radius:2px;background:var(--acc)}
 .hc{display:flex;align-items:center;gap:4px;font-size:13px}.mc{width:9px;height:12px;border:2px solid currentColor;border-radius:2px;display:inline-block}
-.piles{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
-.two{display:flex;gap:14px;align-items:center}
+.piles2d{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);display:flex;gap:14px;align-items:center}
 .pile{position:relative;width:clamp(64px,10vw,92px);aspect-ratio:5/7;border-radius:8px}
 .cb{position:absolute;inset:0;border-radius:8px;background:#1f4a35;border:3px solid var(--paper);box-shadow:0 3px 0 #0a2016,3px 6px 0 #0a2016;display:grid;place-items:center;color:rgba(244,239,223,.32)}
 .cb .ic{width:70%;height:70%}
-.pile b{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font:700 13px "Courier Prime",monospace;background:rgba(5,15,16,.7);padding:1px 8px;border-radius:6px;white-space:nowrap}
+.pile b,.l3{font:700 13px "Courier Prime",monospace;background:rgba(5,15,16,.7);padding:1px 8px;border-radius:6px;white-space:nowrap}
+.pile b{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%)}
 .pile .empty{position:absolute;inset:0;border:3px dashed rgba(244,239,223,.45);border-radius:8px}
-.dirc{display:flex;align-items:center;gap:8px;margin-top:20px;background:rgba(5,15,16,.7);padding:4px 12px;border-radius:20px;font:700 13px "Courier Prime",monospace;white-space:nowrap}
+.l3{position:absolute;display:none;transform:translate(-50%,0);pointer-events:none;z-index:2}
+.stage.gl .l3{display:block}
+#l3a{transform:translate(-100%,0)!important}#l3b{transform:none!important}
+.dirc{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(5,15,16,.75);padding:4px 12px;border-radius:20px;font:700 13px "Courier Prime",monospace;white-space:nowrap}
 .dirc .ic{width:20px;height:28px;color:var(--paper)}
-#fx{position:absolute;inset:0;pointer-events:none}
+#fx{position:absolute;inset:0;pointer-events:none;z-index:4}
 .fl{position:absolute;transform:translate(-50%,-50%);font:700 20px "Courier Prime",monospace;color:var(--acc);text-shadow:0 2px 0 #000;white-space:nowrap;animation:up 1.2s ease-out forwards}
 .fl.ok{color:var(--mint)}
 @keyframes up{to{transform:translate(-50%,-150%);opacity:0}}
@@ -83,12 +95,15 @@ button.pri{background:var(--paper);color:var(--ink)}
 <main class="game">
 <section class="col">
   <div class="stage" id="stage">
+    <canvas id="gl" aria-hidden="true"></canvas>
     <div class="forest" id="forest"></div><div class="fire" id="fire"></div>
     <div class="clear"></div>
     <svg class="ring" id="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="48" rx="37" ry="31"/></svg>
     <svg class="beam" id="beam" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
     <div id="seats"></div>
-    <div class="piles"><div class="two"><div class="pile" id="deck"></div><div class="pile" id="disc"></div></div><div class="dirc" id="dirc"></div></div>
+    <div class="piles2d"><div class="pile" id="deck"></div><div class="pile" id="disc"></div></div>
+    <span class="l3" id="l3a"></span><span class="l3" id="l3b"></span>
+    <div class="dirc" id="dirc"></div>
     <div id="fx"></div>
   </div>
   <style>
@@ -101,14 +116,14 @@ button.pri{background:var(--paper);color:var(--ink)}
   .card{flex:none;scroll-snap-align:center;width:clamp(108px,26vw,138px);display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px;text-align:left;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 #000;transition:transform .15s}
   .card h3{font-size:18px}.card .art{height:84px;width:100%;color:var(--ink)}
   .card p{margin:0;font-size:13px;line-height:1.3}
-  .card.can{cursor:pointer}.card.can:hover,.card.can:focus-visible{transform:translateY(-8px)}
+  .card.can{cursor:pointer;outline:2px solid transparent}.card.can:hover,.card.can:focus-visible{transform:translateY(-8px)}
   .card:disabled{cursor:default}
   .card.mini{position:absolute;inset:0;width:auto;padding:4px 5px;gap:0;box-shadow:2px 4px 0 #0a2016;animation:pop .35s ease-out}
   .card.mini h3{font-size:13px}.card.mini .art{height:auto;flex:1}
   @keyframes pop{from{transform:scale(1.3) rotate(-10deg)}}
   </style>
   <div class="dock">
-    <div class="prompt" id="prompt"></div>
+    <div class="prompt" id="prompt" role="status"></div>
     <div class="me" id="me"></div>
     <div class="hand" id="hand"></div>
   </div>
@@ -148,17 +163,20 @@ input[type=number]{width:74px}
     <li>Každý dostane 5 karet. Zahraješ libovolnou, pak ji odhodíš a dobereš novou.</li>
     <li>Hraje se po pravé nebo levé ruce podle karty PRAVÁ a LEVÁ.</li>
     <li>Kdo klesne na MAX 0, vypadává. Vyhrává poslední zajíc ve hře.</li>
+    <li>Při výběru cíle (ČUMÍ, ZÁDA) klikni na jmenovku zajíce, nebo na tlačítko v liště.</li>
   </ol>
   <h3>Nastavení hry</h3>
   <div class="opts">
     <label>Hráčů <select id="np"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
     <label>Balíček <select id="preset"><option value="rec">Doporučený (32)</option><option value="bonus">Doporučený + bonusové ZÁDA (33)</option><option value="base">Základní sada (31)</option><option value="own">Vlastní</option></select></label>
+    <label>Zajíci <select id="lvl"><option value="smart">Chytří</option><option value="easy">Nešikové</option></select></label>
+    <label>Tempo <select id="spd"><option value="slow">Pomalu</option><option value="norm" selected>Normálně</option><option value="fast">Rychle</option></select></label>
     <label><input type="checkbox" id="hc"> Začínající dostane jen 4 karty (doporučeno pro 3–5 hráčů)</label>
   </div>
   <h3>Karty a jejich počty v balíčku</h3>
   <ul class="cl" id="cl"></ul>
   <p class="warn" id="warn"></p>
-  <div class="btnrow"><button class="pri" id="start">Rozdat a hrát</button><button id="bBack" hidden>Zpět do hry</button><span id="sz"></span></div>
+  <div class="btnrow"><button class="pri" id="start">Rozdat a hrát</button><button id="bBack" hidden>Zpět do hry</button><span id="sz"></span><span id="stats"></span></div>
 </div></div>
 
 <style>
@@ -175,6 +193,7 @@ input[type=number]{width:74px}
   <div class="scroll"><table><thead><tr><th>Balíček</th><th>Karet</th><th>Kola 2 hr.</th><th>Kola 3 hr.</th><th>Kola 4 hr.</th><th>1. hráč 2/3/4</th><th>Prázdné tahy</th></tr></thead><tbody id="simt"></tbody></table></div>
 </section>
 
+<script src="vendor/three.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -186,29 +205,130 @@ $('simt').innerHTML=SIM.map(r=>`<tr${r[7]?' class="rec"':''}>${r.slice(0,7).map(
 const NAMES=['Ty','Ušák','Skokan','Bobek','Fousek'];
 const VAL={TAPTAP:6,CUMI:7,ZADA:7,DOMU:4,STROM:5,PRAVA:1,LEVA:1};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const SPD=()=>({slow:1.5,norm:1,fast:.45})[$('spd').value]||1;
+const wt=ms=>sleep(ms*SPD());
+const easy=()=>$('lvl').value==='easy';
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const ic=(k,cls='')=>`<i class="ic ${cls}" style="--m:var(--i-${k.toLowerCase()})"></i>`;
-let counts={...PRE.rec},G=null,waiter=null,gid=0,live=false;
+let counts={...PRE.rec},G=null,waiter=null,gid=0,live=false,mute=false;
 const total=()=>K.reduce((a,k)=>a+counts[k],0);
+try{mute=localStorage.getItem('zajc-mute')==='1'}catch(e){}
 
-// ---------- les
-{let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;let h='';
- const row=(n,y0,y1,w0,w1,col,op)=>{for(let i=0;i<n;i++){const w=w0+r()*(w1-w0);h+=`<i class="ic" style="--m:var(--i-strom);left:${(r()*104-2).toFixed(1)}%;top:${(y0+r()*(y1-y0)).toFixed(1)}%;width:${w.toFixed(1)}%;color:${col};opacity:${op}"></i>`}};
- row(16,22,30,4,7,'#0b2420',1);row(12,28,36,5,8,'#0f2f26',1);
- for(const x of [-1,5,95,101]){const w=15+r()*5;h+=`<i class="ic" style="--m:var(--i-strom);left:${x}%;top:${(88+r()*10).toFixed(0)}%;width:${w.toFixed(1)}%;color:#071a16"></i>`}
- for(const x of [11,89]){h+=`<i class="ic" style="--m:var(--i-strom);left:${x}%;top:48%;width:11%;color:#0a231d"></i>`}
- $('forest').innerHTML=h;
- $('fire').innerHTML=Array.from({length:12},()=>`<i style="left:${(10+r()*80).toFixed(0)}%;top:${(25+r()*60).toFixed(0)}%;animation-delay:${(-r()*7).toFixed(1)}s"></i>`).join('')}
+// ---------- zvuk
+let AC=null;
+function sfx(k){if(mute)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const P={play:[[520,.05,'square']],hit:[[200,.2,'sawtooth',80]],block:[[880,.08,'triangle'],[1180,.12,'triangle']],win:[[523,.12,'triangle'],[659,.12,'triangle'],[784,.3,'triangle']],lose:[[330,.16,'sine'],[247,.34,'sine']]}[k];let at=AC.currentTime;for(const[f,d,w,f2]of P){const o=AC.createOscillator(),g=AC.createGain();o.type=w;o.frequency.setValueAtTime(f,at);if(f2)o.frequency.exponentialRampToValueAtTime(f2,at+d);g.gain.setValueAtTime(.07,at);g.gain.exponentialRampToValueAtTime(.001,at+d);o.connect(g);g.connect(AC.destination);o.start(at);o.stop(at+d);at+=d*.9}}catch(e){}}
+function showSnd(){$('bSnd').textContent='Zvuk';$('bSnd').setAttribute('aria-pressed',!mute)}
+$('bSnd').addEventListener('click',()=>{mute=!mute;try{localStorage.setItem('zajc-mute',mute?'1':'0')}catch(e){}showSnd();sfx('play')});showSnd();
+
+// ---------- 3D scéna (papírové divadlo); bez WebGL zůstává 2D
+const S3=(()=>{
+ if(typeof THREE==='undefined')return null;const T=THREE;let rd;
+ try{rd=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true})}catch(e){return null}
+ const stage=$('stage'),sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,200),V=new T.Vector3();
+ sc.fog=new T.FogExp2(0x0d2724,.03);rd.setClearColor(0x000000,0);rd.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const KEYS=['cumi','domu','taptap','leva','prava','strom','zada'],IMG={},TEX={},FACE={};
+ let ready=false,W=1,H=1,Rx=4,Rz=4.3,camZ=10,time=0,phase=0,px=0,flights=[],anims={},rb=[],discTop=null,last=0;
+ let clearM,dk,dc,fm,rm,FP,RP,BACK;const FN=34,RN=60,seed=[];
+ const urlOf=k=>getComputedStyle(document.documentElement).getPropertyValue('--i-'+k).trim().slice(4,-1);
+ const spr=(k,w,h,col=0xffffff,cy=0)=>{const m=new T.SpriteMaterial({map:TEX[k],color:col,alphaTest:.3,transparent:true});const s=new T.Sprite(m);s.center.set(.5,cy);s.scale.set(w,h,1);return s};
+ const tint=(img,col)=>{const c=document.createElement('canvas');c.width=250;c.height=350;const x=c.getContext('2d');x.drawImage(img,0,0);x.globalCompositeOperation='source-in';x.fillStyle=col;x.fillRect(0,0,250,350);return c};
+ const rr=(x,a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()};
+ const mk=(w,h,fn)=>{const c=document.createElement('canvas');c.width=w;c.height=h;fn(c.getContext('2d'),w,h);return new T.CanvasTexture(c)};
+ const face=c=>FACE[c]||(FACE[c]=mk(256,358,(x,w,h)=>{rr(x,5,5,w-10,h-10,24);x.fillStyle='#f4efdf';x.fill();x.lineWidth=9;x.strokeStyle='#14130f';x.stroke();x.fillStyle='#14130f';x.font='700 40px "Courier Prime",monospace';x.fillText(DEF[c][0],22,64);x.drawImage(tint(IMG[c.toLowerCase()],'#14130f'),38,84,180,252)}));
+ const dotTex=col=>mk(64,64,(x)=>{const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,col);g.addColorStop(.35,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64)});
+ let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+
+ function init(){
+  KEYS.forEach(k=>{TEX[k]=new T.Texture(IMG[k]);TEX[k].needsUpdate=true});
+  const gnd=new T.Mesh(new T.PlaneGeometry(240,240),new T.MeshBasicMaterial({color:0x10281f}));gnd.rotation.x=-Math.PI/2;sc.add(gnd);
+  const ct=mk(512,512,(x)=>{let g=x.createRadialGradient(256,256,0,256,256,256);g.addColorStop(0,'#4d7a44');g.addColorStop(.55,'#2f5430');g.addColorStop(.82,'#1d3d29');g.addColorStop(1,'rgba(29,61,41,0)');x.fillStyle=g;x.fillRect(0,0,512,512);g=x.createRadialGradient(256,256,0,256,256,170);g.addColorStop(0,'rgba(255,214,140,.5)');g.addColorStop(1,'rgba(255,214,140,0)');x.fillStyle=g;x.fillRect(0,0,512,512)});
+  clearM=new T.Mesh(new T.CircleGeometry(1,64),new T.MeshBasicMaterial({map:ct,transparent:true,depthWrite:false}));clearM.rotation.x=-Math.PI/2;clearM.position.y=.01;sc.add(clearM);
+  for(let i=0;i<54;i++){const h=3.5+rn()*6,z=-Rz-3-rn()*34,x=(rn()-.5)*(Math.abs(z)+16)*1.5;const s=spr('strom',h*.714,h,new T.Color().setRGB(.04+rn()*.04,.16+rn()*.06,.13+rn()*.05),0);s.position.set(x,-.1,z);sc.add(s)}
+  for(const sg of[-1,1])for(let i=0;i<3;i++){const h=7+rn()*3,s=spr('strom',h*.714,h,0x071a16,0);s.position.set(sg*(7+i*3.2+rn()*2),-.1,-3+i*3.4);sc.add(s)}
+  FP=new Float32Array(FN*3);for(let i=0;i<FN;i++)seed.push([rn()*6.3,rn()*6.3,rn()*6.3,(rn()-.5)*2,rn()*3+.3,(rn()-.5)*2]);
+  const fg=new T.BufferGeometry();fg.setAttribute('position',new T.BufferAttribute(FP,3));
+  fm=new T.Points(fg,new T.PointsMaterial({size:.3,map:dotTex('#ffe3a0'),color:0xffffff,transparent:true,depthWrite:false,blending:T.AdditiveBlending,fog:false}));fm.frustumCulled=false;sc.add(fm);
+  RP=new Float32Array(RN*3);const rg=new T.BufferGeometry();rg.setAttribute('position',new T.BufferAttribute(RP,3));
+  rm=new T.Points(rg,new T.PointsMaterial({size:.2,map:dotTex('#f4efdf'),color:0xffffff,transparent:true,opacity:.55,depthWrite:false}));rm.frustumCulled=false;sc.add(rm);
+  BACK=mk(256,358,(x,w,h)=>{rr(x,5,5,w-10,h-10,24);x.fillStyle='#1f4a35';x.fill();x.lineWidth=10;x.strokeStyle='#f4efdf';x.stroke();x.globalAlpha=.4;x.drawImage(tint(IMG.cumi,'#f4efdf'),53,75,150,210)});
+  const side=new T.MeshBasicMaterial({color:0x143826}),mkp=()=>{const m=new T.Mesh(new T.BoxGeometry(1.5,2.1,.04),[side,side,side,side,new T.MeshBasicMaterial({color:0xffffff}),side]);m.position.y=1.05;const g=new T.Group();g.add(m);g.rotation.x=-.95;g.userData.m=m;sc.add(g);return g};
+  dk=mkp();dk.userData.m.material[4].map=BACK;dc=mkp();dc.rotation.z=.05;dk.position.set(-.95,0,1.7);dc.position.set(.95,0,1.7);
+  ready=true;stage.classList.add('gl');
+  const ro=new ResizeObserver(resize);ro.observe(stage);resize();game();
+  stage.addEventListener('pointermove',e=>{if(RM)return;const r=stage.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*2},{passive:true});
+  requestAnimationFrame(loop)}
+
+ function resize(){W=stage.clientWidth||1;H=stage.clientHeight||1;rd.setSize(W,H,false);cam.aspect=W/H;
+  const asp=W/H;Rx=T.MathUtils.clamp(asp*2.6,2.9,5.4);Rz=T.MathUtils.clamp(5.6-asp*.5,4.6,5.2);const rh=T.MathUtils.clamp(2.3+asp*.6,2.7,3.1);
+  const hf=2*Math.atan(Math.tan(cam.fov*Math.PI/360)*asp),zw=Math.max(Rz+3.4,(Rx+1.3)/Math.tan(hf/2)),tg=new T.Vector3(0,.5,-1);
+  const place=z=>{cam.clearViewOffset();cam.position.set(0,1+z*.82,z);cam.lookAt(tg);cam.updateProjectionMatrix();cam.updateMatrixWorld()};
+  const sy=(x,y,z)=>{V.set(x,y,z).project(cam);return(-V.y*.5+.5)*H};
+  let zv=zw;for(let i=0;i<6;i++){place(zv);zv*=(sy(0,0,Rz*.55)-sy(0,rh*1.05,-Rz))/(H*.84)}
+  const cz=Math.max(zw,zv);place(cz);camZ=cz;
+  const mid=(sy(0,0,Rz*.55)+sy(0,rh*1.05,-Rz))/2;cam.setViewOffset(W,H,0,mid-H*.5,W,H);cam.updateProjectionMatrix();clearM.scale.set(Rx*1.55,Rz*1.6,1);
+  rb.forEach(r=>{if(r){r.x=Rx*Math.sin(r.f);r.z=Rz*Math.cos(r.f);r.h=rh;r.w=rh*.714;r.sh.position.set(r.x,.03,r.z)}})}
+
+ function game(){if(!ready||!G)return;
+  rb.forEach(r=>{if(r){sc.remove(r.g);sc.remove(r.sh)}});rb=[];flights.forEach(f=>sc.remove(f.m));flights=[];anims={};discTop=null;
+  for(let i=1;i<G.n;i++){const f=i*2*Math.PI/G.n,h=3.1,w=h*.714,g=new T.Group();
+   const halo=spr('cumi',w*1.14,h*1.14,0xff9a45,.5);halo.material.depthWrite=false;halo.material.blending=T.AdditiveBlending;halo.material.rotation=Math.sin(f)*.12;halo.position.z=-.04;g.add(halo);
+   const body=spr('cumi',w,h,0xf4efdf,.5);body.material.rotation=Math.sin(f)*.12;g.add(body);
+   const home=spr('domu',1.1,1.55,0xff8a3d,0);home.position.set(0,0,.5);g.add(home);
+   const tree=spr('strom',1.1,1.55,0x9fe3b0,0);tree.position.set(1.1,.3,.2);g.add(tree);
+   const sh=new T.Mesh(new T.CircleGeometry(.9,24),new T.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.38,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.scale.set(1,.55,1);
+   sc.add(g);sc.add(sh);rb[i]={i,f,h,w,g,halo,body,home,tree,sh,x:0,z:0,el:$('s'+i)}}
+  resize();sync()}
+
+ function sync(){if(!ready||!G||!G.P)return;
+  rb.forEach(r=>{if(!r)return;const P=G.P[r.i];r.halo.visible=r.i===G.cur&&P.alive;r.body.material.color.set(P.alive?0xf4efdf:0x778077);r.body.material.opacity=P.alive?1:.3;r.home.visible=P.domu;r.tree.visible=P.tree});
+  const dl=Math.max(1,Math.ceil(G.deck.length/3));dk.visible=G.deck.length>0;dk.userData.m.scale.z=dl;dk.userData.m.position.z=-.02*dl;
+  if(!flights.length)discTop=G.last;dc.visible=!!discTop;
+  if(discTop){const m=dc.userData.m,dl2=Math.max(1,Math.ceil(G.disc.length/3));m.material[4].map=face(discTop);m.material[4].needsUpdate=true;m.scale.z=dl2;m.position.z=-.02*dl2}
+  $('l3a').innerHTML='<i class="mc"></i> '+G.deck.length;$('l3b').innerHTML='<i class="mc"></i> '+G.disc.length;$('l3a').title='Dobírací balíček';$('l3b').title='Odhazovací hromádka'}
+
+ function fly(p,c){if(!ready||!G)return;const m=new T.Mesh(new T.PlaneGeometry(1.5,2.1),new T.MeshBasicMaterial({map:face(c),side:T.DoubleSide,fog:false}));
+  const r=rb[p],from=r?new T.Vector3(r.x,1.8,r.z):new T.Vector3(0,2.2,cam.position.z-1.5),to=new T.Vector3(dc.position.x,1.1,dc.position.z+.3);
+  m.position.copy(from);sc.add(m);flights.push({m,from,to,t:0,dur:RM?.01:.55,rot:(Math.random()-.5)*1.4})}
+ const anim=(p,c)=>{if(ready)anims[p]={c,t:0}};
+ const pr=(x,y,z)=>{V.set(x,y,z).project(cam);return[(V.x*.5+.5)*W,(-V.y*.5+.5)*H]};
+
+ function loop(t){requestAnimationFrame(loop);if(document.hidden)return;const dt=Math.min((t-last)/1000,.1);last=t;time+=dt;
+  if(!RM){cam.position.x+=(px*1.1-cam.position.x)*Math.min(1,dt*3)}
+  cam.lookAt(cam.position.x*.3,.5,-1);
+  if(G&&!RM)phase+=(G.dir||1)*dt*.12;
+  for(let k=0;k<RN;k++){const a=k/RN*6.2832+phase;RP[k*3]=Rx*Math.sin(a);RP[k*3+1]=.05;RP[k*3+2]=Rz*Math.cos(a)}rm.geometry.attributes.position.needsUpdate=true;
+  for(let i=0;i<FN;i++){const s=seed[i],q=RM?0:time;FP[i*3]=s[3]*Rx*1.3+Math.sin(q*.6+s[0])*.9;FP[i*3+1]=s[4]+Math.sin(q*.9+s[1])*.4;FP[i*3+2]=s[5]*Rz*1.1+Math.cos(q*.5+s[2])*.9}fm.geometry.attributes.position.needsUpdate=true;
+  rb.forEach(r=>{if(!r||!G)return;const a=anims[r.i],cur=G.cur===r.i;let dx=0,dy=0,k=1;
+   if(a){a.t+=dt;const u=a.t/.55;if(u>=1)delete anims[r.i];else{if(a.c==='shake')dx=Math.sin(u*30)*.2*(1-u);if(a.c==='hop')dy=Math.sin(u*Math.PI)*1;if(a.c==='stare')k=1+.22*Math.sin(u*Math.PI)}}
+   if(cur&&!RM)dy+=Math.abs(Math.sin(time*4))*.14;
+   r.g.position.set(r.x+dx,dy,r.z);r.body.scale.set(r.w*k,r.h*k,1);r.body.position.y=r.h*k/2;r.halo.scale.set(r.w*k*1.14,r.h*k*1.14,1);r.halo.position.y=r.h*k/2;r.halo.material.opacity=cur?(.5+(RM?0:.2*Math.sin(time*5))):0;
+   const[fx0,fy0]=pr(r.x,0,r.z),[hx,hy]=pr(r.x,r.h*.6,r.z);
+   if(r.el){r.el.style.left=Math.max(52,Math.min(W-52,fx0))+'px';r.el.style.top=Math.min(H-58,fy0+2)+'px'}
+   if(G.pos)G.pos[r.i]={x:hx/W*100,y:hy/H*100}});
+  for(let k=flights.length-1;k>=0;k--){const f=flights[k];f.t+=dt/f.dur;const u=Math.min(f.t,1),e=u*u*(3-2*u);
+   f.m.position.lerpVectors(f.from,f.to,e);f.m.position.y+=Math.sin(u*Math.PI)*1.3;f.m.rotation.x=-.95*e;f.m.rotation.z=f.rot*(1-e);f.m.scale.setScalar(.75+.25*e);
+   if(u>=1){sc.remove(f.m);f.m.geometry.dispose();f.m.material.dispose();flights.splice(k,1);if(!flights.length)sync()}}
+  const a=pr(dk.position.x,0,dk.position.z+.5),b=pr(dc.position.x,0,dc.position.z+.5);
+  const mx=(a[0]+b[0])/2;$('l3a').style.left=mx-3+'px';$('l3a').style.top=a[1]+4+'px';$('l3b').style.left=mx+3+'px';$('l3b').style.top=b[1]+4+'px';
+  rd.render(sc,cam)}
+
+ Promise.all(KEYS.map(k=>new Promise((res,rej)=>{const i=new Image();i.onload=res;i.onerror=rej;i.src=urlOf(k);IMG[k]=i}))).then(init).catch(()=>{});
+ return{sync,game,fly,anim}
+})();
 
 // ---------- nastavení
 function renderCounts(){$('cl').innerHTML=K.map(k=>`<li>${ic(k)}<div><b>${DEF[k][0]}</b><span>${DEF[k][1]}</span></div><input type="number" min="0" max="20" value="${counts[k]}" data-k="${k}" aria-label="Počet karet ${DEF[k][0]}"></li>`).join('');$('sz').textContent=`Balíček: ${total()} karet`}
-function save(){try{localStorage.setItem('zajc',JSON.stringify({v:3,counts,np:$('np').value,preset:$('preset').value,hc:$('hc').checked}))}catch(e){}}
-try{const s=JSON.parse(localStorage.getItem('zajc')||'null');if(s&&s.v===3){counts=s.counts;$('np').value=s.np;$('preset').value=s.preset;$('hc').checked=s.hc}}catch(e){}
-renderCounts();
+function save(){try{localStorage.setItem('zajc',JSON.stringify({v:3,counts,np:$('np').value,preset:$('preset').value,hc:$('hc').checked,lvl:$('lvl').value,spd:$('spd').value}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('zajc')||'null');if(s&&s.v===3){counts=s.counts;$('np').value=s.np;$('preset').value=s.preset;$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
+function showStats(){try{const s=JSON.parse(localStorage.getItem('zajc-stats')||'{}');$('stats').textContent=s.g?`Odehráno ${s.g} her, vyhráno ${s.w||0}.`:''}catch(e){}}
+function addStat(win){try{const s=JSON.parse(localStorage.getItem('zajc-stats')||'{}');s.g=(s.g||0)+1;if(win)s.w=(s.w||0)+1;localStorage.setItem('zajc-stats',JSON.stringify(s))}catch(e){}showStats()}
+renderCounts();showStats();
 $('cl').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;counts[k]=Math.max(0,Math.min(20,+e.target.value||0));$('preset').value='own';$('sz').textContent=`Balíček: ${total()} karet`;save()});
 $('preset').addEventListener('change',e=>{if(PRE[e.target.value]){counts={...PRE[e.target.value]};renderCounts()}save()});
-$('np').addEventListener('change',save);$('hc').addEventListener('change',save);
+$('np').addEventListener('change',()=>{$('hc').checked=+$('np').value>=3;save()});
+['hc','lvl','spd'].forEach(id=>$(id).addEventListener('change',save));
 
 // ---------- pomocné
 function log(t,cls){G.log.unshift(`<p${cls?` class="${cls}"`:''}>${t}</p>`);G.log.length=Math.min(G.log.length,80)}
@@ -216,106 +336,120 @@ function draw(p){if(!G.deck.length){if(!G.disc.length)return;G.deck=shuffle(G.di
 function nxt(p,d=G.dir){let q=p;for(let i=0;i<G.n;i++){q=(q+d+G.n)%G.n;if(G.P[q].alive)return q}return p}
 const living=()=>G.P.filter(x=>x.alive).length;
 const nm=p=>G.P[p].name,to=p=>p?nm(p):'tebe';
-function discardCard(p,c){const h=G.P[p].hand;h.splice(h.indexOf(c),1);G.disc.push(c);G.last=c}
+function discardCard(p,c){const h=G.P[p].hand;h.splice(h.indexOf(c),1);S3&&S3.fly(p,c);sfx('play');G.disc.push(c);G.last=c}
 function eliminate(v){const P=G.P[v];P.alive=false;G.disc.push(...P.hand);P.hand=[];if(P.domu){G.disc.push('DOMU');P.domu=false}P.tree=false;log(v?`${nm(v)} je vyřazen!`:'Jsi vyřazen!','hit');fx(v,'VYŘAZEN')}
 const NS='http://www.w3.org/2000/svg';
-function fx(p,t,cls=''){const o=G.pos[p],e=document.createElement('div');e.className='fl '+cls;e.textContent=t;e.style.left=o.x+'%';e.style.top=o.y+'%';$('fx').append(e);setTimeout(()=>e.remove(),1300)}
-function beam(a,b){const A=G.pos[a],B=G.pos[b],l=document.createElementNS(NS,'line');l.setAttribute('x1',A.x);l.setAttribute('y1',A.y);l.setAttribute('x2',B.x);l.setAttribute('y2',B.y);$('beam').append(l);setTimeout(()=>l.remove(),700)}
-function anim(p,c){const e=$('s'+p);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),700)}
+function fx(p,t,cls=''){const o=G.pos[p];if(!o)return;const e=document.createElement('div');e.className='fl '+cls;e.textContent=t;e.style.left=o.x+'%';e.style.top=o.y+'%';$('fx').append(e);setTimeout(()=>e.remove(),1300)}
+function beam(a,b){const A=G.pos[a],B=G.pos[b];if(!A||!B)return;const l=document.createElementNS(NS,'line');l.setAttribute('x1',A.x);l.setAttribute('y1',A.y);l.setAttribute('x2',B.x);l.setAttribute('y2',B.y);$('beam').append(l);setTimeout(()=>l.remove(),700)}
+function anim(p,c){S3&&S3.anim(p,c);const e=$('s'+p);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),700)}
 
 // ---------- engine
-function ask(msg,opts){render(msg,opts);return new Promise(r=>waiter=r)}
+function answer(v){const w=waiter;waiter=null;if(G)G.tg=null;if(w)w(v)}
+function ask(msg,opts,seats){G.tg=seats||null;render(msg,opts);return new Promise(r=>waiter=r)}
 function pickCard(msg){render(msg,null,true);return new Promise(r=>waiter=r)}
-async function damage(v){const P=G.P[v];P.max--;fx(v,'MAX −1');anim(v,'shake');if(P.max<=0){eliminate(v);return}
-  let c;if(P.human){const i=await pickCard('Přišel jsi o 1 MAX. Vyber kartu, kterou odhodíš.');c=P.hand[i]}
+async function damage(v){const P=G.P[v];P.max--;sfx('hit');fx(v,'MAX −1');anim(v,'shake');if(P.max<=0){eliminate(v);return}
+  let c;if(P.human&&P.hand.length){const i=await pickCard('Přišel jsi o 1 MAX. Vyber kartu, kterou odhodíš.');c=P.hand[i]}
   else c=P.hand.slice().sort((a,b)=>VAL[a]-VAL[b])[0];
   if(c){discardCard(v,c);log(`${v?nm(v)+' odhazuje':'Odhazuješ'} ${DEF[c][0]}.`)}}
 async function hit(p,v){const P=G.P[v];
-  if(P.hand.includes('TAPTAP')){const use=P.human?(await ask(`${nm(p)} na tebe ČUMÍ! Uskočíš kartou ŤAPŤAP?`,['Uskočit','Nechat být']))===0:true;
-    if(use){discardCard(v,'TAPTAP');draw(v);log(`${v?nm(v)+' uskočil':'Uskočil jsi'} – ŤAPŤAP!`);fx(v,'ŤAPŤAP!','ok');anim(v,'hop');return}}
+  if(P.hand.includes('TAPTAP')){const use=P.human?(await ask(`${nm(p)} na tebe ČUMÍ! Uskočíš kartou ŤAPŤAP?`,['Uskočit','Nechat být']))===0:(easy()?Math.random()<.5:true);
+    if(use){discardCard(v,'TAPTAP');draw(v);sfx('block');log(`${v?nm(v)+' uskočil':'Uskočil jsi'} – ŤAPŤAP!`);fx(v,'ŤAPŤAP!','ok');anim(v,'hop');return}}
   log(`${nm(p)} → ČUMÍ na ${to(v)}: MAX −1.`,'hit');await damage(v)}
 function aiChoose(p){const h=G.P[p].hand,P=G.P[p];
+  if(easy())return rnd(h);
   if(h.includes('CUMI'))return'CUMI';if(h.includes('ZADA'))return'ZADA';
   if(h.includes('DOMU')&&(P.max<=2||!h.includes('TAPTAP'))&&Math.random()<.5)return'DOMU';
   if(h.filter(c=>c==='STROM').length>=2)return'STROM';
   const hp=h.includes('PRAVA'),hl=h.includes('LEVA');
   if(hp&&hl)return G.P[nxt(p,1)].max<=G.P[nxt(p,-1)].max?'PRAVA':'LEVA';
   if(hp)return'PRAVA';if(hl)return'LEVA';if(h.includes('STROM'))return'STROM';if(h.includes('DOMU'))return'DOMU';return h[0]}
-const weakest=t=>shuffle(t.slice()).sort((a,b)=>G.P[a].max-G.P[b].max)[0];
+const weakest=t=>easy()?rnd(t):shuffle(t.slice()).sort((a,b)=>G.P[a].max-G.P[b].max)[0];
 function strom(p){const q=nxt(p);if(q===p)return;if(G.P[q].domu){log(`STROM – ale ${nm(q)} je DOMA.`);return}G.P[q].tree=true;fx(q,'STROM');log(`${nm(p)} ${p?'hází':'hážeš'} STROM: ${q?nm(q)+' vynechá':'vynecháš'} tah, pokud ${q?'nezahraje':'nezahraješ'} STROM.`)}
 
 async function turn(p){const P=G.P[p];
   if(P.domu){P.domu=false;G.disc.push('DOMU');draw(p);log(p?`${nm(p)} vychází z DOMU.`:'Vycházíš z DOMU.')}
   if(P.tree){P.tree=false;
-    if(P.hand.includes('STROM')){const ans=P.human?(await ask('Padá na tebe STROM. Zahraješ svůj STROM dál?',['Zahrát STROM','Vynechat tah']))===0:true;
+    if(P.hand.includes('STROM')){const ans=P.human?(await ask('Padá na tebe STROM. Zahraješ svůj STROM dál?',['Zahrát STROM','Vynechat tah']))===0:(easy()?Math.random()<.5:true);
       if(ans){discardCard(p,'STROM');strom(p);draw(p);return}}
     log(p?`${nm(p)} vynechává tah pod STROMEM.`:'Vynecháváš tah pod STROMEM.');return}
   if(!P.hand.length){draw(p);return}
   let c;if(P.human){const i=await pickCard('Tvůj tah – zahraj kartu.');c=P.hand[i]}else c=aiChoose(p);
+  if(!c){draw(p);return}
   if(c==='PRAVA'||c==='LEVA'){const d=c==='PRAVA'?1:-1;log(`${nm(p)}: ${DEF[c][0]}${G.dir===d?' (směr se nemění)':''}.`);G.dir=d;discardCard(p,c);draw(p)}
   else if(c==='DOMU'){P.hand.splice(P.hand.indexOf('DOMU'),1);P.domu=true;log(p?`${nm(p)} jde DOMU.`:'Jdeš DOMU.')}
   else if(c==='STROM'){discardCard(p,c);strom(p);draw(p)}
   else if(c==='TAPTAP'){discardCard(p,c);draw(p);log(p?`${nm(p)} ťapká naprázdno.`:'Ťapkáš naprázdno.')}
   else if(c==='CUMI'){let k=0;
-    while(P.hand.includes('CUMI')&&P.alive){
+    while(P.hand.includes('CUMI')&&P.alive&&living()>1){
       if(k&&P.human&&(await ask('Zahrát další ČUMÍ?',['Ano','Stačí']))!==0)break;
       const t=[...new Set([nxt(p,1),nxt(p,-1)])].filter(q=>q!==p&&G.P[q].alive&&!G.P[q].domu);
-      P.hand.splice(P.hand.indexOf('CUMI'),1);G.disc.push('CUMI');G.last='CUMI';k++;
+      P.hand.splice(P.hand.indexOf('CUMI'),1);S3&&S3.fly(p,'CUMI');G.disc.push('CUMI');G.last='CUMI';k++;
       if(!t.length){log(`${nm(p)}: ČUMÍ do prázdna – sousedi jsou DOMA.`);continue}
-      const v=P.human&&t.length>1?t[await ask('Na koho čumíš?',t.map(q=>`${nm(q)} (MAX ${G.P[q].max})`))]:(P.human?t[0]:weakest(t));
-      anim(p,'stare');beam(p,v);render();await sleep(520);
-      await hit(p,v);render();if(living()<2)break;await sleep(P.human?100:450)}
+      const v=P.human&&t.length>1?t[await ask('Na koho čumíš? Klikni na zajíce.',t.map(q=>`${nm(q)} (MAX ${G.P[q].max})`),t)]:(P.human?t[0]:weakest(t));
+      anim(p,'stare');beam(p,v);render();await wt(520);
+      await hit(p,v);render();if(living()<2)break;await wt(P.human?100:450)}
     for(let i=0;i<k;i++)draw(p)}
   else if(c==='ZADA'){discardCard(p,c);
     const t=G.P.map((x,i)=>i).filter(q=>q!==p&&G.P[q].alive&&!G.P[q].domu&&G.P[q].hand.length);
-    if(t.length){const v=P.human?t[await ask('Komu sebereš kartu? (naslepo)',t.map(q=>`${nm(q)} (MAX ${G.P[q].max})`))]:weakest(t);
-      beam(p,v);const V=G.P[v],s=rnd(V.hand);V.hand.splice(V.hand.indexOf(s),1);P.hand.push(s);P.max++;V.max--;
+    if(t.length){const v=P.human?t[await ask('Komu sebereš kartu? (naslepo) Klikni na zajíce.',t.map(q=>`${nm(q)} (MAX ${G.P[q].max})`),t)]:weakest(t);
+      beam(p,v);const V=G.P[v],s=rnd(V.hand);V.hand.splice(V.hand.indexOf(s),1);P.hand.push(s);P.max++;V.max--;sfx('hit');
       fx(v,'MAX −1');fx(p,'MAX +1','ok');anim(v,'shake');
-      log(`${nm(p)} ZÁDA: bere kartu ${to(v)}${p===0||v===0?` (${DEF[s][0]})`:''}. MAX ${nm(p)} +1, ${nm(v)} −1.`,'hit');await sleep(500);if(V.max<=0)eliminate(v)}
+      log(`${nm(p)} ZÁDA: bere kartu ${to(v)}${p===0||v===0?` (${DEF[s][0]})`:''}. MAX ${nm(p)} +1, ${nm(v)} −1.`,'hit');await wt(500);if(V.max<=0)eliminate(v)}
     else log(`${nm(p)}: ZÁDA naprázdno.`);draw(p)}}
 
 function newG(n){const deck=[];K.forEach(k=>{for(let i=0;i<counts[k];i++)deck.push(k)});
-  G={n,dir:1,deck:shuffle(deck),disc:[],log:[],last:null,cur:-1,pos:[],P:Array.from({length:n},(_,i)=>({name:NAMES[i],human:!i,max:5,hand:[],domu:false,tree:false,alive:true}))};
+  G={n,dir:1,deck:shuffle(deck),disc:[],log:[],last:null,cur:-1,pos:[],tg:null,P:Array.from({length:n},(_,i)=>({name:NAMES[i],human:!i,max:5,hand:[],domu:false,tree:false,alive:true}))};
   for(let r=0;r<5;r++)for(let p=0;p<n;p++)draw(p);
-  // sezení: Ty dole, rostoucí číslo = doprava (od hráče po jeho pravé ruce)
   let h='';G.pos.push({x:50,y:94});
   for(let i=1;i<n;i++){const f=i*2*Math.PI/n,sx=Math.sin(f),cy=Math.cos(f),x=50+37*sx,y=48+31*cy,s=(n<4?.88:.66)+(n<4?.12:.34)*(1+cy)/2;G.pos.push({x,y});
     h+=`<div class="seat" id="s${i}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${s.toFixed(2)};--t:${(-sx*9).toFixed(1)}deg;--d:${i*90}ms"><div class="rb"></div><div class="plate"></div></div>`}
-  $('seats').innerHTML=h}
+  $('seats').innerHTML=h;S3&&S3.game()}
 
 async function play(){const id=++gid;const n=+$('np').value;waiter=null;newG(n);live=true;
   let p=Math.floor(Math.random()*n);if($('hc').checked)G.disc.push(G.P[p].hand.pop());
   log(p?`Začíná ${nm(p)} – naposledy viděl zajíce.`:'Začínáš ty – naposledy jsi viděl zajíce.');
-  while(living()>1){if(id!==gid)return;G.cur=p;render();if(!G.P[p].human)await sleep(G.P[0].alive?800:200);if(id!==gid)return;
+  while(living()>1){if(id!==gid)return;G.cur=p;render();if(!G.P[p].human)await wt(G.P[0].alive?800:200);if(id!==gid)return;
     await turn(p);if(id!==gid)return;if(living()<2)break;p=nxt(p)}
-  const w=G.P.findIndex(x=>x.alive);G.cur=-1;live=false;log(w===0?'Vyhráváš! Poslední zajíc na mýtině.':`Vyhrává ${nm(w)}.`,'hit');
+  const w=G.P.findIndex(x=>x.alive);G.cur=-1;live=false;addStat(w===0);sfx(w===0?'win':'lose');log(w===0?'Vyhráváš! Poslední zajíc na mýtině.':`Vyhrává ${nm(w)}.`,'hit');
   render(w===0?'Vyhrál jsi! Poslední zajíc na mýtině.':`Vyhrává ${nm(w)}. Zkusíš to znovu?`,['Hrát znovu'])}
 
 // ---------- vykreslení
 const pips=m=>'<s></s>'.repeat(Math.max(0,Math.min(m,9)));
 const card=(c,i,can)=>`<button class="card${can?' can':''}" ${can?`data-i="${i}"`:'disabled'} aria-label="${DEF[c][0]}: ${DEF[c][1]}"><h3>${DEF[c][0]}</h3>${ic(c,'art')}<p>${DEF[c][1]}</p></button>`;
 function render(msg,opts,sel){if(!G)return;const cur=G.cur,me=G.P[0];
-  for(let i=1;i<G.n;i++){const P=G.P[i],e=$('s'+i);e.classList.toggle('cur',i===cur);e.classList.toggle('out',!P.alive);
+  for(let i=1;i<G.n;i++){const P=G.P[i],e=$('s'+i);if(!e)continue;e.classList.toggle('cur',i===cur);e.classList.toggle('out',!P.alive);e.classList.toggle('tgt',!!G.tg&&G.tg.includes(i));
     e.querySelector('.rb').innerHTML=ic('cumi','fig')+(P.domu?ic('domu','home'):'')+(P.tree?ic('strom','tr'):'');
     e.querySelector('.plate').innerHTML=`<b>${P.name}</b><span class="pp">${pips(P.max)}</span><span class="hc"><i class="mc"></i>${P.hand.length}${P.domu?' · doma':''}${P.tree?' · strom':''}</span>`}
   $('deck').innerHTML=`<div class="cb">${ic('cumi')}</div><b>balíček ${G.deck.length}</b>`;
-  $('disc').innerHTML=G.last?`<div class="card mini" aria-hidden="true"><h3>${DEF[G.last][0]}</h3>${ic(G.last,'art')}</div><b>odhoz ${G.disc.length}</b>`:`<div class="empty"></div><b>odhoz 0</b>`;
+  $('disc').innerHTML=G.last?`<div class="card mini" aria-hidden="true"><h3>${DEF[G.last][0]}</h3>${ic(G.last,'art')}</div><b>odhoz ${G.disc.length}</b>`:`<div class="empty"></div><b>odhoz ${G.disc.length}</b>`;
   $('ring').classList.toggle('ccw',G.dir===1);
   $('dirc').innerHTML=`${ic(G.dir===1?'prava':'leva')}<span>hraje se ${G.dir===1?'doprava':'doleva'}</span>`;
   $('me').innerHTML=`<span>Ty <span class="pp" style="display:inline-flex;vertical-align:middle">${pips(me.max)}</span>${me.alive?'':' – vyřazen'}${me.domu?' · DOMA':''}${me.tree?' · pod STROMEM':''}</span><span>${cur===0?'Jsi na tahu':cur>0?`Hraje ${G.P[cur].name}`:''}</span>`;
-  $('hand').innerHTML=me.hand.map((c,i)=>card(c,i,!!sel)).join('');
+  const ord=me.hand.map((c,i)=>i).sort((a,b)=>K.indexOf(me.hand[a])-K.indexOf(me.hand[b]));
+  $('hand').innerHTML=ord.map(i=>card(me.hand[i],i,!!sel)).join('');
   $('lg').innerHTML=G.log.join('');
-  $('prompt').innerHTML=`<div class="msg">${msg||(cur>0?`${G.P[cur].name} přemýšlí…`:'')}</div><div class="btns">${(opts||[]).map((o,i)=>`<button class="${i?'':'pri'}" data-o="${i}">${o}</button>`).join('')}</div>`}
+  $('prompt').innerHTML=`<div class="msg">${msg||(cur>0?`${G.P[cur].name} přemýšlí…`:'')}</div><div class="btns">${(opts||[]).map((o,i)=>`<button class="${i?'':'pri'}" data-o="${i}">${o}</button>`).join('')}</div>`;
+  S3&&S3.sync()}
 
-$('hand').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&waiter){const w=waiter;waiter=null;w(+b.dataset.i)}});
-$('prompt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;if(waiter){const w=waiter;waiter=null;w(+b.dataset.o)}else if(!live)start()});
+$('hand').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&waiter)answer(+b.dataset.i)});
+$('prompt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;if(waiter)answer(+b.dataset.o);else if(!live)start()});
+$('seats').addEventListener('click',e=>{const s=e.target.closest('.seat');if(!s||!waiter||!G||!G.tg)return;const k=G.tg.indexOf(+s.id.slice(1));if(k>=0)answer(k)});
 function closeM(){$('modal').classList.remove('open')}
 function openM(){$('bBack').hidden=!live;$('warn').textContent='';$('modal').classList.add('open')}
-function start(){const n=+$('np').value;if(total()<n*5+3){$('warn').textContent=`Balíček je moc malý: pro ${n} hráče potřebuješ aspoň ${n*5+3} karet.`;return}closeM();play()}
+function start(){const n=+$('np').value;if(total()<n*5+3){$('warn').textContent=`Balíček je moc malý: pro ${n} hráče potřebuješ aspoň ${n*5+3} karet.`;return}closeM();sfx('play');play()}
 $('start').addEventListener('click',start);$('bBack').addEventListener('click',closeM);$('bMenu').addEventListener('click',openM);
 $('bLog').addEventListener('click',e=>{const o=$('log').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&live)closeM()});
+
+// ---------- 2D les (záloha bez WebGL)
+{let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;let h='';
+ const row=(n,y0,y1,w0,w1,col,op)=>{for(let i=0;i<n;i++){const w=w0+r()*(w1-w0);h+=`<i class="ic" style="--m:var(--i-strom);left:${(r()*104-2).toFixed(1)}%;top:${(y0+r()*(y1-y0)).toFixed(1)}%;width:${w.toFixed(1)}%;color:${col};opacity:${op}"></i>`}};
+ row(16,22,30,4,7,'#0b2420',1);row(12,28,36,5,8,'#0f2f26',1);
+ for(const x of[-1,5,95,101]){const w=15+r()*5;h+=`<i class="ic" style="--m:var(--i-strom);left:${x}%;top:${(88+r()*10).toFixed(0)}%;width:${w.toFixed(1)}%;color:#071a16"></i>`}
+ $('forest').innerHTML=h;
+ $('fire').innerHTML=Array.from({length:12},()=>`<i style="left:${(10+r()*80).toFixed(0)}%;top:${(25+r()*60).toFixed(0)}%;animation-delay:${(-r()*7).toFixed(1)}s"></i>`).join('')}
 newG(3);G.log=[];render('Nastav hru a rozdej.');
+window.__zajc={get gl(){return !!document.querySelector('.stage.gl')}};
 }
 </script>
 </body>

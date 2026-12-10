@@ -47,3 +47,6 @@ python3 src/build.py
 
 Simulace: `python3 sim/analyze.py` (základní sada), `sim/sweep2.py` (hledání složení), `sim/firstp.py` (výhoda začínajícího).
 Simulátor používá pro hráče jednoduchou strategii (`SmartAI` v `sim/zajco.py`), takže čísla jsou orientační.
+
+## 3D scéna
+Hra používá [three.js](https://threejs.org/) r150 (MIT), uloženo lokálně v `public/vendor/three.min.js`. Bez WebGL se automaticky použije 2D varianta.
