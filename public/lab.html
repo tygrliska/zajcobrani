@@ -200,6 +200,9 @@ input[type=number]{width:74px}
 <style>
 body.m-game .lab{display:none!important}
 body.m-game .card p{display:none}
+body.m-game .hand{overflow:visible;justify-content:center;gap:0;padding:14px 12px 16px;min-height:200px;scroll-snap-type:none}
+body.m-game .hand .card{min-height:170px;transform-origin:50% 130%;transform:translateY(var(--y,0px)) rotate(var(--r,0deg));box-shadow:-3px 3px 0 rgba(0,0,0,.6)}
+body.m-game .hand .card.can:hover,body.m-game .hand .card.can:focus-visible{transform:translateY(calc(var(--y,0px) - 16px)) rotate(0deg);z-index:60!important}
 body.m-lab .bar h1 small{font:400 14px "Courier Prime",monospace;color:var(--acc)}
 .simbox{margin-top:14px}.simbox table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.simbox td,.simbox th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right}.simbox td:first-child,.simbox th:first-child{text-align:left}
 .dkbtn{display:none;position:absolute;z-index:4;width:84px;height:116px;padding:0;transform:translate(-50%,-62%);border:3px solid var(--acc);border-radius:12px;background:rgba(255,138,61,.12);animation:wantp 1s ease-in-out infinite}
@@ -475,8 +478,10 @@ function render(msg,opts){if(!G||G.q)return;const cur=G.cur,V=G.view,vp=G.P[V],w
   $('lg').innerHTML=G.log.join('');
   const o=opts||(w&&w.opts)||[],m=msg||(w&&w.msg)||(cur>=0&&!G.P[cur].human?`${G.P[cur].name} přemýšlí…`:'');
   $('prompt').innerHTML=`<div class="msg">${m}</div><div class="btns">${o.map((x,i)=>`<button class="${i?'':'pri'}" data-o="${i}">${x}</button>`).join('')}</div>`;
-  S3&&S3.sync()}
-
+  fanHand();S3&&S3.sync()}
+function fanHand(){if(MODE!=='game')return;const h=$('hand'),cs=[...h.children],n=cs.length;if(!n)return;const W=h.clientWidth-48,cw=Math.min(138,Math.max(84,W*.3)),st=n>1?Math.min(cw+10,(W-cw)/(n-1)):0,m=(n-1)/2;
+  cs.forEach((c,i)=>{c.style.width=cw+'px';c.style.marginLeft=i?(st-cw)+'px':'0';c.style.zIndex=i+1;c.style.setProperty('--r',((i-m)*Math.min(4,14/n)).toFixed(1)+'deg');c.style.setProperty('--y',(Math.pow(i-m,2)*1.4).toFixed(1)+'px')})}
+addEventListener('resize',fanHand);
 $('hand').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&waiter&&G.w&&G.w.cards)answer({t:'c',i:+b.dataset.i})});
 $('prompt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;if(waiter&&G.w)answer({t:'o',i:+b.dataset.o});else if(!live)start()});
 $('seats').addEventListener('click',e=>{const s=e.target.closest('.seat');if(!s||!waiter||!G||!G.w||!G.w.seats)return;const k=G.w.seats.indexOf(+s.id.slice(1));if(k>=0)answer({t:'s',i:k})});
