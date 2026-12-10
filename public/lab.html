@@ -104,7 +104,7 @@ button.pri{background:var(--paper);color:var(--ink)}
     <div id="seats"></div>
     <div class="piles2d"><div class="pile" id="deck"></div><div class="pile" id="disc"></div></div>
     <span class="l3" id="l3a"></span><span class="l3" id="l3b"></span>
-    <div class="dirc" id="dirc"></div><button class="dkbtn" id="dkbtn" aria-label="Balíček"></button>
+    <div class="dirc" id="dirc"></div><div id="played" aria-hidden="true"></div><div class="lastc" id="lastc" aria-live="polite"></div><button class="dkbtn" id="dkbtn" aria-label="Balíček"></button>
     <div id="fx"></div>
   </div>
   <style>
@@ -200,6 +200,13 @@ input[type=number]{width:74px}
 <style>
 body.m-game .lab{display:none!important}
 body.m-game .card p{display:none}
+#played{position:absolute;left:50%;top:46%;z-index:6;pointer-events:none;text-align:center;opacity:0;transform:translate(-50%,-50%) scale(.75);transition:opacity .22s,transform .22s}
+#played.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#played .pw{display:inline-block;background:var(--acc);color:var(--ink);font:700 18px "Courier Prime",monospace;padding:4px 12px;border-radius:8px;box-shadow:0 3px 0 #000}
+#played .pc{width:132px;height:184px;margin:8px auto 0;transform:rotate(3deg);box-shadow:0 8px 0 rgba(0,0,0,.55),0 0 40px rgba(255,138,61,.45)}
+#played .pc .art{height:auto;flex:1}
+.lastc{position:absolute;right:10px;bottom:10px;z-index:3;max-width:48%;padding:7px 12px;border-radius:999px;background:rgba(10,30,29,.85);border:1px solid var(--line);font:700 13px "Courier Prime",monospace}
+.lastc:empty{display:none}
 body.m-game .hand{overflow:visible;justify-content:center;gap:0;padding:14px 12px 16px;min-height:200px;scroll-snap-type:none}
 body.m-game .hand .card{min-height:170px;transform-origin:50% 130%;transform:translateY(var(--y,0px)) rotate(var(--r,0deg));box-shadow:-3px 3px 0 rgba(0,0,0,.6)}
 body.m-game .hand .card.can:hover,body.m-game .hand .card.can:focus-visible{transform:translateY(calc(var(--y,0px) - 16px)) rotate(0deg);z-index:60!important}
@@ -365,6 +372,12 @@ function fx(p,t,cls=''){if(G.q)return;const o=G.pos[p];if(!o)return;const e=docu
 function beam(a,b){if(G.q)return;const A=G.pos[a],B=G.pos[b];if(!A||!B)return;const l=document.createElementNS(NS,'line');l.setAttribute('x1',A.x);l.setAttribute('y1',A.y);l.setAttribute('x2',B.x);l.setAttribute('y2',B.y);$('beam').append(l);setTimeout(()=>l.remove(),700)}
 function anim(p,c){if(G.q)return;S3&&S3.anim(p,c);const e=$('s'+p);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),700)}
 
+let pt=0;
+function showPlay(p,c,verb=' zahrál'){if(G.q)return Promise.resolve();const e=$('played'),who=Y(p)?'Zahrál jsi':nm(p)+verb;
+  e.innerHTML=`<div class="pw">${who}</div><div class="card pc"><h3>${DEF[c][0]}</h3>${ic(c,'art')}</div>`;e.classList.add('on');
+  $('lastc').textContent=`${who}: ${DEF[c][0]}`;clearTimeout(pt);pt=setTimeout(()=>e.classList.remove('on'),(G.P[p].human?1300:2000)*SPD());
+  return wt(G.P[p].human?350:900)}
+
 // ---------- předávání zařízení a čekání na hráče
 async function focus(q){if(G.q||G.H<2||G.view===q){G.act=q;return}
   G.act=-1;render();$('passN').textContent=G.P[q].name;$('pass').hidden=false;
@@ -386,7 +399,7 @@ async function damage(v){const P=G.P[v];P.max--;sfx('hit');fx(v,'MAX −1');anim
 async function hit(p,v){const P=G.P[v];let use=false;
   if(P.human){if(G.H>1||P.hand.includes('TAPTAP')){const a=await waitFor(v,`${nm(p)} → ČUMÍ`,{cards:true,opts:['Nic'],ok:a=>a.t==='o'||(a.t==='c'&&P.hand[a.i]==='TAPTAP')});use=a.t==='c'}}
   else if(P.hand.includes('TAPTAP'))use=easy()?Math.random()<.5:true;
-  if(use){discardCard(v,'TAPTAP');await take(v);sfx('block');log(`${Y(v)?'Uskočil jsi':nm(v)+' uskočil'} – ŤAPŤAP!`);fx(v,'ŤAPŤAP!','ok');anim(v,'hop');return}
+  if(use){discardCard(v,'TAPTAP');await showPlay(v,'TAPTAP',' uskočil');await take(v);sfx('block');log(`${Y(v)?'Uskočil jsi':nm(v)+' uskočil'} – ŤAPŤAP!`);fx(v,'ŤAPŤAP!','ok');anim(v,'hop');return}
   log(`${nm(p)} → ČUMÍ na ${to(v)}: MAX −1.`,'hit');await damage(v)}
 function aiChoose(p){const h=G.P[p].hand,P=G.P[p];
   if(easy())return rnd(h);
@@ -409,6 +422,7 @@ async function turn(p){const P=G.P[p];
   if(!P.hand.length){await take(p);return}
   let c;if(P.human){const i=await pickCard(p,Y(p)?'Tvůj tah':'Na tahu');c=P.hand[i]}else c=aiChoose(p);
   if(!c){await take(p);return}
+  if(c!=='CUMI')await showPlay(p,c);
   if(c==='PRAVA'||c==='LEVA'){const d=c==='PRAVA'?1:-1;log(`${nm(p)}: ${DEF[c][0]}${G.dir===d?' (směr se nemění)':''}.`);G.dir=d;discardCard(p,c);await take(p)}
   else if(c==='DOMU'){P.hand.splice(P.hand.indexOf('DOMU'),1);P.domu=true;log(Y(p)?'Jdeš DOMU.':`${nm(p)} jde DOMU.`)}
   else if(c==='STROM'){discardCard(p,c);strom(p);await take(p)}
@@ -417,7 +431,7 @@ async function turn(p){const P=G.P[p];
     while(P.hand.includes('CUMI')&&P.alive&&living()>1){
       if(k&&P.human){const a=await waitFor(p,'Další ČUMÍ?',{cards:true,opts:['Konec'],ok:a=>a.t==='o'||(a.t==='c'&&P.hand[a.i]==='CUMI')});if(a.t==='o')break}
       const t=[...new Set([nxt(p,1),nxt(p,-1)])].filter(q=>q!==p&&G.P[q].alive&&!G.P[q].domu);
-      P.hand.splice(P.hand.indexOf('CUMI'),1);if(!G.q&&S3)S3.fly(p,'CUMI');G.disc.push('CUMI');G.last='CUMI';k++;
+      P.hand.splice(P.hand.indexOf('CUMI'),1);if(!G.q&&S3)S3.fly(p,'CUMI');await showPlay(p,'CUMI');G.disc.push('CUMI');G.last='CUMI';k++;
       if(!t.length){log(`${nm(p)}: ČUMÍ do prázdna – sousedi jsou DOMA.`);continue}
       const v=P.human&&t.length>1?await pickSeat(p,'Na koho?',t):(P.human?t[0]:weakest(t));
       anim(p,'stare');beam(p,v);render();await wt(520);
@@ -441,7 +455,7 @@ function newG(n,H,q){const deck=[];K.forEach(k=>{for(let i=0;i<counts[k];i++)dec
   for(let r=0;r<5;r++)for(let p=0;p<n;p++)draw(p);
   if(!q){seats();S3&&S3.game()}}
 
-async function play(q){const id=++gid;const n=+$('np').value,H=q?0:Math.min(n,+$('nh').value);waiter=null;passR=null;$('pass').hidden=true;newG(n,H,q);live=!q;
+async function play(q){const id=++gid;const n=+$('np').value,H=q?0:Math.min(n,+$('nh').value);waiter=null;passR=null;$('pass').hidden=true;$('played').classList.remove('on');$('lastc').textContent='';newG(n,H,q);live=!q;
   let p=Math.floor(Math.random()*n);const st=p;if($('hc').checked)G.disc.push(G.P[p].hand.pop());
   log(Y(p)?'Začínáš ty – naposledy jsi viděl zajíce.':`Začíná ${nm(p)} – naposledy viděl zajíce.`);let turns=0;
   while(living()>1){if(id!==gid)return;G.cur=p;render();if(!G.P[p].human)await wt(G.P[G.view].alive?800:200);if(id!==gid)return;
