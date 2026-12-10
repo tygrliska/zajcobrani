@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zajcobraní</title>
+<meta name="claude:search" content="Karetní hra Zajcobraní hratelná v prohlížeči: v noční mýtině sedí v kruhu ručně kreslení zajíci a uprostřed leží dobírací a odhazovací balíček. Hraješ karty PRAVÁ, LEVÁ, DOMU, STROM, ČUMÍ, ŤAPŤAP a ZÁDA proti 1 až 4 počítačovým zajícům a snižuješ jim MAX karet. Podobné hrám typu Uno nebo Exploding Kittens, s nastavitelným balíčkem a tabulkou simulací.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Work+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hravá, trochu drzá hospodská hra, krátké věty, strojopis z tištěného návodu.
+   IDEA: noční mýtina; hráči sedí v kruhu a koukají na hromádky uprostřed, karty jsou tištěné černou tuší.
+   PICTURE: scéna z pohledu hráče: zajíci na elipse, balíčky ve světle uprostřed, stromy z tvých kreseb.
+   COLOUR and TYPE: noc #07161a, mech #2a4a2c, papír #f4efdf, tuš #14130f, mrkev #ff8a3d jen pro zásah; Courier Prime a Work Sans.
+   LAYOUT: scéna + ruka vlevo, deník vpravo (na mobilu v šuplíku), nastavení v okně, pod tím tabulka simulací. */
+:root{--i-cumi:url(__CUMI__);--i-domu:url(__DOMU__);--i-taptap:url(__TAPTAP__);--i-leva:url(__LEVA__);--i-prava:url(__PRAVA__);--i-strom:url(__STROM__);--i-zada:url(__ZADA__);
+--bg:#07161a;--ink:#14130f;--paper:#f4efdf;--acc:#ff8a3d;--mint:#9fe3b0;--mut:#b9c4b4;--line:#244034;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--paper);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Courier Prime",ui-monospace,monospace;line-height:1.05;text-wrap:balance;margin:0}
+button,select,input{font:inherit}
+button{font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--paper);background:transparent;color:var(--paper);cursor:pointer}
+button.pri{background:var(--paper);color:var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.ic{display:inline-block;background:currentColor;-webkit-mask:var(--m) center/contain no-repeat;mask:var(--m) center/contain no-repeat}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.bar{display:flex;align-items:center;gap:10px;padding:8px max(3vw,12px);min-height:56px;background:#0a1e1d;border-bottom:2px solid var(--line)}
+.bar h1{font-size:24px;flex:1}
+.bar button{min-height:44px;padding:6px 14px}
+#bLog{display:none}
+@media(max-width:1000px){#bLog{display:block}}
+</style>
+<header class="bar"><h1>Zajcobraní</h1><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
+
+<style>
+.game{display:grid;grid-template-columns:minmax(0,1fr) 280px;min-height:calc(100svh - 56px)}
+.col{display:flex;flex-direction:column;min-height:0}
+.stage{position:relative;flex:1;min-height:430px;overflow:hidden;background:linear-gradient(180deg,#07161a 0,#0d2724 26%,#15362a 27%,#10281f 100%)}
+.forest i{position:absolute;aspect-ratio:250/350;transform:translate(-50%,-100%)}
+.clear{position:absolute;left:5%;top:15%;width:90%;height:76%;border-radius:50%;background:radial-gradient(ellipse at 50% 52%,rgba(255,206,130,.22) 0,rgba(255,206,130,0) 42%),radial-gradient(ellipse,#3d6138 0,#2c502d 58%,#1d3d29 72%,rgba(29,61,41,0) 74%)}
+.ring,.beam{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ring ellipse{fill:none;stroke:rgba(244,239,223,.38);stroke-width:2;stroke-dasharray:4 10;vector-effect:non-scaling-stroke;animation:flow 2.2s linear infinite}
+.ring.ccw ellipse{animation-name:flowr}
+@keyframes flow{to{stroke-dashoffset:-28}}@keyframes flowr{to{stroke-dashoffset:28}}
+.beam line{stroke:var(--acc);stroke-width:4;stroke-linecap:round;stroke-dasharray:2 9;vector-effect:non-scaling-stroke;animation:flow .5s linear infinite}
+.fire i{position:absolute;width:4px;height:4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px 2px #ffd36b;animation:fly 7s ease-in-out infinite alternate}
+@keyframes fly{to{transform:translate(26px,-34px);opacity:.2}}
+.seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;animation:in .6s both;animation-delay:var(--d)}
+@keyframes in{from{opacity:0;transform:translate(-50%,-30%)}}
+.rb{position:relative;width:calc(clamp(62px,10vw,92px)*var(--s));aspect-ratio:250/350;color:#f4efdf;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55));transform:rotate(var(--t))}
+.rb .fig{position:absolute;inset:0}
+.rb .home{position:absolute;left:50%;bottom:-6%;width:62%;aspect-ratio:250/350;transform:translateX(-50%);color:var(--acc)}
+.rb .tr{position:absolute;right:-26%;top:8%;width:46%;aspect-ratio:250/350;color:var(--mint)}
+.seat.cur .rb{filter:drop-shadow(0 0 14px #ffc27a) drop-shadow(0 4px 6px rgba(0,0,0,.55));animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:rotate(var(--t)) translateY(-6px)}}
+.seat.out{opacity:.28;filter:grayscale(1)}
+.seat.shake .rb{animation:shake .5s}.seat.hop .rb{animation:hop .5s}.seat.stare .rb{animation:stare .6s}
+@keyframes shake{20%,60%{transform:rotate(var(--t)) translateX(-8px)}40%,80%{transform:rotate(var(--t)) translateX(8px)}}
+@keyframes hop{50%{transform:rotate(var(--t)) translateY(-24px)}}
+@keyframes stare{40%{transform:rotate(var(--t)) scale(1.25)}}
+.plate{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 14px/1.1 "Courier Prime",monospace;background:rgba(5,15,16,.68);padding:4px 8px;border-radius:8px;white-space:nowrap}
+.seat.cur .plate{background:var(--paper);color:var(--ink)}
+.pp{display:flex;gap:2px;flex-wrap:wrap;justify-content:center;max-width:112px}.pp s{width:8px;height:12px;border-radius:2px;background:var(--acc)}
+.hc{display:flex;align-items:center;gap:4px;font-size:13px}.mc{width:9px;height:12px;border:2px solid currentColor;border-radius:2px;display:inline-block}
+.piles{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px}
+.two{display:flex;gap:14px;align-items:center}
+.pile{position:relative;width:clamp(64px,10vw,92px);aspect-ratio:5/7;border-radius:8px}
+.cb{position:absolute;inset:0;border-radius:8px;background:#1f4a35;border:3px solid var(--paper);box-shadow:0 3px 0 #0a2016,3px 6px 0 #0a2016;display:grid;place-items:center;color:rgba(244,239,223,.32)}
+.cb .ic{width:70%;height:70%}
+.pile b{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font:700 13px "Courier Prime",monospace;background:rgba(5,15,16,.7);padding:1px 8px;border-radius:6px;white-space:nowrap}
+.pile .empty{position:absolute;inset:0;border:3px dashed rgba(244,239,223,.45);border-radius:8px}
+.dirc{display:flex;align-items:center;gap:8px;margin-top:20px;background:rgba(5,15,16,.7);padding:4px 12px;border-radius:20px;font:700 13px "Courier Prime",monospace;white-space:nowrap}
+.dirc .ic{width:20px;height:28px;color:var(--paper)}
+#fx{position:absolute;inset:0;pointer-events:none}
+.fl{position:absolute;transform:translate(-50%,-50%);font:700 20px "Courier Prime",monospace;color:var(--acc);text-shadow:0 2px 0 #000;white-space:nowrap;animation:up 1.2s ease-out forwards}
+.fl.ok{color:var(--mint)}
+@keyframes up{to{transform:translate(-50%,-150%);opacity:0}}
+</style>
+<main class="game">
+<section class="col">
+  <div class="stage" id="stage">
+    <div class="forest" id="forest"></div><div class="fire" id="fire"></div>
+    <div class="clear"></div>
+    <svg class="ring" id="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="48" rx="37" ry="31"/></svg>
+    <svg class="beam" id="beam" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+    <div id="seats"></div>
+    <div class="piles"><div class="two"><div class="pile" id="deck"></div><div class="pile" id="disc"></div></div><div class="dirc" id="dirc"></div></div>
+    <div id="fx"></div>
+  </div>
+  <style>
+  .dock{background:#0a1e1d;border-top:2px solid var(--line);padding:10px 0 4px}
+  .prompt{margin:0 max(3vw,12px);background:var(--paper);color:var(--ink);border-radius:12px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;min-height:56px}
+  .prompt .msg{flex:1 1 220px;font-weight:600}.prompt .btns{display:flex;flex-wrap:wrap;gap:8px}
+  .prompt button{border-color:var(--ink);color:var(--ink)}.prompt button.pri{background:var(--ink);color:var(--paper)}
+  .me{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin:10px max(3vw,12px) 0;font:700 16px "Courier Prime",monospace}
+  .hand{display:flex;gap:10px;overflow-x:auto;padding:8px max(3vw,12px) 14px;justify-content:safe center;scroll-snap-type:x proximity;min-height:206px}
+  .card{flex:none;scroll-snap-align:center;width:clamp(108px,26vw,138px);display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px;text-align:left;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 #000;transition:transform .15s}
+  .card h3{font-size:18px}.card .art{height:84px;width:100%;color:var(--ink)}
+  .card p{margin:0;font-size:13px;line-height:1.3}
+  .card.can{cursor:pointer}.card.can:hover,.card.can:focus-visible{transform:translateY(-8px)}
+  .card:disabled{cursor:default}
+  .card.mini{position:absolute;inset:0;width:auto;padding:4px 5px;gap:0;box-shadow:2px 4px 0 #0a2016;animation:pop .35s ease-out}
+  .card.mini h3{font-size:13px}.card.mini .art{height:auto;flex:1}
+  @keyframes pop{from{transform:scale(1.3) rotate(-10deg)}}
+  </style>
+  <div class="dock">
+    <div class="prompt" id="prompt"></div>
+    <div class="me" id="me"></div>
+    <div class="hand" id="hand"></div>
+  </div>
+</section>
+<style>
+.log{background:#0a1e1d;border-left:2px solid var(--line);padding:12px;overflow:auto;max-height:calc(100svh - 56px);font:14px/1.4 "Courier Prime",monospace}
+.log h2{font-size:18px;margin-bottom:8px}.log p{margin:0 0 6px}.log .hit{color:var(--acc);font-weight:700}
+@media(max-width:1000px){.game{grid-template-columns:minmax(0,1fr)}
+.log{display:none;position:fixed;left:0;right:0;bottom:0;max-height:45svh;z-index:5;border-top:2px solid var(--line);border-left:0}.log.open{display:block}}
+</style>
+<aside class="log" id="log" aria-live="polite"><h2>Deník</h2><div id="lg"></div></aside>
+</main>
+
+<style>
+.modal{position:fixed;inset:0;z-index:10;display:none;overflow:auto;background:rgba(3,10,10,.82);padding:max(3vw,14px)}
+.modal.open{display:block}
+.sheet{max-width:860px;margin:0 auto;background:#0e2622;border:3px solid var(--paper);border-radius:16px;padding:clamp(16px,3vw,28px)}
+.sheet h2{font-size:clamp(30px,5vw,46px);margin-bottom:6px}
+.sheet h3{font-size:22px;margin:20px 0 8px}
+.sheet p,.sheet li{max-width:68ch}
+.sheet ol{padding-left:22px;margin:6px 0}
+.opts{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin:12px 0}
+select,input[type=number]{min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--paper);background:#07161a;color:var(--paper);font-size:16px}
+input[type=number]{width:74px}
+.cl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.cl li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(0,0,0,.25);border-radius:12px;padding:8px 10px}
+.cl .ic{width:48px;height:64px}.cl b{font-family:"Courier Prime",monospace;font-size:17px}.cl span{display:block;font-size:14px;color:var(--mut);line-height:1.3}
+.warn{color:var(--acc);font-weight:600;min-height:24px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+@media(max-width:380px){.cl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="modal open" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sheet">
+  <h2 id="mt">Zajcobraní</h2>
+  <p>Karetní hra o tom, kdo se schová, uskočí a zasadí tvrdé pohledy. Sedíš v lese v kruhu s počítačovými zajíci.</p>
+  <h3>Pravidla</h3>
+  <ol>
+    <li>Každý dostane 5 karet. Zahraješ libovolnou, pak ji odhodíš a dobereš novou.</li>
+    <li>Hraje se po pravé nebo levé ruce podle karty PRAVÁ a LEVÁ.</li>
+    <li>Kdo klesne na MAX 0, vypadává. Vyhrává poslední zajíc ve hře.</li>
+  </ol>
+  <h3>Nastavení hry</h3>
+  <div class="opts">
+    <label>Hráčů <select id="np"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+    <label>Balíček <select id="preset"><option value="rec">Doporučený (32)</option><option value="bonus">Doporučený + bonusové ZÁDA (33)</option><option value="base">Základní sada (31)</option><option value="own">Vlastní</option></select></label>
+    <label><input type="checkbox" id="hc"> Začínající dostane jen 4 karty (doporučeno pro 3–5 hráčů)</label>
+  </div>
+  <h3>Karty a jejich počty v balíčku</h3>
+  <ul class="cl" id="cl"></ul>
+  <p class="warn" id="warn"></p>
+  <div class="btnrow"><button class="pri" id="start">Rozdat a hrát</button><button id="bBack" hidden>Zpět do hry</button><span id="sz"></span></div>
+</div></div>
+
+<style>
+.sim{padding:clamp(24px,4vw,56px) max(4vw,14px);max-width:1240px;margin:0 auto}
+.sim h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.sim table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+.sim th,.sim td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.sim th:first-child,.sim td:first-child{text-align:left;white-space:normal}
+.sim tr.rec td{font-weight:700;background:rgba(255,138,61,.16)}
+.scroll{overflow-x:auto}
+</style>
+<section class="sim"><h2>8 ČUMÍ místo 3 zkrátí hru zhruba na třetinu</h2>
+  <p style="max-width:70ch">Simulace po 2 000 hrách na řádek, počítačoví hráči hrají rozumnou strategií. „Kola“ je medián kol do vítězství. Výhoda 1. hráče: jak často vyhraje začínající (férově 50 / 33 / 25 %).</p>
+  <div class="scroll"><table><thead><tr><th>Balíček</th><th>Karet</th><th>Kola 2 hr.</th><th>Kola 3 hr.</th><th>Kola 4 hr.</th><th>1. hráč 2/3/4</th><th>Prázdné tahy</th></tr></thead><tbody id="simt"></tbody></table></div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const DEF={PRAVA:['PRAVÁ','Dál hraje hráč po tvé pravici.'],LEVA:['LEVÁ','Dál hraje hráč po tvé levici.'],DOMU:['DOMU','Polož před sebe: chrání před ČUMÍ, ZÁDA a STROM. Příště ji odhoď a dober.'],STROM:['STROM','Další hráč vynechá tah, ledaže zahraje STROM.'],CUMI:['ČUMÍ','Soused: MAX −1 a odhodí kartu. Lze víc najednou.'],TAPTAP:['ŤAPŤAP','Uskoč před ČUMÍ. Odhoď a dober.'],ZADA:['ZÁDA','Vezmi komukoli kartu naslepo: jemu MAX −1, tobě +1.']};
+const K=Object.keys(DEF);
+const PRE={rec:{PRAVA:4,LEVA:4,DOMU:4,STROM:8,CUMI:8,TAPTAP:3,ZADA:1},bonus:{PRAVA:4,LEVA:4,DOMU:4,STROM:8,CUMI:8,TAPTAP:3,ZADA:2},base:{PRAVA:7,LEVA:7,DOMU:5,STROM:6,CUMI:3,TAPTAP:2,ZADA:1}};
+const SIM=[["Základní sada",31,"48","45","44","53 / 38 / 28 %","33 %"],["Doporučený: 4 PRAVÁ, 4 LEVÁ, 4 DOMU, 8 STROM, 8 ČUMÍ, 3 ŤAPŤAP, 1 ZÁDA",32,"16","15","15","55 / 44 / 30 %","25 %",1],["Doporučený + začínající má 4 karty",32,"16","16","16","39 / 33 / 22 %","25 %"],["Doporučený + bonusové ZÁDA",33,"16","15","15","57 / 44 / 29 %","24 %"],["Doporučený se 6 ČUMÍ",32,"24","23","23","55 / 42 / 29 %","28 %"],["Doporučený s 10 ČUMÍ",32,"10","11","11","57 / 45 / 30 %","22 %"],["Doporučený + 8 PRAVÁ/LEVÁ",40,"21","20","20","54 / 41 / 28 %","30 %"],["Doporučený ×2",64,"16","19","19","57 / 43 / 29 %","27 %"]];
+$('simt').innerHTML=SIM.map(r=>`<tr${r[7]?' class="rec"':''}>${r.slice(0,7).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const NAMES=['Ty','Ušák','Skokan','Bobek','Fousek'];
+const VAL={TAPTAP:6,CUMI:7,ZADA:7,DOMU:4,STROM:5,PRAVA:1,LEVA:1};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const ic=(k,cls='')=>`<i class="ic ${cls}" style="--m:var(--i-${k.toLowerCase()})"></i>`;
+let counts={...PRE.rec},G=null,waiter=null,gid=0,live=false;
+const total=()=>K.reduce((a,k)=>a+counts[k],0);
+
+// ---------- les
+{let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;let h='';
+ const row=(n,y0,y1,w0,w1,col,op)=>{for(let i=0;i<n;i++){const w=w0+r()*(w1-w0);h+=`<i class="ic" style="--m:var(--i-strom);left:${(r()*104-2).toFixed(1)}%;top:${(y0+r()*(y1-y0)).toFixed(1)}%;width:${w.toFixed(1)}%;color:${col};opacity:${op}"></i>`}};
+ row(16,22,30,4,7,'#0b2420',1);row(12,28,36,5,8,'#0f2f26',1);
+ for(const x of [-1,5,95,101]){const w=15+r()*5;h+=`<i class="ic" style="--m:var(--i-strom);left:${x}%;top:${(88+r()*10).toFixed(0)}%;width:${w.toFixed(1)}%;color:#071a16"></i>`}
+ for(const x of [11,89]){h+=`<i class="ic" style="--m:var(--i-strom);left:${x}%;top:48%;width:11%;color:#0a231d"></i>`}
+ $('forest').innerHTML=h;
+ $('fire').innerHTML=Array.from({length:12},()=>`<i style="left:${(10+r()*80).toFixed(0)}%;top:${(25+r()*60).toFixed(0)}%;animation-delay:${(-r()*7).toFixed(1)}s"></i>`).join('')}
+
+// ---------- nastavení
+function renderCounts(){$('cl').innerHTML=K.map(k=>`<li>${ic(k)}<div><b>${DEF[k][0]}</b><span>${DEF[k][1]}</span></div><input type="number" min="0" max="20" value="${counts[k]}" data-k="${k}" aria-label="Počet karet ${DEF[k][0]}"></li>`).join('');$('sz').textContent=`Balíček: ${total()} karet`}
+function save(){try{localStorage.setItem('zajc',JSON.stringify({v:3,counts,np:$('np').value,preset:$('preset').value,hc:$('hc').checked}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('zajc')||'null');if(s&&s.v===3){counts=s.counts;$('np').value=s.np;$('preset').value=s.preset;$('hc').checked=s.hc}}catch(e){}
+renderCounts();
+$('cl').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;counts[k]=Math.max(0,Math.min(20,+e.target.value||0));$('preset').value='own';$('sz').textContent=`Balíček: ${total()} karet`;save()});
+$('preset').addEventListener('change',e=>{if(PRE[e.target.value]){counts={...PRE[e.target.value]};renderCounts()}save()});
+$('np').addEventListener('change',save);$('hc').addEventListener('change',save);
+
+// ---------- pomocné
+function log(t,cls){G.log.unshift(`<p${cls?` class="${cls}"`:''}>${t}</p>`);G.log.length=Math.min(G.log.length,80)}
+function draw(p){if(!G.deck.length){if(!G.disc.length)return;G.deck=shuffle(G.disc);G.disc=[];log('Odhazovací hromádka zamíchána do balíčku.')}G.P[p].hand.push(G.deck.pop())}
+function nxt(p,d=G.dir){let q=p;for(let i=0;i<G.n;i++){q=(q+d+G.n)%G.n;if(G.P[q].alive)return q}return p}
+const living=()=>G.P.filter(x=>x.alive).length;
+const nm=p=>G.P[p].name,to=p=>p?nm(p):'tebe';
+function discardCard(p,c){const h=G.P[p].hand;h.splice(h.indexOf(c),1);G.disc.push(c);G.last=c}
+function eliminate(v){const P=G.P[v];P.alive=false;G.disc.push(...P.hand);P.hand=[];if(P.domu){G.disc.push('DOMU');P.domu=false}P.tree=false;log(v?`${nm(v)} je vyřazen!`:'Jsi vyřazen!','hit');fx(v,'VYŘAZEN')}
+const NS='http://www.w3.org/2000/svg';
+function fx(p,t,cls=''){const o=G.pos[p],e=document.createElement('div');e.className='fl '+cls;e.textContent=t;e.style.left=o.x+'%';e.style.top=o.y+'%';$('fx').append(e);setTimeout(()=>e.remove(),1300)}
+function beam(a,b){const A=G.pos[a],B=G.pos[b],l=document.createElementNS(NS,'line');l.setAttribute('x1',A.x);l.setAttribute('y1',A.y);l.setAttribute('x2',B.x);l.setAttribute('y2',B.y);$('beam').append(l);setTimeout(()=>l.remove(),700)}
+function anim(p,c){const e=$('s'+p);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),700)}
+
+// ---------- engine
+function ask(msg,opts){render(msg,opts);return new Promise(r=>waiter=r)}
+function pickCard(msg){render(msg,null,true);return new Promise(r=>waiter=r)}
+async function damage(v){const P=G.P[v];P.max--;fx(v,'MAX −1');anim(v,'shake');if(P.max<=0){eliminate(v);return}
+  let c;if(P.human){const i=await pickCard('Přišel jsi o 1 MAX. Vyber kartu, kterou odhodíš.');c=P.hand[i]}
+  else c=P.hand.slice().sort((a,b)=>VAL[a]-VAL[b])[0];
+  if(c){discardCard(v,c);log(`${v?nm(v)+' odhazuje':'Odhazuješ'} ${DEF[c][0]}.`)}}
+async function hit(p,v){const P=G.P[v];
+  if(P.hand.includes('TAPTAP')){const use=P.human?(await ask(`${nm(p)} na tebe ČUMÍ! Uskočíš kartou ŤAPŤAP?`,['Uskočit','Nechat být']))===0:true;
+    if(use){discardCard(v,'TAPTAP');draw(v);log(`${v?nm(v)+' uskočil':'Uskočil jsi'} – ŤAPŤAP!`);fx(v,'ŤAPŤAP!','ok');anim(v,'hop');return}}
+  log(`${nm(p)} → ČUMÍ na ${to(v)}: MAX −1.`,'hit');await damage(v)}
+function aiChoose(p){const h=G.P[p].hand,P=G.P[p];
+  if(h.includes('CUMI'))return'CUMI';if(h.includes('ZADA'))return'ZADA';
+  if(h.includes('DOMU')&&(P.max<=2||!h.includes('TAPTAP'))&&Math.random()<.5)return'DOMU';
+  if(h.filter(c=>c==='STROM').length>=2)return'STROM';
+  const hp=h.includes('PRAVA'),hl=h.includes('LEVA');
+  if(hp&&hl)return G.P[nxt(p,1)].max<=G.P[nxt(p,-1)].max?'PRAVA':'LEVA';
+  if(hp)return'PRAVA';if(hl)return'LEVA';if(h.includes('STROM'))return'STROM';if(h.includes('DOMU'))return'DOMU';return h[0]}
+const weakest=t=>shuffle(t.slice()).sort((a,b)=>G.P[a].max-G.P[b].max)[0];
+function strom(p){const q=nxt(p);if(q===p)return;if(G.P[q].domu){log(`STROM – ale ${nm(q)} je DOMA.`);return}G.P[q].tree=true;fx(q,'STROM');log(`${nm(p)} ${p?'hází':'hážeš'} STROM: ${q?nm(q)+' vynechá':'vynecháš'} tah, pokud ${q?'nezahraje':'nezahraješ'} STROM.`)}
+
+async function turn(p){const P=G.P[p];
+  if(P.domu){P.domu=false;G.disc.push('DOMU');draw(p);log(p?`${nm(p)} vychází z DOMU.`:'Vycházíš z DOMU.')}
+  if(P.tree){P.tree=false;
+    if(P.hand.includes('STROM')){const ans=P.human?(await ask('Padá na tebe STROM. Zahraješ svůj STROM dál?',['Zahrát STROM','Vynechat tah']))===0:true;
+      if(ans){discardCard(p,'STROM');strom(p);draw(p);return}}
+    log(p?`${nm(p)} vynechává tah pod STROMEM.`:'Vynecháváš tah pod STROMEM.');return}
+  if(!P.hand.length){draw(p);return}
+  let c;if(P.human){const i=await pickCard('Tvůj tah – zahraj kartu.');c=P.hand[i]}else c=aiChoose(p);
+  if(c==='PRAVA'||c==='LEVA'){const d=c==='PRAVA'?1:-1;log(`${nm(p)}: ${DEF[c][0]}${G.dir===d?' (směr se nemění)':''}.`);G.dir=d;discardCard(p,c);draw(p)}
+  else if(c==='DOMU'){P.hand.splice(P.hand.indexOf('DOMU'),1);P.domu=true;log(p?`${nm(p)} jde DOMU.`:'Jdeš DOMU.')}
+  else if(c==='STROM'){discardCard(p,c);strom(p);draw(p)}
+  else if(c==='TAPTAP'){discardCard(p,c);draw(p);log(p?`${nm(p)} ťapká naprázdno.`:'Ťapkáš naprázdno.')}
+  else if(c==='CUMI'){let k=0;
+    while(P.hand.includes('CUMI')&&P.alive){
+      if(k&&P.human&&(await ask('Zahrát další ČUMÍ?',['Ano','Stačí']))!==0)break;
+      const t=[...new Set([nxt(p,1),nxt(p,-1)])].filter(q=>q!==p&&G.P[q].alive&&!G.P[q].domu);
+      P.hand.splice(P.hand.indexOf('CUMI'),1);G.disc.push('CUMI');G.last='CUMI';k++;
+      if(!t.length){log(`${nm(p)}: ČUMÍ do prázdna – sousedi jsou DOMA.`);continue}
+      const v=P.human&&t.length>1?t[await ask('Na koho čumíš?',t.map(q=>`${nm(q)} (MAX ${G.P[q].max})`))]:(P.human?t[0]:weakest(t));
+      anim(p,'stare');beam(p,v);render();await sleep(520);
+      await hit(p,v);render();if(living()<2)break;await sleep(P.human?100:450)}
+    for(let i=0;i<k;i++)draw(p)}
+  else if(c==='ZADA'){discardCard(p,c);
+    const t=G.P.map((x,i)=>i).filter(q=>q!==p&&G.P[q].alive&&!G.P[q].domu&&G.P[q].hand.length);
+    if(t.length){const v=P.human?t[await ask('Komu sebereš kartu? (naslepo)',t.map(q=>`${nm(q)} (MAX ${G.P[q].max})`))]:weakest(t);
+      beam(p,v);const V=G.P[v],s=rnd(V.hand);V.hand.splice(V.hand.indexOf(s),1);P.hand.push(s);P.max++;V.max--;
+      fx(v,'MAX −1');fx(p,'MAX +1','ok');anim(v,'shake');
+      log(`${nm(p)} ZÁDA: bere kartu ${to(v)}${p===0||v===0?` (${DEF[s][0]})`:''}. MAX ${nm(p)} +1, ${nm(v)} −1.`,'hit');await sleep(500);if(V.max<=0)eliminate(v)}
+    else log(`${nm(p)}: ZÁDA naprázdno.`);draw(p)}}
+
+function newG(n){const deck=[];K.forEach(k=>{for(let i=0;i<counts[k];i++)deck.push(k)});
+  G={n,dir:1,deck:shuffle(deck),disc:[],log:[],last:null,cur:-1,pos:[],P:Array.from({length:n},(_,i)=>({name:NAMES[i],human:!i,max:5,hand:[],domu:false,tree:false,alive:true}))};
+  for(let r=0;r<5;r++)for(let p=0;p<n;p++)draw(p);
+  // sezení: Ty dole, rostoucí číslo = doprava (od hráče po jeho pravé ruce)
+  let h='';G.pos.push({x:50,y:94});
+  for(let i=1;i<n;i++){const f=i*2*Math.PI/n,sx=Math.sin(f),cy=Math.cos(f),x=50+37*sx,y=48+31*cy,s=(n<4?.88:.66)+(n<4?.12:.34)*(1+cy)/2;G.pos.push({x,y});
+    h+=`<div class="seat" id="s${i}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${s.toFixed(2)};--t:${(-sx*9).toFixed(1)}deg;--d:${i*90}ms"><div class="rb"></div><div class="plate"></div></div>`}
+  $('seats').innerHTML=h}
+
+async function play(){const id=++gid;const n=+$('np').value;waiter=null;newG(n);live=true;
+  let p=Math.floor(Math.random()*n);if($('hc').checked)G.disc.push(G.P[p].hand.pop());
+  log(p?`Začíná ${nm(p)} – naposledy viděl zajíce.`:'Začínáš ty – naposledy jsi viděl zajíce.');
+  while(living()>1){if(id!==gid)return;G.cur=p;render();if(!G.P[p].human)await sleep(G.P[0].alive?800:200);if(id!==gid)return;
+    await turn(p);if(id!==gid)return;if(living()<2)break;p=nxt(p)}
+  const w=G.P.findIndex(x=>x.alive);G.cur=-1;live=false;log(w===0?'Vyhráváš! Poslední zajíc na mýtině.':`Vyhrává ${nm(w)}.`,'hit');
+  render(w===0?'Vyhrál jsi! Poslední zajíc na mýtině.':`Vyhrává ${nm(w)}. Zkusíš to znovu?`,['Hrát znovu'])}
+
+// ---------- vykreslení
+const pips=m=>'<s></s>'.repeat(Math.max(0,Math.min(m,9)));
+const card=(c,i,can)=>`<button class="card${can?' can':''}" ${can?`data-i="${i}"`:'disabled'} aria-label="${DEF[c][0]}: ${DEF[c][1]}"><h3>${DEF[c][0]}</h3>${ic(c,'art')}<p>${DEF[c][1]}</p></button>`;
+function render(msg,opts,sel){if(!G)return;const cur=G.cur,me=G.P[0];
+  for(let i=1;i<G.n;i++){const P=G.P[i],e=$('s'+i);e.classList.toggle('cur',i===cur);e.classList.toggle('out',!P.alive);
+    e.querySelector('.rb').innerHTML=ic('cumi','fig')+(P.domu?ic('domu','home'):'')+(P.tree?ic('strom','tr'):'');
+    e.querySelector('.plate').innerHTML=`<b>${P.name}</b><span class="pp">${pips(P.max)}</span><span class="hc"><i class="mc"></i>${P.hand.length}${P.domu?' · doma':''}${P.tree?' · strom':''}</span>`}
+  $('deck').innerHTML=`<div class="cb">${ic('cumi')}</div><b>balíček ${G.deck.length}</b>`;
+  $('disc').innerHTML=G.last?`<div class="card mini" aria-hidden="true"><h3>${DEF[G.last][0]}</h3>${ic(G.last,'art')}</div><b>odhoz ${G.disc.length}</b>`:`<div class="empty"></div><b>odhoz 0</b>`;
+  $('ring').classList.toggle('ccw',G.dir===1);
+  $('dirc').innerHTML=`${ic(G.dir===1?'prava':'leva')}<span>hraje se ${G.dir===1?'doprava':'doleva'}</span>`;
+  $('me').innerHTML=`<span>Ty <span class="pp" style="display:inline-flex;vertical-align:middle">${pips(me.max)}</span>${me.alive?'':' – vyřazen'}${me.domu?' · DOMA':''}${me.tree?' · pod STROMEM':''}</span><span>${cur===0?'Jsi na tahu':cur>0?`Hraje ${G.P[cur].name}`:''}</span>`;
+  $('hand').innerHTML=me.hand.map((c,i)=>card(c,i,!!sel)).join('');
+  $('lg').innerHTML=G.log.join('');
+  $('prompt').innerHTML=`<div class="msg">${msg||(cur>0?`${G.P[cur].name} přemýšlí…`:'')}</div><div class="btns">${(opts||[]).map((o,i)=>`<button class="${i?'':'pri'}" data-o="${i}">${o}</button>`).join('')}</div>`}
+
+$('hand').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&waiter){const w=waiter;waiter=null;w(+b.dataset.i)}});
+$('prompt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;if(waiter){const w=waiter;waiter=null;w(+b.dataset.o)}else if(!live)start()});
+function closeM(){$('modal').classList.remove('open')}
+function openM(){$('bBack').hidden=!live;$('warn').textContent='';$('modal').classList.add('open')}
+function start(){const n=+$('np').value;if(total()<n*5+3){$('warn').textContent=`Balíček je moc malý: pro ${n} hráče potřebuješ aspoň ${n*5+3} karet.`;return}closeM();play()}
+$('start').addEventListener('click',start);$('bBack').addEventListener('click',closeM);$('bMenu').addEventListener('click',openM);
+$('bLog').addEventListener('click',e=>{const o=$('log').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&live)closeM()});
+newG(3);G.log=[];render('Nastav hru a rozdej.');
+}
+</script>
+</body>
+</html>

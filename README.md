@@ -1,0 +1,49 @@
+# Zajcobraní
+
+Karetní hra o tom, kdo se schová, uskočí a zasadí tvrdé pohledy. Deck-building pro 2–5 hráčů, hratelná v prohlížeči proti počítačovým zajícům.
+
+- **Hra:** otevři `public/index.html` (samostatný soubor, žádný server ani build není potřeba).
+- **Simulátor:** `sim/` – Python (bez závislostí), slouží k ladění složení balíčku.
+
+## Doporučený balíček (32 karet)
+
+4 PRAVÁ, 4 LEVÁ, 4 DOMU, 8 STROM, 8 ČUMÍ, 3 ŤAPŤAP, 1 ZÁDA. Bonus: druhé ZÁDA (33 karet).
+Hra trvá kolem 15 kol při 2–5 hráčích. Základní sada (31 karet) trvá 44–48 kol.
+
+Výhoda začínajícího hráče (výhra bez úpravy → když začínající dostane jen 4 karty; férově):
+
+| Hráčů | bez úpravy | 4 karty | férově |
+|---|---|---|---|
+| 2 | 56 % | 39 % | 50 % |
+| 3 | 43 % | 33 % | 33 % |
+| 4 | 29 % | 22 % | 25 % |
+| 5 | 23 % | 18 % | 20 % |
+
+## Výklad pravidel, podle kterého hra i simulátor běží
+
+- **PRAVÁ / LEVÁ:** dál hraje hráč po pravé / levé ruce toho, kdo kartu zahrál.
+- **DOMU:** vyloží se před hráče (chrání před ČUMÍ, ZÁDA, STROM). Na začátku jeho dalšího tahu ji odhodí a dobere.
+- **STROM:** další hráč vynechá tah, ledaže zahraje další STROM.
+- **ČUMÍ:** soused (další nebo předchozí) přijde o 1 MAX a odhodí zvolenou kartu, nedobírá. Lze zahrát víc najednou. ŤAPŤAP zablokuje jedno ČUMÍ.
+- **ZÁDA:** karta naslepo od libovolného hráče, jemu MAX −1, tobě +1. ŤAPŤAP nepomůže. Druhý hráč si nic nedobírá. V balíčku jen jednou (s bonusem dvakrát).
+- Hráč s MAX 0 vypadává, vyhrává poslední ve hře.
+
+## Nasazení na Cloudflare (Workers statické soubory)
+
+```
+npx wrangler login
+npx wrangler deploy
+```
+
+Výsledek: `https://zajcobrani.<tvůj-subdomén>.workers.dev`. Konfigurace je ve `wrangler.jsonc`, nasazuje se jen složka `public/`.
+
+## Úpravy
+
+Zdroj hry je `src/src.html` + kresby `src/img/`. Po úpravě:
+
+```
+python3 src/build.py
+```
+
+Simulace: `python3 sim/analyze.py` (základní sada), `sim/sweep2.py` (hledání složení), `sim/firstp.py` (výhoda začínajícího).
+Simulátor používá pro hráče jednoduchou strategii (`SmartAI` v `sim/zajco.py`), takže čísla jsou orientační.
