@@ -50,3 +50,7 @@ Simulátor používá pro hráče jednoduchou strategii (`SmartAI` v `sim/zajco.
 
 ## 3D scéna
 Hra používá [three.js](https://threejs.org/) r150 (MIT), uloženo lokálně v `public/vendor/three.min.js`. Bez WebGL se automaticky použije 2D varianta.
+
+## Dvě verze
+- `index.html` – hra (3D, bez nápověd na kartách, ruční lízání, hotseat 1–5 lidí).
+- `lab.html` – laboratoř (2D): pravidla, úpravy balíčku, nastavení a „Simulovat“ (počítač proti počítači, medián kol, výhoda začínajícího).
