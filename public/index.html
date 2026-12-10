@@ -117,7 +117,7 @@ button.pri{background:var(--paper);color:var(--ink)}
   .card{flex:none;scroll-snap-align:center;width:clamp(108px,26vw,138px);display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px;text-align:left;background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 #000;transition:transform .15s}
   .card h3{font-size:18px}.card .art{height:84px;width:100%;color:var(--ink)}
   .card p{margin:0;font-size:13px;line-height:1.3}
-  .card.can{cursor:pointer;outline:2px solid transparent}.card.can:hover,.card.can:focus-visible{transform:translateY(-8px)}
+  .card.can{cursor:pointer;outline:2px solid transparent}.card.sel{outline:3px solid var(--acc)}.card.can:hover,.card.can:focus-visible,.card.sel{transform:translateY(-8px)}
   .card:disabled{cursor:default}
   .card.mini{position:absolute;inset:0;width:auto;padding:4px 5px;gap:0;box-shadow:2px 4px 0 #0a2016;animation:pop .35s ease-out}
   .card.mini h3{font-size:13px}.card.mini .art{height:auto;flex:1}
@@ -207,9 +207,9 @@ body.m-game .card p{display:none}
 #played .pc .art{height:auto;flex:1}
 .lastc{position:absolute;right:10px;bottom:10px;z-index:3;max-width:48%;padding:7px 12px;border-radius:999px;background:rgba(10,30,29,.85);border:1px solid var(--line);font:700 13px "Courier Prime",monospace}
 .lastc:empty{display:none}
-body.m-game .hand{overflow:visible;justify-content:center;gap:0;padding:14px 12px 16px;min-height:200px;scroll-snap-type:none}
+body.m-game .hand{touch-action:none;overflow:visible;justify-content:center;gap:0;padding:14px 12px 16px;min-height:200px;scroll-snap-type:none}
 body.m-game .hand .card{min-height:170px;transform-origin:50% 130%;transform:translateY(var(--y,0px)) rotate(var(--r,0deg));box-shadow:-3px 3px 0 rgba(0,0,0,.6)}
-body.m-game .hand .card.can:hover,body.m-game .hand .card.can:focus-visible{transform:translateY(calc(var(--y,0px) - 16px)) rotate(0deg);z-index:60!important}
+body.m-game .hand .card.sel,body.m-game .hand .card.can:hover,body.m-game .hand .card.can:focus-visible{transform:translateY(calc(var(--y,0px) - 16px)) rotate(0deg);z-index:60!important}
 body.m-lab .bar h1 small{font:400 14px "Courier Prime",monospace;color:var(--acc)}
 .simbox{margin-top:14px}.simbox table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}.simbox td,.simbox th{padding:4px 8px;border-bottom:1px solid var(--line);text-align:right}.simbox td:first-child,.simbox th:first-child{text-align:left}
 .dkbtn{display:none;position:absolute;z-index:4;width:84px;height:116px;padding:0;transform:translate(-50%,-62%);border:3px solid var(--acc);border-radius:12px;background:rgba(255,138,61,.12);animation:wantp 1s ease-in-out infinite}
@@ -373,7 +373,7 @@ function fx(p,t,cls=''){if(G.q)return;const o=G.pos[p];if(!o)return;const e=docu
 function beam(a,b){if(G.q)return;const A=G.pos[a],B=G.pos[b];if(!A||!B)return;const l=document.createElementNS(NS,'line');l.setAttribute('x1',A.x);l.setAttribute('y1',A.y);l.setAttribute('x2',B.x);l.setAttribute('y2',B.y);$('beam').append(l);setTimeout(()=>l.remove(),700)}
 function anim(p,c){if(G.q)return;S3&&S3.anim(p,c);const e=$('s'+p);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),700)}
 
-let pt=0;
+let pt=0,selC=-1,moved=false;
 function showPlay(p,c,verb=' zahrál'){if(G.q)return Promise.resolve();const e=$('played'),who=Y(p)?'Zahrál jsi':nm(p)+verb;
   e.innerHTML=`<div class="pw">${who}</div><div class="card pc"><h3>${DEF[c][0]}</h3>${ic(c,'art')}</div>`;e.classList.add('on');
   $('lastc').textContent=`${who}: ${DEF[c][0]}`;clearTimeout(pt);pt=setTimeout(()=>e.classList.remove('on'),(G.P[p].human?1300:2000)*SPD());
@@ -384,8 +384,8 @@ async function focus(q){if(G.q||G.H<2||G.view===q){G.act=q;return}
   G.act=-1;render();$('passN').textContent=G.P[q].name;$('pass').hidden=false;
   await new Promise(r=>passR=r);$('pass').hidden=true;G.view=q;G.act=q;seats();S3&&S3.game()}
 function answer(v){const w=waiter;waiter=null;if(w)w(v)}
-async function waitFor(who,msg,o={}){await focus(who);const ok=o.ok||(()=>true);
-  for(;;){G.w={msg,...o};render();const a=await new Promise(r=>waiter=r);if(ok(a)){G.w=null;if(G.H>1)G.act=-1;render();return a}}}
+async function waitFor(who,msg,o={}){await focus(who);selC=-1;const ok=o.ok||(()=>true);
+  for(;;){G.w={msg,...o};render();const a=await new Promise(r=>waiter=r);if(ok(a)){G.w=null;selC=-1;if(G.H>1)G.act=-1;render();return a}}}
 const pickCard=async(who,msg)=>(await waitFor(who,msg,{cards:true,ok:a=>a.t==='c'})).i;
 const pickSeat=async(who,msg,t)=>t[(await waitFor(who,msg,{seats:t,opts:t.map(q=>`${nm(q)} (MAX ${G.P[q].max})`),ok:a=>a.t==='s'||a.t==='o'})).i];
 async function take(p,n=1){const P=G.P[p];for(let i=0;i<n;i++){
@@ -476,7 +476,7 @@ async function runSim(){const N=Math.max(10,Math.min(2000,+$('simn').value||300)
 
 // ---------- vykreslení
 const pips=m=>'<s></s>'.repeat(Math.max(0,Math.min(m,9)));
-const card=(c,i,can)=>`<button class="card${can?' can':''}" ${can?`data-i="${i}"`:'disabled'} aria-label="${DEF[c][0]}${MODE==='lab'?': '+DEF[c][1]:''}"><h3>${DEF[c][0]}</h3>${ic(c,'art')}<p>${DEF[c][1]}</p></button>`;
+const card=(c,i,can)=>`<button class="card${can?' can':''}${can&&i===selC?' sel':''}" ${can?`data-i="${i}"`:'disabled'} aria-label="${DEF[c][0]}${MODE==='lab'?': '+DEF[c][1]:''}"><h3>${DEF[c][0]}</h3>${ic(c,'art')}<p>${DEF[c][1]}</p></button>`;
 function render(msg,opts){if(!G||G.q)return;const cur=G.cur,V=G.view,vp=G.P[V],w=G.w;
   for(let i=0;i<G.n;i++){const P=G.P[i],e=$('s'+i);if(!e)continue;e.classList.toggle('cur',i===cur);e.classList.toggle('out',!P.alive);e.classList.toggle('tgt',!!(w&&w.seats&&w.seats.includes(i)));
     e.querySelector('.rb').innerHTML=ic('cumi','fig')+(P.domu?ic('domu','home'):'')+(P.tree?ic('strom','tr'):'');
@@ -497,7 +497,10 @@ function render(msg,opts){if(!G||G.q)return;const cur=G.cur,V=G.view,vp=G.P[V],w
 function fanHand(){if(MODE!=='game')return;const h=$('hand'),cs=[...h.children],n=cs.length;if(!n)return;const W=h.clientWidth-48,cw=Math.min(138,Math.max(84,W*.3)),st=n>1?Math.min(cw+10,(W-cw)/(n-1)):0,m=(n-1)/2;
   cs.forEach((c,i)=>{c.style.width=cw+'px';c.style.marginLeft=i?(st-cw)+'px':'0';c.style.zIndex=i+1;c.style.setProperty('--r',((i-m)*Math.min(4,14/n)).toFixed(1)+'deg');c.style.setProperty('--y',(Math.pow(i-m,2)*1.4).toFixed(1)+'px')})}
 addEventListener('resize',fanHand);
-$('hand').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b&&waiter&&G.w&&G.w.cards)answer({t:'c',i:+b.dataset.i})});
+const pick=i=>{selC=i;[...$('hand').children].forEach(c=>c.classList.toggle('sel',+c.dataset.i===i))};
+$('hand').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(moved){moved=false;return}if(!b||!waiter||!G.w||!G.w.cards)return;const i=+b.dataset.i;if(i===selC)answer({t:'c',i});else pick(i)});
+$('hand').addEventListener('pointerdown',()=>{moved=false});
+$('hand').addEventListener('pointermove',e=>{if(!(e.buttons||e.pointerType==='touch')||!waiter||!G||!G.w||!G.w.cards)return;const b=document.elementFromPoint(e.clientX,e.clientY),c=b&&b.closest&&b.closest('#hand [data-i]');if(c&&+c.dataset.i!==selC){pick(+c.dataset.i);moved=true}});
 $('prompt').addEventListener('click',e=>{const b=e.target.closest('[data-o]');if(!b)return;if(waiter&&G.w)answer({t:'o',i:+b.dataset.o});else if(!live)start()});
 $('seats').addEventListener('click',e=>{const s=e.target.closest('.seat');if(!s||!waiter||!G||!G.w||!G.w.seats)return;const k=G.w.seats.indexOf(+s.id.slice(1));if(k>=0)answer({t:'s',i:k})});
 const dkClick=()=>{if(waiter&&G&&G.w&&G.w.deck)answer({t:'d'})};
