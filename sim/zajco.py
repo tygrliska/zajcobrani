@@ -17,7 +17,7 @@ from collections import Counter
 CARDS = ["PRAVA", "LEVA", "DOMU", "STROM", "CUMI", "TAPTAP", "ZADA"]
 BASE = {"PRAVA": 7, "LEVA": 7, "DOMU": 5, "STROM": 6, "CUMI": 3, "TAPTAP": 2, "ZADA": 1}
 
-RULES = dict(start_max=5, multi_cumi=True, turn_cap=600)
+RULES = dict(start_max=5, multi_cumi=True, turn_cap=600, domu_draw=False)
 
 
 class Game:
@@ -115,6 +115,8 @@ class Game:
         elif card == "DOMU":
             self.hand[p].remove("DOMU")
             self.domu[p] = True  # no draw now
+            if self.R.get('domu_draw'):
+                self.draw(p)
         elif card == "STROM":
             self.play_strom(p)
             self._done(p, [card])

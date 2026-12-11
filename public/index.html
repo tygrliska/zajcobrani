@@ -176,7 +176,8 @@ input[type=number]{width:74px}
     <label>Balíček <select id="preset"><option value="rec">Doporučený (32)</option><option value="bonus">Doporučený + bonusové ZÁDA (33)</option><option value="base">Základní sada (31, dle pravidel)</option><option value="own">Vlastní</option></select></label>
     <label>Zajíci <select id="lvl"><option value="smart">Chytří</option><option value="easy">Nešikové</option></select></label>
     <label>Tempo <select id="spd"><option value="slow">Pomalu</option><option value="norm" selected>Normálně</option><option value="fast">Rychle</option><option value="step">Po krocích (klepni Dál)</option></select></label>
-    <label class="lab"><input type="checkbox" id="hc"> Začínající dostane jen 4 karty (doporučeno pro 3–5 hráčů)</label>
+    <label class="lab"><input type="checkbox" id="hc"> Vyrovnat začínajícího: 2 hráči = začínající má MAX 4, 3 hráči = začíná se 4 kartami, 4–5 hráčů = bez vyrovnání</label>
+    <label class="lab"><input type="checkbox" id="oc"> Zkouška pravidla: jen 1 ČUMÍ za tah</label>
   </div>
   <label class="lab"><input type="checkbox" id="md" checked> Lízání ručně (klik na balíček)</label>
   <div class="lab"><h3>Karty a jejich počty v balíčku</h3>
@@ -376,8 +377,8 @@ function addStat(win){try{const s=JSON.parse(localStorage.getItem('zajc-stats')|
 renderCounts();showStats();
 $('cl').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;counts[k]=Math.max(0,Math.min(20,+e.target.value||0));$('preset').value='own';$('sz').textContent=`Balíček: ${total()} karet`;save()});
 $('preset').addEventListener('change',e=>{if(PRE[e.target.value]){counts={...PRE[e.target.value]};renderCounts()}save()});
-$('np').addEventListener('change',()=>{$('hc').checked=+$('np').value>=3;fillNh();save()});
-['hc','lvl','spd','nh','md'].forEach(id=>$(id).addEventListener('change',save));
+$('np').addEventListener('change',()=>{$('hc').checked=+$('np').value<=3;fillNh();save()});
+['hc','oc','lvl','spd','nh','md'].forEach(id=>$(id).addEventListener('change',save));
 
 // ---------- pomocné
 const Y=p=>!!G&&G.H===1&&p===0;
@@ -453,7 +454,7 @@ async function turn(p){const P=G.P[p];
   else if(c==='STROM'){discardCard(p,c);strom(p);await take(p)}
   else if(c==='TAPTAP'){discardCard(p,c);await take(p);log(Y(p)?'Ťapkáš naprázdno.':`${nm(p)} ťapká naprázdno.`)}
   else if(c==='CUMI'){let k=0;
-    while(P.hand.includes('CUMI')&&P.alive&&living()>1){
+    while(P.hand.includes('CUMI')&&P.alive&&living()>1&&!($('oc').checked&&k>=1)){
       if(k&&P.human){const a=await waitFor(p,'Další ČUMÍ?',{cards:true,opts:['Konec'],ok:a=>a.t==='o'||(a.t==='c'&&P.hand[a.i]==='CUMI')});if(a.t==='o')break}
       const t=[...new Set([nxt(p,1),nxt(p,-1)])].filter(q=>q!==p&&G.P[q].alive&&!G.P[q].domu);
       P.hand.splice(P.hand.indexOf('CUMI'),1);if(!G.q&&S3)S3.fly(p,'CUMI');await showPlay(p,'CUMI');G.disc.push('CUMI');G.last='CUMI';k++;
@@ -481,7 +482,7 @@ function newG(n,H,q){const deck=[];K.forEach(k=>{for(let i=0;i<counts[k];i++)dec
   if(!q){seats();S3&&S3.game()}}
 
 async function play(q){const id=++gid;const n=+$('np').value,H=q?0:Math.min(n,+$('nh').value);waiter=null;passR=null;$('pass').hidden=true;$('played').classList.remove('on');$('lastc').textContent='';newG(n,H,q);live=!q;
-  let p=Math.floor(Math.random()*n);const st=p;if($('hc').checked)G.disc.push(G.P[p].hand.pop());
+  let p=Math.floor(Math.random()*n);const st=p;if($('hc').checked){if(n===2)G.P[p].max=4;else if(n===3)G.disc.push(G.P[p].hand.pop())}
   log(Y(p)?'Začínáš ty – naposledy jsi viděl zajíce.':`Začíná ${nm(p)} – naposledy viděl zajíce.`);let turns=0;
   while(living()>1){if(id!==gid)return;G.cur=p;G.tl=[];G.say=G.P[p].human?'':`${nm(p)} je na tahu…`;render();if(!G.P[p].human)await wt(G.P[G.view].alive?1100:200);if(id!==gid)return;
     await turn(p);if(id!==gid)return;if(!q&&!G.P[p].human&&living()>1){render();await wt(900);if($('spd').value==='step'&&G.H>0)await cont();if(id!==gid)return}turns++;if(q&&turns>3000)break;if(living()<2)break;p=nxt(p)}
@@ -542,7 +543,7 @@ $('bDisc').addEventListener('click',()=>{const o=$('dscp').hidden;$('dscp').hidd
 $('stage').addEventListener('click',e=>{if(waiter&&G&&G.w&&G.w.stay&&!e.target.closest('button'))answer({t:'o',i:0})});
 function closeM(){$('modal').classList.remove('open')}
 function openM(){$('bBack').hidden=!live;$('warn').textContent='';$('modal').classList.add('open')}
-function start(){const n=+$('np').value;if(MODE!=='lab')counts={...(PRE[$('preset').value]||PRE.rec)};if(total()<n*5+3){$('warn').textContent=`Balíček je moc malý: pro ${n} hráče potřebuješ aspoň ${n*5+3} karet.`;return}closeM();sfx('play');play()}
+function start(){const n=+$('np').value;if(MODE!=='lab')$('hc').checked=n<=3;if(MODE!=='lab')counts={...(PRE[$('preset').value]||PRE.rec)};if(total()<n*5+3){$('warn').textContent=`Balíček je moc malý: pro ${n} hráče potřebuješ aspoň ${n*5+3} karet.`;return}closeM();sfx('play');play()}
 $('start').addEventListener('click',start);$('bBack').addEventListener('click',closeM);$('bMenu').addEventListener('click',openM);
 $('bLog').addEventListener('click',e=>{const o=$('log').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&live)closeM()});
