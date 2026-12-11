@@ -159,18 +159,21 @@ input[type=number]{width:74px}
 <div class="modal open" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sheet">
   <h2 id="mt">Zajcobraní</h2>
   <p>Karetní hra o tom, kdo se schová, uskočí a zasadí tvrdé pohledy. Sedíš v lese v kruhu s počítačovými zajíci.</p>
-  <div class="lab"><h3>Pravidla</h3>
+  <div class="lab"><h3>Pravidla (podle nové karty pravidel)</h3>
   <ol>
-    <li>Každý dostane 5 karet. Zahraješ libovolnou, pak ji odhodíš a dobereš novou.</li>
-    <li>Hraje se po pravé nebo levé ruce podle karty PRAVÁ a LEVÁ.</li>
-    <li>Kdo klesne na MAX 0, vypadává. Vyhrává poslední zajíc ve hře.</li>
-    <li>Při výběru cíle (ČUMÍ, ZÁDA) klikni na jmenovku zajíce, nebo na tlačítko v liště.</li>
+    <li>Hra je pro 2 a více hráčů. Zamíchej a rozdej každému 5 karet (MAX KARET = 5, jako prsty na ruce).</li>
+    <li>Ze zbylých karet je lícem dolů dobírací hromádka, vedle ní lícem nahoru hromádka odhozených karet. Když dobírací dojde, odhoz se zamíchá a stane se novou dobírací.</li>
+    <li>Začíná ten, kdo naposledy spatřil zajíce, králíka nebo krále (v aplikaci se losuje).</li>
+    <li>Hráč zahraje libovolnou kartu z ruky, ta se vyhodnotí podle své funkce, položí se na odhoz a hráč dobere novou (ODHOĎ a DOBER). Pak je na tahu další hráč.</li>
+    <li>Když MAX KARET hráče klesne na 0, je vyřazen. Vyhrává poslední hráč ve hře.</li>
+    <li>Základní sada má 31 karet: 7× PRAVÁ, 7× LEVÁ, 5× DOMU, 6× STROM, 3× ČUMÍ, 2× ŤAPŤAP, 1× ZÁDA. Bonusové balíčky přidávají KARTY a MKARTY.</li>
+    <li>Cíl ČUMÍ nebo ZÁDA zvolíš kliknutím na jmenovku zajíce, nebo tlačítkem v liště.</li>
   </ol></div>
   <h3>Nastavení hry</h3>
   <div class="opts">
     <label>Hráčů celkem <select id="np"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
     <label>Lidských hráčů (hotseat) <select id="nh"></select></label>
-    <label class="lab">Balíček <select id="preset"><option value="rec">Doporučený (32)</option><option value="bonus">Doporučený + bonusové ZÁDA (33)</option><option value="base">Základní sada (31)</option><option value="own">Vlastní</option></select></label>
+    <label>Balíček <select id="preset"><option value="rec">Doporučený (32)</option><option value="bonus">Doporučený + bonusové ZÁDA (33)</option><option value="base">Základní sada (31, dle pravidel)</option><option value="own">Vlastní</option></select></label>
     <label>Zajíci <select id="lvl"><option value="smart">Chytří</option><option value="easy">Nešikové</option></select></label>
     <label>Tempo <select id="spd"><option value="slow">Pomalu</option><option value="norm" selected>Normálně</option><option value="fast">Rychle</option><option value="step">Po krocích (klepni Dál)</option></select></label>
     <label class="lab"><input type="checkbox" id="hc"> Začínající dostane jen 4 karty (doporučeno pro 3–5 hráčů)</label>
@@ -229,7 +232,7 @@ body.m-lab .bar h1 small{font:400 14px "Courier Prime",monospace;color:var(--acc
 <script>
 {
 const $=id=>document.getElementById(id);
-const DEF={PRAVA:['PRAVÁ','Dál hraje hráč po tvé pravici.'],LEVA:['LEVÁ','Dál hraje hráč po tvé levici.'],DOMU:['DOMU','Polož před sebe: chrání před ČUMÍ, ZÁDA a STROM. Příště ji odhoď a dober.'],STROM:['STROM','Další hráč vynechá tah, ledaže zahraje STROM.'],CUMI:['ČUMÍ','Soused: MAX −1 a odhodí kartu. Lze víc najednou.'],TAPTAP:['ŤAPŤAP','Uskoč před ČUMÍ. Odhoď a dober.'],ZADA:['ZÁDA','Vezmi komukoli kartu naslepo: jemu MAX −1, tobě +1.']};
+const DEF={PRAVA:['PRAVÁ','Změň směr hry po směru hodinových ručiček (doprava).'],LEVA:['LEVÁ','Změň směr hry proti směru hodinových ručiček (doleva).'],DOMU:['DOMU','Polož před sebe lícem nahoru: chrání před ČUMÍ, ZÁDA a STROM. Při svém příštím tahu ji odhoď a dober.'],STROM:['STROM','Následující hráč vynechá tah, pokud nezahraje další STROM.'],CUMI:['ČUMÍ','MAX KARET dalšího nebo předchozího hráče −1. Terč odhodí 1 kartu a nedobírá. V jednom tahu jde zahrát víc ČUMÍ.'],TAPTAP:['ŤAPŤAP','Když se staneš terčem ČUMÍ, zahraj ŤAPŤAP a poškození se zruší. Odhoď a dober.'],ZADA:['ZÁDA','Vyber libovolného hráče a kartu z jeho ruky: jemu MAX −1, tobě MAX +1. ŤAPŤAP nepomůže.']};
 const K=Object.keys(DEF);
 const PRE={rec:{PRAVA:4,LEVA:4,DOMU:4,STROM:8,CUMI:8,TAPTAP:3,ZADA:1},bonus:{PRAVA:4,LEVA:4,DOMU:4,STROM:8,CUMI:8,TAPTAP:3,ZADA:2},base:{PRAVA:7,LEVA:7,DOMU:5,STROM:6,CUMI:3,TAPTAP:2,ZADA:1}};
 const SIM=[["Základní sada",31,"48","45","44","53 / 38 / 28 %","33 %"],["Doporučený: 4 PRAVÁ, 4 LEVÁ, 4 DOMU, 8 STROM, 8 ČUMÍ, 3 ŤAPŤAP, 1 ZÁDA",32,"16","15","15","55 / 44 / 30 %","25 %",1],["Doporučený + začínající má 4 karty",32,"16","16","16","39 / 33 / 22 %","25 %"],["Doporučený + bonusové ZÁDA",33,"16","15","15","57 / 44 / 29 %","24 %"],["Doporučený se 6 ČUMÍ",32,"24","23","23","55 / 42 / 29 %","28 %"],["Doporučený s 10 ČUMÍ",32,"10","11","11","57 / 45 / 30 %","22 %"],["Doporučený + 8 PRAVÁ/LEVÁ",40,"21","20","20","54 / 41 / 28 %","30 %"],["Doporučený ×2",64,"16","19","19","57 / 43 / 29 %","27 %"]];
@@ -355,8 +358,8 @@ const S3=(()=>{
 function renderCounts(){$('cl').innerHTML=K.map(k=>`<li>${ic(k)}<div><b>${DEF[k][0]}</b><span>${DEF[k][1]}</span></div><input type="number" min="0" max="20" value="${counts[k]}" data-k="${k}" aria-label="Počet karet ${DEF[k][0]}"></li>`).join('');$('sz').textContent=`Balíček: ${total()} karet`}
 function fillNh(){const n=+$('np').value,cur=+$('nh').value||1,lo=MODE==='lab'?0:1;$('nh').innerHTML=Array.from({length:n-lo+1},(_,i)=>`<option>${i+lo}</option>`).join('');$('nh').value=Math.max(lo,Math.min(n,cur))}
 function save(){try{localStorage.setItem('zajc'+(MODE==='lab'?'-lab':''),JSON.stringify({v:4,counts,np:$('np').value,nh:$('nh').value,md:$('md').checked,preset:$('preset').value,hc:$('hc').checked,lvl:$('lvl').value,spd:$('spd').value}))}catch(e){}}
-try{const s=JSON.parse(localStorage.getItem('zajc'+(MODE==='lab'?'-lab':''))||'null');if(s&&s.v===4){counts=s.counts;$('np').value=s.np;fillNh();$('nh').value=s.nh;$('md').checked=s.md!==false;$('preset').value=MODE==='lab'?s.preset:'rec';$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
-if(MODE!=='lab')counts={...PRE.rec};fillNh();
+try{const s=JSON.parse(localStorage.getItem('zajc'+(MODE==='lab'?'-lab':''))||'null');if(s&&s.v===4){counts=s.counts;$('np').value=s.np;fillNh();$('nh').value=s.nh;$('md').checked=s.md!==false;$('preset').value=MODE==='lab'?s.preset:(s.preset==='base'?'base':'rec');$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
+if(MODE!=='lab'){[...$('preset').options].forEach(o=>{if(o.value==='bonus'||o.value==='own')o.remove()});counts={...(PRE[$('preset').value]||PRE.rec)}}fillNh();
 try{if(MODE==='game'&&!localStorage.getItem('zajc'))$('spd').value='slow'}catch(e){}
 function showStats(){try{const s=JSON.parse(localStorage.getItem('zajc-stats')||'{}');$('stats').textContent=s.g&&MODE!=='lab'?`Odehráno ${s.g} her, vyhráno ${s.w||0}.`:''}catch(e){}}
 function addStat(win){try{const s=JSON.parse(localStorage.getItem('zajc-stats')||'{}');s.g=(s.g||0)+1;if(win)s.w=(s.w||0)+1;localStorage.setItem('zajc-stats',JSON.stringify(s))}catch(e){}showStats()}
@@ -524,7 +527,7 @@ $('bDisc').addEventListener('click',()=>{const o=$('dscp').hidden;$('dscp').hidd
 $('stage').addEventListener('click',e=>{if(waiter&&G&&G.w&&G.w.stay&&!e.target.closest('button'))answer({t:'o',i:0})});
 function closeM(){$('modal').classList.remove('open')}
 function openM(){$('bBack').hidden=!live;$('warn').textContent='';$('modal').classList.add('open')}
-function start(){const n=+$('np').value;if(MODE!=='lab')counts={...PRE.rec};if(total()<n*5+3){$('warn').textContent=`Balíček je moc malý: pro ${n} hráče potřebuješ aspoň ${n*5+3} karet.`;return}closeM();sfx('play');play()}
+function start(){const n=+$('np').value;if(MODE!=='lab')counts={...(PRE[$('preset').value]||PRE.rec)};if(total()<n*5+3){$('warn').textContent=`Balíček je moc malý: pro ${n} hráče potřebuješ aspoň ${n*5+3} karet.`;return}closeM();sfx('play');play()}
 $('start').addEventListener('click',start);$('bBack').addEventListener('click',closeM);$('bMenu').addEventListener('click',openM);
 $('bLog').addEventListener('click',e=>{const o=$('log').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&live)closeM()});
