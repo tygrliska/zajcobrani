@@ -175,7 +175,7 @@ input[type=number]{width:74px}
     <label>Lidských hráčů (hotseat) <select id="nh"></select></label>
     <label>Balíček <select id="preset"><option value="rec">Doporučený (32)</option><option value="bonus">Doporučený + bonusové ZÁDA (33)</option><option value="base">Základní sada (31, dle pravidel)</option><option value="own">Vlastní</option></select></label>
     <label>Zajíci <select id="lvl"><option value="smart">Chytří</option><option value="easy">Nešikové</option></select></label>
-    <label>Tempo <select id="spd"><option value="slow">Pomalu</option><option value="norm" selected>Normálně</option><option value="fast">Rychle</option><option value="step">Po krocích (klepni Dál)</option></select></label>
+    <label>Tempo <select id="spd"><option value="vslow">Velmi pomalu</option><option value="slow">Pomalu</option><option value="norm" selected>Normálně</option><option value="fast">Rychle</option><option value="step">Po krocích (klepni Dál)</option></select></label>
     <label class="lab"><input type="checkbox" id="hc"> Vyrovnat začínajícího: 2 hráči = začínající má MAX 4, 3 hráči = začíná se 4 kartami, 4–5 hráčů = bez vyrovnání</label>
     <label class="lab"><input type="checkbox" id="oc"> Zkouška pravidla: jen 1 ČUMÍ za tah</label>
   </div>
@@ -204,6 +204,8 @@ input[type=number]{width:74px}
 <style>
 body.m-game .lab{display:none!important}
 body.m-game .card p{display:none}
+#played .pt{display:inline-block;margin-top:8px;max-width:300px;background:#fff;color:#111;font:700 17px "Work Sans",sans-serif;padding:6px 12px;border-radius:10px;box-shadow:0 3px 0 #000}
+#played .pr{display:block;width:fit-content;max-width:300px;margin:8px auto 0;background:#e5382c;color:#fff;font:700 17px "Work Sans",sans-serif;padding:6px 12px;border-radius:10px;box-shadow:0 3px 0 #6b120c}
 .alertb{position:absolute;left:50%;top:14%;transform:translate(-50%,0) scale(.8);z-index:9;pointer-events:none;opacity:0;text-align:center;padding:12px 22px;border-radius:16px;background:#e5382c;color:#fff;box-shadow:0 6px 0 #6b120c,0 0 50px rgba(229,56,44,.7);transition:opacity .15s,transform .15s;max-width:92%}
 .alertb.on{opacity:1;transform:translate(-50%,0) scale(1);animation:shk .5s 2}
 .alertb b{display:block;font:700 26px "Courier Prime",monospace;line-height:1.15}.alertb span{display:block;margin-top:3px;font:600 15px "Work Sans",sans-serif}
@@ -250,7 +252,7 @@ $('simt').innerHTML=SIM.map(r=>`<tr${r[7]?' class="rec"':''}>${r.slice(0,7).map(
 const RAB=['Ušák','Skokan','Bobek','Fousek','Zajda'];
 const VAL={TAPTAP:6,CUMI:7,ZADA:7,DOMU:4,STROM:5,PRAVA:1,LEVA:1};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-const SPD=()=>({slow:1.5,norm:1,fast:.45,step:1.2})[$('spd').value]||1;
+const SPD=()=>({vslow:2.4,slow:1.5,norm:1,fast:.45,step:1.4})[$('spd').value]||1;
 const wt=ms=>G&&G.q?Promise.resolve():sleep(ms*SPD());
 const easy=()=>$('lvl').value==='easy';
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
@@ -367,8 +369,8 @@ const S3=(()=>{
 // ---------- nastavení
 function renderCounts(){$('cl').innerHTML=K.map(k=>`<li>${ic(k)}<div><b>${DEF[k][0]}</b><span>${DEF[k][1]}</span></div><input type="number" min="0" max="20" value="${counts[k]}" data-k="${k}" aria-label="Počet karet ${DEF[k][0]}"></li>`).join('');$('sz').textContent=`Balíček: ${total()} karet`}
 function fillNh(){const n=+$('np').value,cur=+$('nh').value||1,lo=MODE==='lab'?0:1;$('nh').innerHTML=Array.from({length:n-lo+1},(_,i)=>`<option>${i+lo}</option>`).join('');$('nh').value=Math.max(lo,Math.min(n,cur))}
-function save(){try{localStorage.setItem('zajc'+(MODE==='lab'?'-lab':''),JSON.stringify({v:4,counts,np:$('np').value,nh:$('nh').value,md:$('md').checked,preset:$('preset').value,hc:$('hc').checked,lvl:$('lvl').value,spd:$('spd').value}))}catch(e){}}
-try{const s=JSON.parse(localStorage.getItem('zajc'+(MODE==='lab'?'-lab':''))||'null');if(s&&s.v===4){counts=s.counts;$('np').value=s.np;fillNh();$('nh').value=s.nh;$('md').checked=s.md!==false;$('preset').value=MODE==='lab'?s.preset:(s.preset==='base'?'base':'rec');$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
+function save(){try{localStorage.setItem('zajc'+(MODE==='lab'?'-lab':''),JSON.stringify({v:5,counts,np:$('np').value,nh:$('nh').value,md:$('md').checked,preset:$('preset').value,hc:$('hc').checked,lvl:$('lvl').value,spd:$('spd').value}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('zajc'+(MODE==='lab'?'-lab':''))||'null');if(s&&s.v===5){counts=s.counts;$('np').value=s.np;fillNh();$('nh').value=s.nh;$('md').checked=s.md!==false;$('preset').value=MODE==='lab'?s.preset:(s.preset==='base'?'base':'rec');$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
 if(MODE!=='lab'){[...$('preset').options].forEach(o=>{if(o.value==='bonus'||o.value==='own')o.remove()});counts={...(PRE[$('preset').value]||PRE.rec)}}fillNh();
 try{if(MODE==='game'&&!localStorage.getItem('zajc'))$('spd').value='slow'}catch(e){}
 function showStats(){try{const s=JSON.parse(localStorage.getItem('zajc-stats')||'{}');$('stats').textContent=s.g&&MODE!=='lab'?`Odehráno ${s.g} her, vyhráno ${s.w||0}.`:''}catch(e){}}
@@ -395,11 +397,18 @@ function anim(p,c){if(G.q)return;S3&&S3.anim(p,c);const e=$('s'+p);if(!e)return;
 
 let pt=0,at=0,selC=-1,moved=false;
 function flash(t,sub,ms=1500){if(G.q)return Promise.resolve();const a=$('alertb');a.innerHTML=`<b>${t}</b><span>${sub||''}</span>`;a.classList.add('on');$('stage').classList.add('alarm');clearTimeout(at);at=setTimeout(()=>{if(!(G.w&&G.w.urgent)){a.classList.remove('on');$('stage').classList.remove('alarm')}},ms*SPD());sfx('hit');try{navigator.vibrate&&navigator.vibrate([90,60,90])}catch(e){}return wt(ms*.75)}
-function showPlay(p,c,verb=' zahrál'){if(G.q)return Promise.resolve();const e=$('played'),who=Y(p)?'Zahrál jsi':nm(p)+verb;
+function showPlay(p,c,verb=' zahrál',tgt=''){if(G.q)return Promise.resolve();const e=$('played'),who=Y(p)?'Zahrál jsi':nm(p)+verb;
   G.P[p].last=verb===' zahrál'?DEF[c][0]:'uskočil (ŤAPŤAP)';
-  e.innerHTML=`<div class="pw">${who}</div><div class="card pc"><h3>${DEF[c][0]}</h3>${ic(c,'art')}</div>`;e.classList.add('on');
-  $('lastc').textContent=`${who}: ${DEF[c][0]}`;clearTimeout(pt);pt=setTimeout(()=>e.classList.remove('on'),(G.P[p].human?1300:2000)*SPD());
-  return wt(G.P[p].human?350:1300)}
+  e.innerHTML=`<div class="pw">${who}</div><div class="card pc"><h3>${DEF[c][0]}</h3>${ic(c,'art')}</div>${tgt?`<div class="pt">${tgt}</div>`:''}`;e.classList.add('on');
+  $('lastc').textContent=`${who}: ${DEF[c][0]}${tgt?' '+tgt.replace(/<[^>]*>/g,''):''}`;clearTimeout(pt);pt=setTimeout(()=>e.classList.remove('on'),(G.P[p].human?1500:2600)*SPD());
+  return wt(G.P[p].human?500:2000)}
+function showResult(t,ms=1700){if(G.q)return Promise.resolve();const e=$('played');let r=e.querySelector('.pr');if(!r){r=document.createElement('div');r.className='pr';e.append(r)}r.textContent=t;e.classList.add('on');clearTimeout(pt);pt=setTimeout(()=>e.classList.remove('on'),(ms+900)*SPD());return wt(ms)}
+function descPlay(p,c){const q=c==='PRAVA'?nxt(p,1):c==='LEVA'?nxt(p,-1):nxt(p),Z=Y(q);
+  if(c==='PRAVA')return `Hra pokračuje DOPRAVA · další hraje ${Y(q)?'ty':nm(q)}`;
+  if(c==='LEVA')return `Hra pokračuje DOLEVA · další hraje ${Y(q)?'ty':nm(q)}`;
+  if(c==='DOMU')return `${Y(p)?'Jsi':nm(p)+' je'} chráněn do svého příštího tahu`;
+  if(c==='STROM')return G.P[q].domu?`→ ${to(q)}: nezabere, ${Z?'jsi':'je'} DOMA`:`→ ${to(q)}: ${Z?'vynecháš tah, pokud nezahraješ STROM':'vynechá tah, pokud nezahraje STROM'}`;
+  return 'zahráno naprázdno'}
 
 // ---------- předávání zařízení a čekání na hráče
 async function focus(q){if(G.q||G.H<2||G.view===q){G.act=q;return}
@@ -423,9 +432,9 @@ async function damage(v){const P=G.P[v];P.max--;sfx('hit');fx(v,'MAX −1');anim
 async function hit(p,v){const P=G.P[v];let use=false;
   if(P.human){if(G.H>1||P.hand.includes('TAPTAP')){const a=await waitFor(v,'Zahraj kartu, nebo klepni „Nic“.',{urgent:`${nm(p)}: ČUMÍ na ${Y(v)?'tebe':nm(v)}!`,sub:'Chceš zasáhnout, nebo to necháš být?',cards:true,opts:['Nic'],ok:a=>a.t==='o'||(a.t==='c'&&P.hand[a.i]==='TAPTAP')});use=a.t==='c'}}
   else if(P.hand.includes('TAPTAP'))use=easy()?Math.random()<.5:true;
-  if(use){discardCard(v,'TAPTAP');await showPlay(v,'TAPTAP',' uskočil');await take(v);sfx('block');log(`${Y(v)?'Uskočil jsi':nm(v)+' uskočil'} – ŤAPŤAP!`);fx(v,'ŤAPŤAP!','ok');anim(v,'hop');return}
+  if(use){discardCard(v,'TAPTAP');await showPlay(v,'TAPTAP',' uskočil','ČUMÍ je zrušeno – MAX se nemění');await take(v);sfx('block');log(`${Y(v)?'Uskočil jsi':nm(v)+' uskočil'} – ŤAPŤAP!`);fx(v,'ŤAPŤAP!','ok');anim(v,'hop');return}
   if(P.human&&G.H===1)await flash(`${nm(p)}: ČUMÍ na tebe!`,'MAX −1');
-  log(`${nm(p)} → ČUMÍ na ${to(v)}: MAX −1.`,'hit');await damage(v)}
+  log(`${nm(p)} → ČUMÍ na ${to(v)}: MAX −1.`,'hit');const old=P.max;await damage(v);await showResult(P.alive?`MAX ${Y(v)?'ty':nm(v)}: ${old} → ${P.max}`:`${Y(v)?'Jsi':nm(v)+' je'} VYŘAZEN`)}
 function aiChoose(p){const h=G.P[p].hand,P=G.P[p];
   if(easy())return rnd(h);
   if(h.includes('CUMI'))return'CUMI';if(h.includes('ZADA'))return'ZADA';
@@ -447,7 +456,7 @@ async function turn(p){const P=G.P[p];
   if(!P.hand.length){await take(p);return}
   let c;if(P.human){const i=await pickCard(p,Y(p)?'Tvůj tah':'Na tahu');c=P.hand[i]}else c=aiChoose(p);
   if(!c){await take(p);return}
-  if(c!=='CUMI')await showPlay(p,c);
+  if(c!=='CUMI'&&c!=='ZADA')await showPlay(p,c,' zahrál',descPlay(p,c));
   if(c==='PRAVA'||c==='LEVA'){const d=c==='PRAVA'?1:-1;log(`${nm(p)}: ${DEF[c][0]}${G.dir===d?' (směr se nemění)':''}.`);G.dir=d;discardCard(p,c);await take(p)}
   else if(c==='DOMU'){P.hand.splice(P.hand.indexOf('DOMU'),1);P.domu=true;log(Y(p)?'Jdeš DOMU.':`${nm(p)} jde DOMU.`)}
   else if(c==='STROM'){discardCard(p,c);strom(p);await take(p)}
@@ -456,19 +465,19 @@ async function turn(p){const P=G.P[p];
     while(P.hand.includes('CUMI')&&P.alive&&living()>1&&!($('oc').checked&&k>=1)){
       if(k&&P.human){const a=await waitFor(p,'Další ČUMÍ?',{cards:true,opts:['Konec'],ok:a=>a.t==='o'||(a.t==='c'&&P.hand[a.i]==='CUMI')});if(a.t==='o')break}
       const t=[...new Set([nxt(p,1),nxt(p,-1)])].filter(q=>q!==p&&G.P[q].alive&&!G.P[q].domu);
-      P.hand.splice(P.hand.indexOf('CUMI'),1);if(!G.q&&S3)S3.fly(p,'CUMI');await showPlay(p,'CUMI');G.disc.push('CUMI');G.last='CUMI';k++;
-      if(!t.length){log(`${nm(p)}: ČUMÍ do prázdna – sousedi jsou DOMA.`);continue}
+      P.hand.splice(P.hand.indexOf('CUMI'),1);if(!G.q&&S3)S3.fly(p,'CUMI');G.disc.push('CUMI');G.last='CUMI';k++;
+      if(!t.length){await showPlay(p,'CUMI',' zahrál','naprázdno – sousedé jsou DOMA');log(`${nm(p)}: ČUMÍ do prázdna – sousedi jsou DOMA.`);continue}
       const v=P.human&&t.length>1?await pickSeat(p,'Na koho?',t):(P.human?t[0]:weakest(t));
-      anim(p,'stare');beam(p,v);render();await wt(520);
+      await showPlay(p,'CUMI',' zahrál',`→ cíl: ${Y(v)?'TY':nm(v)}`);anim(p,'stare');beam(p,v);render();await wt(520);
       await hit(p,v);render();if(living()<2)break;await wt(P.human?100:900)}
     await take(p,k)}
   else if(c==='ZADA'){discardCard(p,c);
     const t=G.P.map((x,i)=>i).filter(q=>q!==p&&G.P[q].alive&&!G.P[q].domu&&G.P[q].hand.length);
     if(t.length){const v=P.human?await pickSeat(p,'Komu bereš kartu?',t):weakest(t);
-      beam(p,v);const V=G.P[v],s=rnd(V.hand);V.hand.splice(V.hand.indexOf(s),1);P.hand.push(s);P.max++;V.max--;sfx('hit');
+      await showPlay(p,'ZADA',' zahrál',`→ bere kartu · cíl: ${Y(v)?'TY':nm(v)}`);beam(p,v);const V=G.P[v],s=rnd(V.hand);V.hand.splice(V.hand.indexOf(s),1);P.hand.push(s);P.max++;V.max--;sfx('hit');
       fx(v,'MAX −1');fx(p,'MAX +1','ok');anim(v,'shake');
-      log(`${nm(p)} ZÁDA: bere kartu ${to(v)}${G.H===1&&(p===0||v===0)?` (${DEF[s][0]})`:''}. MAX ${nm(p)} +1, ${nm(v)} −1.`,'hit');await wt(500);if(V.max<=0)eliminate(v)}
-    else log(`${nm(p)}: ZÁDA naprázdno.`);await take(p)}}
+      log(`${nm(p)} ZÁDA: bere kartu ${to(v)}${G.H===1&&(p===0||v===0)?` (${DEF[s][0]})`:''}. MAX ${nm(p)} +1, ${nm(v)} −1.`,'hit');await showResult(`MAX ${Y(p)?'ty':nm(p)}: +1 · MAX ${Y(v)?'ty':nm(v)}: −1`);if(V.max<=0)eliminate(v)}
+    else{await showPlay(p,'ZADA',' zahrál','naprázdno – nikdo nejde okrást');log(`${nm(p)}: ZÁDA naprázdno.`)};await take(p)}}
 
 function seats(){const n=G.n,v=G.view;let h='';G.pos=[];G.pos[v]={x:50,y:94};
   for(let i=0;i<n;i++){if(i===v)continue;const r=(i-v+n)%n,f=r*2*Math.PI/n,sx=Math.sin(f),cy=Math.cos(f),x=50+37*sx,y=48+31*cy,s=(n<4?.88:.66)+(n<4?.12:.34)*(1+cy)/2;G.pos[i]={x,y};
