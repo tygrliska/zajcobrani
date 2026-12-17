@@ -36,7 +36,7 @@ button.pri{background:var(--paper);color:var(--ink)}
 @media(max-width:1000px){#bLog{display:block}}
 @media(max-width:480px){.bar{gap:6px;padding:8px 10px}.bar h1{font-size:19px}.bar button{padding:6px 9px;font-size:14px}}
 </style>
-<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> V5</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
+<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> V4</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
 <div class="pass" id="pass" hidden><div><h2 id="passN"></h2><p>Předej zařízení tomuto hráči a klepni.</p><button class="pri" id="passB">Jsem to já</button></div></div>
 
 <style>
@@ -250,39 +250,6 @@ body.m-lab .bar h1 small{font:400 14px "Courier Prime",monospace;color:var(--acc
 .pass{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;text-align:center;background:#07161a;padding:24px}
 .pass[hidden]{display:none}.pass h2{font-size:34px;margin-bottom:8px}.pass p{margin:0 0 18px;color:var(--mut)}
 </style>
-<style>
-/* ---- ploché 2D vzhled (inspirace stolem s kartami): jen stůl, ruka, minimum prvků ---- */
-body.flat{--wood:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .22' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .20 0 0 0 0 .11 0 0 0 0 .05 0 0 0 .75 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background:#2a1a10}
-body.flat .col{background:var(--wood),repeating-linear-gradient(90deg,#9a7752 0 168px,#6b4e34 168px 170px,#a58157 170px 360px,#6b4e34 360px 362px,#957049 362px 520px,#6b4e34 520px 522px)}
-body.flat .stage{background:transparent}
-body.flat .forest,body.flat .fire,body.flat .clear,body.flat .ring{display:none}
-body.flat .darr{top:57%;opacity:.35;width:min(52vw,300px);margin:calc(min(52vw,300px)/-2) 0 0 calc(min(52vw,300px)/-2)}
-body.flat .game{grid-template-columns:minmax(0,1fr)}
-body.flat #bLog{display:block}
-body.flat .log{display:none;position:fixed;left:0;right:0;bottom:0;max-height:45svh;z-index:5;border-top:2px solid var(--line);border-left:0;background:rgba(18,10,6,.92)}
-body.flat .log.open{display:block}
-body.flat .bar{background:rgba(0,0,0,.38);border-bottom:0;min-height:44px}
-body.flat .bar h1{font-size:20px}
-body.flat .bar button{border:0;background:transparent;min-height:40px;font-weight:600}
-body.flat .dock{background:transparent;border:0;box-shadow:none}
-body.flat .dock.act .prompt{box-shadow:0 0 0 3px var(--acc)}
-body.flat .prompt{box-shadow:0 4px 14px rgba(0,0,0,.4)}
-body.flat .card{background:#f7f2e6;color:#2a211d;border:1px solid #cdbfa5;border-radius:11px;box-shadow:0 6px 14px rgba(0,0,0,.5)}
-body.flat .card h3{font-size:12px;letter-spacing:.12em;text-align:center}
-body.flat .card .art{height:auto;flex:1;min-height:92px;color:#2a211d}
-body.flat .card.mini{box-shadow:0 4px 10px rgba(0,0,0,.5)}
-body.flat .pile{width:clamp(86px,17vw,126px)}
-body.flat .cb{background:repeating-conic-gradient(#a02a3a 0 25%,#f3e9d8 0 50%) 0 0/13px 13px;border:5px solid #f7f2e6;border-radius:11px;box-shadow:0 6px 14px rgba(0,0,0,.5);color:transparent}
-body.flat .cb .ic{display:none}
-body.flat .pile b,body.flat .plate,body.flat .dirc,body.flat .turnb{background:rgba(25,14,8,.62)}
-body.flat .seat{z-index:2}
-body.flat .rb{width:calc(clamp(44px,8vw,60px)*var(--s));filter:drop-shadow(0 3px 4px rgba(0,0,0,.6));color:#f7f2e6}
-body.flat .seat.cur .rb{filter:drop-shadow(0 0 10px #ffc27a) drop-shadow(0 3px 4px rgba(0,0,0,.6))}
-body.flat .seat.cur .plate{background:#f7f2e6;color:#2a211d}
-body.flat .hc{gap:1px}body.flat .hc .mc{width:7px;height:10px;margin-right:-2px;background:#a02a3a;border:1px solid #f7f2e6}
-body.flat .seat.cur .hc .mc{border-color:#2a211d}
-body.flat .piles2d{top:56%}
-</style>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -312,9 +279,8 @@ function showSnd(){$('bSnd').textContent='Zvuk';$('bSnd').setAttribute('aria-pre
 $('bSnd').addEventListener('click',()=>{mute=!mute;try{localStorage.setItem('zajc-mute',mute?'1':'0')}catch(e){}showSnd();sfx('play')});showSnd();
 
 // ---------- 3D scéna (papírové divadlo); bez WebGL zůstává 2D
-const FLAT=MODE==='game'&&!/[?&]3d/.test(location.search);if(FLAT)document.body.classList.add('flat');
 const S3=(()=>{
- if(FLAT||typeof THREE==='undefined')return null;const T=THREE;let rd;
+ if(typeof THREE==='undefined')return null;const T=THREE;let rd;
  try{rd=new T.WebGLRenderer({canvas:$('gl'),antialias:true,alpha:true})}catch(e){return null}
  const stage=$('stage'),sc=new T.Scene(),cam=new T.PerspectiveCamera(42,1,.1,200),V=new T.Vector3();
  sc.fog=new T.FogExp2(0x0d2724,.03);rd.setClearColor(0x000000,0);rd.setPixelRatio(Math.min(devicePixelRatio||1,2));
@@ -523,8 +489,8 @@ async function turn(p){const P=G.P[p];
     else{await showPlay(p,'ZADA',' zahrál','naprázdno – nikdo nejde okrást');log(`${nm(p)}: ZÁDA naprázdno.`)};await take(p)}}
 
 function seats(){const n=G.n,v=G.view;let h='';G.pos=[];G.pos[v]={x:50,y:94};
-  for(let i=0;i<n;i++){if(i===v)continue;const r=(i-v+n)%n,f=r*2*Math.PI/n,sx=Math.sin(f),cy=Math.cos(f);let x=50+37*sx,y=48+31*cy,s=(n<4?.88:.66)+(n<4?.12:.34)*(1+cy)/2;if(FLAT){x=100*(n-r)/n;y=25;s=.8}G.pos[i]={x,y};
-    h+=`<div class="seat" id="s${i}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${s.toFixed(2)};--t:${FLAT?0:(-sx*9).toFixed(1)}deg;--d:${r*90}ms"><div class="rb"></div><div class="plate"></div></div>`}
+  for(let i=0;i<n;i++){if(i===v)continue;const r=(i-v+n)%n,f=r*2*Math.PI/n,sx=Math.sin(f),cy=Math.cos(f),x=50+37*sx,y=48+31*cy,s=(n<4?.88:.66)+(n<4?.12:.34)*(1+cy)/2;G.pos[i]={x,y};
+    h+=`<div class="seat" id="s${i}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${s.toFixed(2)};--t:${(-sx*9).toFixed(1)}deg;--d:${r*90}ms"><div class="rb"></div><div class="plate"></div></div>`}
   $('seats').innerHTML=h}
 function newG(n,H,q){const deck=[];K.forEach(k=>{for(let i=0;i<counts[k];i++)deck.push(k)});
   const names=Array.from({length:n},(_,i)=>H===1&&i===0?'Ty':i<H?`Hráč ${i+1}`:RAB[i-(H===1?1:H)]);
@@ -558,7 +524,7 @@ const card=(c,i,can)=>`<button class="card${can?' can':''}${can&&i===selC?' sel'
 function render(msg,opts){if(!G||G.q)return;const cur=G.cur,V=G.view,vp=G.P[V],w=G.w;
   for(let i=0;i<G.n;i++){const P=G.P[i],e=$('s'+i);if(!e)continue;e.classList.toggle('cur',i===cur);e.classList.toggle('out',!P.alive);e.classList.toggle('tgt',!!(w&&w.seats&&w.seats.includes(i)));
     e.querySelector('.rb').innerHTML=ic('cumi','fig')+(P.domu?ic('domu','home'):'')+(P.tree?ic('strom','tr'):'');
-    e.querySelector('.plate').innerHTML=`<b>${P.name}</b><span class="pp">${pips(P.max)}</span><span class="hc">${FLAT?'<i class="mc"></i>'.repeat(Math.min(P.hand.length,7)):'<i class="mc"></i>'}${P.hand.length}${P.domu?' · doma':''}${P.tree?' · strom':''}</span>${P.last&&P.alive?`<span class="lp">↳ ${P.last}</span>`:''}`}
+    e.querySelector('.plate').innerHTML=`<b>${P.name}</b><span class="pp">${pips(P.max)}</span><span class="hc"><i class="mc"></i>${P.hand.length}${P.domu?' · doma':''}${P.tree?' · strom':''}</span>${P.last&&P.alive?`<span class="lp">↳ ${P.last}</span>`:''}`}
   const want=!!(w&&w.deck);
   $('deck').innerHTML=`<div class="cb">${ic('cumi')}</div><b>balíček ${G.deck.length}</b>`;$('deck').classList.toggle('want',want);$('stage').classList.toggle('wd',want);
   $('disc').innerHTML=G.last?`<div class="card mini" aria-hidden="true"><h3>${DEF[G.last][0]}</h3>${ic(G.last,'art')}</div><b>odhoz ${G.disc.length}</b>`:`<div class="empty"></div><b>odhoz ${G.disc.length}</b>`;
