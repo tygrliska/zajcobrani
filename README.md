@@ -7,7 +7,7 @@ Karetní hra o tom, kdo se schová, uskočí a zasadí tvrdé pohledy. Deck-buil
 
 ## Doporučený balíček (32 karet)
 
-4 PRAVÁ, 4 LEVÁ, 4 DOMU, 8 STROM, 8 ČUMÍ, 3 ŤAPŤAP, 1 ZÁDA. Bonus: druhé ZÁDA (33 karet).
+4 PRAVÁ, 4 LEVÁ, 4 DOMŮ, 8 STROM, 8 ČUMÍ, 3 ŤAPŤAP, 1 ZÁDA. Bonus: druhé ZÁDA (33 karet).
 Hra trvá kolem 15 kol při 2–5 hráčích. Základní sada (31 karet) trvá 44–48 kol.
 
 Výhoda začínajícího hráče (výhra bez úpravy → když začínající dostane jen 4 karty; férově):
@@ -22,9 +22,9 @@ Výhoda začínajícího hráče (výhra bez úpravy → když začínající do
 ## Výklad pravidel, podle kterého hra i simulátor běží
 
 - **PRAVÁ / LEVÁ:** dál hraje hráč po pravé / levé ruce toho, kdo kartu zahrál.
-- **DOMU:** vyloží se před hráče (chrání před ČUMÍ, ZÁDA, STROM). Na začátku jeho dalšího tahu ji odhodí a dobere.
+- **DOMŮ:** vyloží se před hráče (chrání před ČUMÍ, ZÁDA, STROM). Na začátku jeho dalšího tahu ji odhodí a dobere.
 - **STROM:** další hráč vynechá tah, ledaže zahraje další STROM.
-- **ČUMÍ:** soused (další nebo předchozí) přijde o 1 MAX a odhodí zvolenou kartu, nedobírá. Lze zahrát víc najednou. ŤAPŤAP zablokuje jedno ČUMÍ.
+- **ČUMÍ:** soused (další nebo předchozí) přijde o 1 MAX a odhodí zvolenou kartu, nedobírá. Lze zahrát víc najednou, ale vždy na téhož hráče. ŤAPŤAP zablokuje jedno ČUMÍ.
 - **ZÁDA:** karta naslepo od libovolného hráče, jemu MAX −1, tobě +1. ŤAPŤAP nepomůže. Druhý hráč si nic nedobírá. V balíčku jen jednou (s bonusem dvakrát).
 - Hráč s MAX 0 vypadává, vyhrává poslední ve hře.
 
@@ -54,3 +54,6 @@ Hra používá [three.js](https://threejs.org/) r150 (MIT), uloženo lokálně v
 ## Dvě verze
 - `index.html` – hra (3D, bez nápověd na kartách, ruční lízání, hotseat 1–5 lidí).
 - `lab.html` – laboratoř (2D): pravidla, úpravy balíčku, nastavení a „Simulovat“ (počítač proti počítači, medián kol, výhoda začínajícího).
+
+## Variace PLNÉ BĚHY (volitelná)
+MAX KARET 5 = PLNÁ TLAPKA. Začínající hráč dostane jen 4 karty (PLNÉ BĚHY) a zvolí směr hry; ve 2 hráčích má navíc MAX 4. Kdo si po tahu nedobral, smí dobrat, dokud si další hráč nedobere za svůj tah (v aplikaci se dobírá ručně).

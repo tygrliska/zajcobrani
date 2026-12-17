@@ -168,12 +168,14 @@ input[type=number]{width:74px}
   <p>Karetní hra o tom, kdo se schová, uskočí a zasadí tvrdé pohledy. Sedíš v lese v kruhu s počítačovými zajíci.</p>
   <div class="lab"><h3>Pravidla (podle nové karty pravidel)</h3>
   <ol>
-    <li>Hra je pro 2 a více hráčů. Zamíchej a rozdej každému 5 karet (MAX KARET = 5, jako prsty na ruce).</li>
+    <li>Hra je pro 2 a více hráčů. Zamíchej a rozdej každému 5 karet (MAX KARET = 5 = PLNÁ TLAPKA, 5 prstů na přední tlapce zajíce).</li>
     <li>Ze zbylých karet je lícem dolů dobírací hromádka, vedle ní lícem nahoru hromádka odhozených karet. Když dobírací dojde, odhoz se zamíchá a stane se novou dobírací.</li>
     <li>Začíná ten, kdo naposledy spatřil zajíce, králíka nebo krále (v aplikaci se losuje).</li>
     <li>Hráč zahraje libovolnou kartu z ruky, ta se vyhodnotí podle své funkce, položí se na odhoz a hráč dobere novou (ODHOĎ a DOBER). Pak je na tahu další hráč.</li>
     <li>Když MAX KARET hráče klesne na 0, je vyřazen. Vyhrává poslední hráč ve hře.</li>
-    <li>Základní sada má 31 karet: 7× PRAVÁ, 7× LEVÁ, 5× DOMU, 6× STROM, 3× ČUMÍ, 2× ŤAPŤAP, 1× ZÁDA. Bonusové balíčky přidávají KARTY a MKARTY.</li>
+    <li>Základní sada má 31 karet: 7× PRAVÁ, 7× LEVÁ, 5× DOMŮ, 6× STROM, 3× ČUMÍ, 2× ŤAPŤAP, 1× ZÁDA. Bonusové balíčky přidávají KARTY a MKARTY.</li>
+    <li>Víc ČUMÍ za tah jde zahrát, ale všechny na téhož hráče. Kdo si po tahu nedobral, smí dobrat, dokud si další hráč nedobere za svůj tah.</li>
+    <li><b>Variace PLNÉ BĚHY</b> (volitelná): začínající dostane jen 4 karty (4 prsty na zadní tlapce) a zvolí směr hry; ve 2 hráčích má navíc MAX 4.</li>
     <li>Cíl ČUMÍ nebo ZÁDA zvolíš kliknutím na jmenovku zajíce, nebo tlačítkem v liště.</li>
   </ol></div>
   <h3>Nastavení hry</h3>
@@ -183,7 +185,7 @@ input[type=number]{width:74px}
     <label>Balíček <select id="preset"><option value="rec">Doporučený (32)</option><option value="bonus">Doporučený + bonusové ZÁDA (33)</option><option value="base">Základní sada (31, dle pravidel)</option><option value="own">Vlastní</option></select></label>
     <label>Zajíci <select id="lvl"><option value="smart">Chytří</option><option value="easy">Nešikové</option></select></label>
     <label>Tempo <select id="spd"><option value="vslow">Velmi pomalu</option><option value="slow">Pomalu</option><option value="norm" selected>Normálně</option><option value="fast">Rychle</option><option value="step">Po krocích (klepni Dál)</option></select></label>
-    <label class="lab"><input type="checkbox" id="hc"> Vyrovnat začínajícího: 2 hráči = začínající má MAX 4, 3 hráči = začíná se 4 kartami, 4–5 hráčů = bez vyrovnání</label>
+    <label><input type="checkbox" id="hc"> Variace PLNÉ BĚHY: začínající má jen 4 karty (ostatní PLNOU TLAPKU, 5) a zvolí směr hry; ve 2 hráčích má MAX 4</label>
     <label class="lab"><input type="checkbox" id="oc"> Zkouška pravidla: jen 1 ČUMÍ za tah</label>
   </div>
   <label class="lab"><input type="checkbox" id="md" checked> Lízání ručně (klik na balíček)</label>
@@ -252,10 +254,10 @@ body.m-lab .bar h1 small{font:400 14px "Courier Prime",monospace;color:var(--acc
 <script>
 {
 const $=id=>document.getElementById(id);
-const DEF={PRAVA:['PRAVÁ','Změň směr hry po směru hodinových ručiček (doprava).'],LEVA:['LEVÁ','Změň směr hry proti směru hodinových ručiček (doleva).'],DOMU:['DOMU','Polož před sebe lícem nahoru: chrání před ČUMÍ, ZÁDA a STROM. Při svém příštím tahu ji odhoď a dober.'],STROM:['STROM','Následující hráč vynechá tah, pokud nezahraje další STROM.'],CUMI:['ČUMÍ','MAX KARET dalšího nebo předchozího hráče −1. Terč odhodí 1 kartu a nedobírá. V jednom tahu jde zahrát víc ČUMÍ.'],TAPTAP:['ŤAPŤAP','Když se staneš terčem ČUMÍ, zahraj ŤAPŤAP a poškození se zruší. Odhoď a dober.'],ZADA:['ZÁDA','Vyber libovolného hráče a kartu z jeho ruky: jemu MAX −1, tobě MAX +1. ŤAPŤAP nepomůže.']};
+const DEF={PRAVA:['PRAVÁ','Změň směr hry po směru hodinových ručiček (doprava).'],LEVA:['LEVÁ','Změň směr hry proti směru hodinových ručiček (doleva).'],DOMU:['DOMŮ','Polož před sebe lícem nahoru: chrání před ČUMÍ, ZÁDA a STROM. Při svém příštím tahu ji odhoď a dober.'],STROM:['STROM','Následující hráč vynechá tah, pokud nezahraje další STROM.'],CUMI:['ČUMÍ','MAX KARET dalšího nebo předchozího hráče −1. Terč odhodí 1 kartu a nedobírá. V jednom tahu jde zahrát víc ČUMÍ, vždy na téhož hráče.'],TAPTAP:['ŤAPŤAP','Když se staneš terčem ČUMÍ, zahraj ŤAPŤAP a poškození se zruší. Odhoď a dober.'],ZADA:['ZÁDA','Vyber libovolného hráče a kartu z jeho ruky: jemu MAX −1, tobě MAX +1. ŤAPŤAP nepomůže.']};
 const K=Object.keys(DEF);
 const PRE={rec:{PRAVA:4,LEVA:4,DOMU:4,STROM:8,CUMI:8,TAPTAP:3,ZADA:1},bonus:{PRAVA:4,LEVA:4,DOMU:4,STROM:8,CUMI:8,TAPTAP:3,ZADA:2},base:{PRAVA:7,LEVA:7,DOMU:5,STROM:6,CUMI:3,TAPTAP:2,ZADA:1}};
-const SIM=[["Základní sada",31,"48","45","44","53 / 38 / 28 %","33 %"],["Doporučený: 4 PRAVÁ, 4 LEVÁ, 4 DOMU, 8 STROM, 8 ČUMÍ, 3 ŤAPŤAP, 1 ZÁDA",32,"16","15","15","55 / 44 / 30 %","25 %",1],["Doporučený + začínající má 4 karty",32,"16","16","16","39 / 33 / 22 %","25 %"],["Doporučený + bonusové ZÁDA",33,"16","15","15","57 / 44 / 29 %","24 %"],["Doporučený se 6 ČUMÍ",32,"24","23","23","55 / 42 / 29 %","28 %"],["Doporučený s 10 ČUMÍ",32,"10","11","11","57 / 45 / 30 %","22 %"],["Doporučený + 8 PRAVÁ/LEVÁ",40,"21","20","20","54 / 41 / 28 %","30 %"],["Doporučený ×2",64,"16","19","19","57 / 43 / 29 %","27 %"]];
+const SIM=[["Základní sada",31,"48","45","44","53 / 38 / 28 %","33 %"],["Doporučený: 4 PRAVÁ, 4 LEVÁ, 4 DOMŮ, 8 STROM, 8 ČUMÍ, 3 ŤAPŤAP, 1 ZÁDA",32,"16","15","15","55 / 44 / 30 %","25 %",1],["Doporučený + začínající má 4 karty",32,"16","16","16","39 / 33 / 22 %","25 %"],["Doporučený + bonusové ZÁDA",33,"16","15","15","57 / 44 / 29 %","24 %"],["Doporučený se 6 ČUMÍ",32,"24","23","23","55 / 42 / 29 %","28 %"],["Doporučený s 10 ČUMÍ",32,"10","11","11","57 / 45 / 30 %","22 %"],["Doporučený + 8 PRAVÁ/LEVÁ",40,"21","20","20","54 / 41 / 28 %","30 %"],["Doporučený ×2",64,"16","19","19","57 / 43 / 29 %","27 %"]];
 $('simt').innerHTML=SIM.map(r=>`<tr${r[7]?' class="rec"':''}>${r.slice(0,7).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 const RAB=['Ušák','Skokan','Bobek','Fousek','Zajda'];
 const VAL={TAPTAP:6,CUMI:7,ZADA:7,DOMU:4,STROM:5,PRAVA:1,LEVA:1};
@@ -377,16 +379,16 @@ const S3=(()=>{
 // ---------- nastavení
 function renderCounts(){$('cl').innerHTML=K.map(k=>`<li>${ic(k)}<div><b>${DEF[k][0]}</b><span>${DEF[k][1]}</span></div><input type="number" min="0" max="20" value="${counts[k]}" data-k="${k}" aria-label="Počet karet ${DEF[k][0]}"></li>`).join('');$('sz').textContent=`Balíček: ${total()} karet`}
 function fillNh(){const n=+$('np').value,cur=+$('nh').value||1,lo=MODE==='lab'?0:1;$('nh').innerHTML=Array.from({length:n-lo+1},(_,i)=>`<option>${i+lo}</option>`).join('');$('nh').value=Math.max(lo,Math.min(n,cur))}
-function save(){try{localStorage.setItem('zajc'+(MODE==='lab'?'-lab':''),JSON.stringify({v:5,counts,np:$('np').value,nh:$('nh').value,md:$('md').checked,preset:$('preset').value,hc:$('hc').checked,lvl:$('lvl').value,spd:$('spd').value}))}catch(e){}}
-try{const s=JSON.parse(localStorage.getItem('zajc'+(MODE==='lab'?'-lab':''))||'null');if(s&&s.v===5){counts=s.counts;$('np').value=s.np;fillNh();$('nh').value=s.nh;$('md').checked=s.md!==false;$('preset').value=MODE==='lab'?s.preset:(s.preset==='base'?'base':'rec');$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
+function save(){try{localStorage.setItem('zajc'+(MODE==='lab'?'-lab':''),JSON.stringify({v:6,counts,np:$('np').value,nh:$('nh').value,md:$('md').checked,preset:$('preset').value,hc:$('hc').checked,lvl:$('lvl').value,spd:$('spd').value}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('zajc'+(MODE==='lab'?'-lab':''))||'null');if(s&&s.v===6){counts=s.counts;$('np').value=s.np;fillNh();$('nh').value=s.nh;$('md').checked=s.md!==false;$('preset').value=MODE==='lab'?s.preset:(s.preset==='base'?'base':'rec');$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
 if(MODE!=='lab'){[...$('preset').options].forEach(o=>{if(o.value==='bonus'||o.value==='own')o.remove()});counts={...(PRE[$('preset').value]||PRE.rec)}}fillNh();
-try{if(MODE==='game'&&!localStorage.getItem('zajc'))$('spd').value='slow'}catch(e){}
+try{if(MODE==='game'&&!localStorage.getItem('zajc'))$('spd').value='vslow'}catch(e){}
 function showStats(){try{const s=JSON.parse(localStorage.getItem('zajc-stats')||'{}');$('stats').textContent=s.g&&MODE!=='lab'?`Odehráno ${s.g} her, vyhráno ${s.w||0}.`:''}catch(e){}}
 function addStat(win){try{const s=JSON.parse(localStorage.getItem('zajc-stats')||'{}');s.g=(s.g||0)+1;if(win)s.w=(s.w||0)+1;localStorage.setItem('zajc-stats',JSON.stringify(s))}catch(e){}showStats()}
 renderCounts();showStats();
 $('cl').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;counts[k]=Math.max(0,Math.min(20,+e.target.value||0));$('preset').value='own';$('sz').textContent=`Balíček: ${total()} karet`;save()});
 $('preset').addEventListener('change',e=>{if(PRE[e.target.value]){counts={...PRE[e.target.value]};renderCounts()}save()});
-$('np').addEventListener('change',()=>{$('hc').checked=+$('np').value<=3;fillNh();save()});
+$('np').addEventListener('change',()=>{fillNh();save()});
 ['hc','oc','lvl','spd','nh','md'].forEach(id=>$(id).addEventListener('change',save));
 
 // ---------- pomocné
@@ -455,7 +457,7 @@ const weakest=t=>easy()?rnd(t):shuffle(t.slice()).sort((a,b)=>G.P[a].max-G.P[b].
 function strom(p){const q=nxt(p);if(q===p)return;if(G.P[q].domu){log(`STROM – ale ${nm(q)} je DOMA.`);return}G.P[q].tree=true;fx(q,'STROM');log(`${Y(p)?'Hážeš':nm(p)+' hází'} STROM: ${Y(q)?'vynecháš':nm(q)+' vynechá'} tah, pokud ${Y(q)?'nezahraješ':'nezahraje'} STROM.`)}
 
 async function turn(p){const P=G.P[p];
-  if(P.domu){P.domu=false;G.disc.push('DOMU');log(Y(p)?'Vycházíš z DOMU.':`${nm(p)} vychází z DOMU.`);await take(p)}
+  if(P.domu){P.domu=false;G.disc.push('DOMU');log(Y(p)?'Vycházíš z DOMŮ.':`${nm(p)} vychází z DOMŮ.`);await take(p)}
   if(P.tree){P.tree=false;let ans=false;
     if(P.human){if(G.H>1||P.hand.includes('STROM')){const a=await waitFor(p,'Zahraj kartu, nebo klepni „Nic“.',{urgent:'Padá STROM!',sub:'Vynecháš tah, pokud nezahraješ STROM.',cards:true,opts:['Nic'],ok:a=>a.t==='o'||(a.t==='c'&&P.hand[a.i]==='STROM')});ans=a.t==='c'}}
     else if(P.hand.includes('STROM'))ans=easy()?Math.random()<.5:true;
@@ -466,17 +468,17 @@ async function turn(p){const P=G.P[p];
   if(!c){await take(p);return}
   if(c!=='CUMI'&&c!=='ZADA')await showPlay(p,c,' zahrál',descPlay(p,c));
   if(c==='PRAVA'||c==='LEVA'){const d=c==='PRAVA'?1:-1;log(`${nm(p)}: ${DEF[c][0]}${G.dir===d?' (směr se nemění)':''}.`);G.dir=d;discardCard(p,c);await take(p)}
-  else if(c==='DOMU'){P.hand.splice(P.hand.indexOf('DOMU'),1);P.domu=true;log(Y(p)?'Jdeš DOMU.':`${nm(p)} jde DOMU.`)}
+  else if(c==='DOMU'){P.hand.splice(P.hand.indexOf('DOMU'),1);P.domu=true;log(Y(p)?'Jdeš DOMŮ.':`${nm(p)} jde DOMŮ.`)}
   else if(c==='STROM'){discardCard(p,c);strom(p);await take(p)}
   else if(c==='TAPTAP'){discardCard(p,c);await take(p);log(Y(p)?'Ťapkáš naprázdno.':`${nm(p)} ťapká naprázdno.`)}
-  else if(c==='CUMI'){let k=0;
+  else if(c==='CUMI'){let k=0,lock=-1;
     while(P.hand.includes('CUMI')&&P.alive&&living()>1&&!($('oc').checked&&k>=1)){
       if(k&&P.human){const a=await waitFor(p,'Další ČUMÍ?',{cards:true,opts:['Konec'],ok:a=>a.t==='o'||(a.t==='c'&&P.hand[a.i]==='CUMI')});if(a.t==='o')break}
-      const t=[...new Set([nxt(p,1),nxt(p,-1)])].filter(q=>q!==p&&G.P[q].alive&&!G.P[q].domu);
+      let t=[...new Set([nxt(p,1),nxt(p,-1)])].filter(q=>q!==p&&G.P[q].alive&&!G.P[q].domu);if(lock>=0&&t.includes(lock))t=[lock];
       P.hand.splice(P.hand.indexOf('CUMI'),1);if(!G.q&&S3)S3.fly(p,'CUMI');G.disc.push('CUMI');G.last='CUMI';k++;
       if(!t.length){await showPlay(p,'CUMI',' zahrál','naprázdno – sousedé jsou DOMA');log(`${nm(p)}: ČUMÍ do prázdna – sousedi jsou DOMA.`);continue}
       const v=P.human&&t.length>1?await pickSeat(p,'Na koho?',t):(P.human?t[0]:weakest(t));
-      await showPlay(p,'CUMI',' zahrál',`→ cíl: ${Y(v)?'TY':nm(v)}`);anim(p,'stare');beam(p,v);render();await wt(520);
+      lock=v;await showPlay(p,'CUMI',' zahrál',`→ cíl: ${Y(v)?'TY':nm(v)}`);anim(p,'stare');beam(p,v);render();await wt(520);
       await hit(p,v);render();if(living()<2)break;await wt(P.human?100:900)}
     await take(p,k)}
   else if(c==='ZADA'){discardCard(p,c);
@@ -498,8 +500,10 @@ function newG(n,H,q){const deck=[];K.forEach(k=>{for(let i=0;i<counts[k];i++)dec
   if(!q){seats();S3&&S3.game()}}
 
 async function play(q){const id=++gid;const n=+$('np').value,H=q?0:Math.min(n,+$('nh').value);waiter=null;passR=null;$('pass').hidden=true;$('played').classList.remove('on');$('lastc').textContent='';newG(n,H,q);live=!q;
-  let p=Math.floor(Math.random()*n);const st=p;if($('hc').checked){if(n===2)G.P[p].max=4;else if(n===3)G.disc.push(G.P[p].hand.pop())}
-  log(Y(p)?'Začínáš ty – naposledy jsi viděl zajíce.':`Začíná ${nm(p)} – naposledy viděl zajíce.`);let turns=0;
+  let p=Math.floor(Math.random()*n);const st=p;if($('hc').checked){if(n===2)G.P[p].max=4;G.disc.push(G.P[p].hand.pop())}
+  log(Y(p)?'Začínáš ty – naposledy jsi viděl zajíce.':`Začíná ${nm(p)} – naposledy viděl zajíce.`);
+  if($('hc').checked&&n>2){let d;if(G.P[p].human){const a=await waitFor(p,'Máš PLNÉ BĚHY (4 karty). Zvol směr hry.',{opts:['Doprava','Doleva']});d=a.i===1?-1:1}else d=Math.random()<.5?1:-1;G.dir=d;log(Y(p)?`Zvolil jsi směr: ${d===1?'doprava':'doleva'}.`:`${nm(p)} volí směr: ${d===1?'doprava':'doleva'}.`);render();if(!G.P[p].human)await wt(1400)}
+  let turns=0;
   while(living()>1){if(id!==gid)return;G.cur=p;G.tl=[];G.say=G.P[p].human?'':`${nm(p)} je na tahu…`;render();if(!G.P[p].human)await wt(G.P[G.view].alive?1100:200);if(id!==gid)return;
     await turn(p);if(id!==gid)return;if(!q&&!G.P[p].human&&living()>1){render();await wt(900);if($('spd').value==='step'&&G.H>0)await cont();if(id!==gid)return}turns++;if(q&&turns>3000)break;if(living()<2)break;p=nxt(p)}
   const w=G.P.findIndex(x=>x.alive);if(q)return{w,turns,st};
@@ -559,7 +563,7 @@ $('bDisc').addEventListener('click',()=>{const o=$('dscp').hidden;$('dscp').hidd
 $('stage').addEventListener('click',e=>{if(waiter&&G&&G.w&&G.w.stay&&!e.target.closest('button'))answer({t:'o',i:0})});
 function closeM(){$('modal').classList.remove('open')}
 function openM(){$('bBack').hidden=!live;$('warn').textContent='';$('modal').classList.add('open')}
-function start(){const n=+$('np').value;if(MODE!=='lab')$('hc').checked=n<=3;if(MODE!=='lab')counts={...(PRE[$('preset').value]||PRE.rec)};if(total()<n*5+3){$('warn').textContent=`Balíček je moc malý: pro ${n} hráče potřebuješ aspoň ${n*5+3} karet.`;return}closeM();sfx('play');play()}
+function start(){const n=+$('np').value;if(MODE!=='lab')counts={...(PRE[$('preset').value]||PRE.rec)};if(total()<n*5+3){$('warn').textContent=`Balíček je moc malý: pro ${n} hráče potřebuješ aspoň ${n*5+3} karet.`;return}closeM();sfx('play');play()}
 $('start').addEventListener('click',start);$('bBack').addEventListener('click',closeM);$('bMenu').addEventListener('click',openM);
 $('bLog').addEventListener('click',e=>{const o=$('log').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&live)closeM()});
