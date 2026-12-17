@@ -36,7 +36,7 @@ button.pri{background:var(--paper);color:var(--ink)}
 @media(max-width:1000px){#bLog{display:block}}
 @media(max-width:480px){.bar{gap:6px;padding:8px 10px}.bar h1{font-size:19px}.bar button{padding:6px 9px;font-size:14px}}
 </style>
-<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> V5</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
+<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> V5</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bDisc" aria-expanded="false">Odhoz</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
 <div class="pass" id="pass" hidden><div><h2 id="passN"></h2><p>Předej zařízení tomuto hráči a klepni.</p><button class="pri" id="passB">Jsem to já</button></div></div>
 
 <style>
@@ -92,7 +92,7 @@ button.pri{background:var(--paper);color:var(--ink)}
 .pile .empty{position:absolute;inset:0;border:3px dashed rgba(244,239,223,.45);border-radius:8px}
 .l3{position:absolute;display:none;transform:translate(-50%,0);pointer-events:none;z-index:2}
 .stage.gl .l3{display:block}
-#l3a{transform:translate(-100%,0)!important}#l3b{transform:none!important}
+
 .dirc{position:absolute;left:10px;bottom:10px;z-index:2;display:flex;align-items:center;gap:8px;background:rgba(5,15,16,.75);padding:4px 12px;border-radius:20px;font:700 13px "Courier Prime",monospace;white-space:nowrap}
 .dirc .ic{width:20px;height:28px;color:var(--paper)}
 #fx{position:absolute;inset:0;pointer-events:none;z-index:4}
@@ -100,18 +100,48 @@ button.pri{background:var(--paper);color:var(--ink)}
 .fl.ok{color:var(--mint)}
 @keyframes up{to{transform:translate(-50%,-150%);opacity:0}}
 </style>
+<style>
+/* v5 stůl: jeden panel, jeden log, karty na stole */
+.game{grid-template-columns:minmax(0,1fr)}
+.dock{background:linear-gradient(180deg,#0d2724,#0a1e1d);border-top:0;padding:4px 0 0}
+.info{margin:0 max(3vw,12px);display:flex;flex-direction:column;gap:6px}
+.irow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:2px 12px}
+.irow .me{margin:0;font:700 15px "Courier Prime",monospace}
+.irow .turnb{flex:1 1 210px;min-width:0;position:static;transform:none;max-width:none;padding:0;border:0;background:none;font:400 13px "Courier Prime",monospace;white-space:normal;text-align:right}
+.info .prompt{margin:0}
+.log{display:block!important;position:static!important;max-height:84px;min-height:60px;overflow:auto;border:0!important;border-top:1px solid var(--line)!important;padding:6px max(3vw,12px)!important;font-size:13px;background:#081817;z-index:auto}
+.log.open{max-height:42svh}
+.log p{margin:0 0 3px}.log p:first-child{color:#fff;font-weight:700}.log p:not(:first-child){opacity:.7}
+#bLog{display:block!important}
+.tbl{display:flex;align-items:flex-end;justify-content:center;gap:8px;margin-top:2px;min-height:30px}
+.bks{display:flex;justify-content:center}
+.bk{display:block;width:19px;height:27px;margin-left:-11px;border-radius:3px;border:1.5px solid #f4efdf;background:repeating-conic-gradient(#a52a3a 0 25%,#f4efdf 0 50%) 0 0/7px 7px;box-shadow:0 2px 0 rgba(0,0,0,.5);transform:rotate(var(--r,0deg))}
+.bk:first-child{margin-left:0}
+.laid{position:relative;width:40px;aspect-ratio:5/7;transform:rotate(-6deg)}
+.laid.big{width:48px}
+.mylaid{position:absolute;left:50%;transform:translateX(-50%);bottom:2px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.mylaid:empty{display:none}
+.mylaid b{font:700 12px "Courier Prime",monospace;background:rgba(5,15,16,.7);padding:1px 8px;border-radius:6px}
+.stage.gl .l3,.l3{transform:translate(-50%,0)!important}
+.seat .plate .hc{display:none}
+.dirc{display:none!important}
+.stage{min-height:clamp(300px,42svh,430px)}
+.hand{min-height:190px}
+.log{max-height:72px;min-height:56px}
+@media(max-width:480px){.bar h1{font-size:16px;line-height:1}.bar h1 small{display:block;font-size:11px}.bar button{padding:4px 7px;font-size:13px;min-height:40px}.bar{gap:4px;padding:6px 8px}}
+</style>
 <main class="game">
 <section class="col">
   <div class="stage" id="stage">
     <canvas id="gl" aria-hidden="true"></canvas>
     <div class="forest" id="forest"></div><div class="fire" id="fire"></div>
     <div class="clear"></div>
-    <svg class="darr" id="darr" viewBox="0 0 100 100" aria-hidden="true"><g id="dg"><path d="M50 14 A36 36 0 1 1 14 50" fill="none" stroke="#f4efdf" stroke-width="3.5" stroke-linecap="round" opacity=".55"/><path d="M6 60 L14 48 L24 59" fill="none" stroke="#f4efdf" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></g></svg><svg class="ring" id="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="48" rx="37" ry="31"/></svg>
+    <svg class="ring" id="ring" viewBox="0 0 100 100" preserveAspectRatio="none"><ellipse cx="50" cy="48" rx="37" ry="31"/></svg>
     <svg class="beam" id="beam" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
     <div id="seats"></div>
     <div class="piles2d"><div class="pile" id="deck"></div><div class="pile" id="disc"></div></div>
     <span class="l3" id="l3a"></span><span class="l3" id="l3b"></span>
-    <div class="dirc" id="dirc"></div><div class="turnb" id="turnb"></div><div class="alertb" id="alertb" aria-hidden="true"></div><button class="dbtn" id="bDisc" aria-expanded="false">Odhoz</button><div class="dscp" id="dscp" hidden></div><div id="played" aria-hidden="true"></div><div class="lastc" id="lastc" aria-live="polite"></div><button class="dkbtn" id="dkbtn" aria-label="Balíček"></button>
+    <div class="dirc" id="dirc" hidden></div><div class="alertb" id="alertb" aria-hidden="true"></div><div class="dscp" id="dscp" hidden></div><div id="played" aria-hidden="true"></div><div class="mylaid" id="mylaid"></div><button class="dkbtn" id="dkbtn" aria-label="Balíček"></button>
     <div id="fx"></div>
   </div>
   <style>
@@ -131,10 +161,10 @@ button.pri{background:var(--paper);color:var(--ink)}
   @keyframes pop{from{transform:scale(1.3) rotate(-10deg)}}
   </style>
   <div class="dock">
-    <div class="prompt" id="prompt" role="status"></div>
-    <div class="me" id="me"></div>
+    <div class="info" id="info"><div class="irow"><div class="me" id="me"></div><div class="turnb" id="turnb"></div></div><div class="lastc" id="lastc" hidden></div><div class="prompt" id="prompt" role="status"></div></div>
     <div class="hand" id="hand"></div>
   </div>
+  <aside class="log" id="log" aria-live="polite"><div id="lg"></div></aside>
 </section>
 <style>
 .log{background:#0a1e1d;border-left:2px solid var(--line);padding:12px;overflow:auto;max-height:calc(100svh - 56px);font:14px/1.4 "Courier Prime",monospace}
@@ -142,7 +172,6 @@ button.pri{background:var(--paper);color:var(--ink)}
 @media(max-width:1000px){.game{grid-template-columns:minmax(0,1fr)}
 .log{display:none;position:fixed;left:0;right:0;bottom:0;max-height:45svh;z-index:5;border-top:2px solid var(--line);border-left:0}.log.open{display:block}}
 </style>
-<aside class="log" id="log" aria-live="polite"><h2>Deník</h2><div id="lg"></div></aside>
 </main>
 
 <style>
@@ -227,7 +256,7 @@ body.m-game .card p{display:none}
 .dock.urgent .card.can{outline:3px solid #ff8a7a}
 .turnb{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:3;max-width:calc(100% - 130px);padding:6px 14px;border-radius:999px;background:rgba(5,15,16,.82);border:1px solid var(--line);font:400 13px "Courier Prime",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .turnb:empty{display:none}.turnb b{color:var(--acc);font-size:15px}
-.dbtn{position:absolute;right:8px;top:8px;z-index:8;padding:6px 12px;font-size:13px}
+.dbtn{padding:6px 12px;font-size:13px}
 .dscp{position:absolute;right:8px;top:48px;z-index:8;padding:10px 12px;border-radius:12px;background:rgba(5,15,16,.96);border:2px solid var(--line);font:13px "Courier Prime",monospace}
 .dscp[hidden]{display:none}.dscp table{border-collapse:collapse}.dscp td,.dscp th{padding:3px 9px;text-align:right;border-bottom:1px solid var(--line)}.dscp td:first-child,.dscp th:first-child{text-align:left}.dscp th{color:var(--mut);font-weight:400}.dscp small{display:block;margin-top:6px;color:var(--mut);max-width:290px}
 .lp{display:block;font:400 11px "Courier Prime",monospace;color:var(--mut);margin-top:1px}
@@ -312,7 +341,7 @@ const S3=(()=>{
   rm=new T.Points(rg,new T.PointsMaterial({size:.2,map:dotTex('#f4efdf'),color:0xffffff,transparent:true,opacity:.55,depthWrite:false}));rm.frustumCulled=false;sc.add(rm);
   BACK=mk(256,358,(x,w,h)=>{rr(x,5,5,w-10,h-10,24);x.fillStyle='#1f4a35';x.fill();x.lineWidth=10;x.strokeStyle='#f4efdf';x.stroke();x.globalAlpha=.4;x.drawImage(tint(IMG.cumi,'#f4efdf'),53,75,150,210)});
   const side=new T.MeshBasicMaterial({color:0x143826}),mkp=()=>{const m=new T.Mesh(new T.BoxGeometry(1.5,2.1,.04),[side,side,side,side,new T.MeshBasicMaterial({color:0xffffff}),side]);m.position.y=1.05;const g=new T.Group();g.add(m);g.rotation.x=-.95;g.userData.m=m;sc.add(g);return g};
-  dk=mkp();dk.userData.m.material[4].map=BACK;dc=mkp();dc.rotation.z=.05;dk.position.set(-.95,0,1.7);dc.position.set(.95,0,1.7);
+  dk=mkp();dk.userData.m.material[4].map=BACK;dc=mkp();dc.rotation.z=.05;dk.position.set(-1.35,0,.9);dc.position.set(.25,0,.9);
   ready=true;stage.classList.add('gl');
   const ro=new ResizeObserver(resize);ro.observe(stage);resize();game();
   stage.addEventListener('pointermove',e=>{if(RM)return;const r=stage.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*2},{passive:true});
@@ -340,7 +369,7 @@ const S3=(()=>{
   resize();sync()}
 
  function sync(){if(!ready||!G||!G.P)return;
-  rb.forEach(r=>{if(!r)return;const P=G.P[r.i];r.halo.visible=r.i===G.cur&&P.alive;r.body.material.color.set(P.alive?0xf4efdf:0x778077);r.body.material.opacity=P.alive?1:.3;r.home.visible=P.domu;r.tree.visible=P.tree});
+  rb.forEach(r=>{if(!r)return;const P=G.P[r.i];r.halo.visible=r.i===G.cur&&P.alive;r.body.material.color.set(P.alive?0xf4efdf:0x778077);r.body.material.opacity=P.alive?1:.3;r.home.visible=false;r.tree.visible=P.tree});
   const dl=Math.max(1,Math.ceil(G.deck.length/3));dk.visible=G.deck.length>0;dk.userData.m.scale.z=dl;dk.userData.m.position.z=-.02*dl;
   if(!flights.length)discTop=G.last;dc.visible=!!discTop;
   if(discTop){const m=dc.userData.m,dl2=Math.max(1,Math.ceil(G.disc.length/3));m.material[4].map=face(discTop);m.material[4].needsUpdate=true;m.scale.z=dl2;m.position.z=-.02*dl2}
@@ -369,7 +398,7 @@ const S3=(()=>{
    f.m.position.lerpVectors(f.from,f.to,e);f.m.position.y+=Math.sin(u*Math.PI)*1.3;f.m.rotation.x=-.95*e;f.m.rotation.z=f.rot*(1-e);f.m.scale.setScalar(.75+.25*e);
    if(u>=1){sc.remove(f.m);f.m.geometry.dispose();f.m.material.dispose();flights.splice(k,1);if(!flights.length)sync()}}
   const a=pr(dk.position.x,0,dk.position.z+.5),b=pr(dc.position.x,0,dc.position.z+.5);
-  const dp=pr(dk.position.x,1,dk.position.z);$('dkbtn').style.left=dp[0]+'px';$('dkbtn').style.top=dp[1]+'px';const mx=(a[0]+b[0])/2;$('l3a').style.left=mx-3+'px';$('l3a').style.top=a[1]+4+'px';$('l3b').style.left=mx+3+'px';$('l3b').style.top=b[1]+4+'px';
+  const dp=pr(dk.position.x,1,dk.position.z);$('dkbtn').style.left=dp[0]+'px';$('dkbtn').style.top=dp[1]+'px';const mx=(a[0]+b[0])/2;$('l3a').style.left=a[0]+'px';$('l3a').style.top=a[1]+4+'px';$('l3b').style.left=b[0]+'px';$('l3b').style.top=b[1]+4+'px';
   rd.render(sc,cam)}
 
  Promise.all(KEYS.map(k=>new Promise((res,rej)=>{const i=new Image();i.onload=res;i.onerror=rej;i.src=urlOf(k);IMG[k]=i}))).then(init).catch(()=>{});
@@ -491,7 +520,7 @@ async function turn(p){const P=G.P[p];
 
 function seats(){const n=G.n,v=G.view;let h='';G.pos=[];G.pos[v]={x:50,y:94};
   for(let i=0;i<n;i++){if(i===v)continue;const r=(i-v+n)%n,f=r*2*Math.PI/n,sx=Math.sin(f),cy=Math.cos(f),x=50+37*sx,y=48+31*cy,s=(n<4?.88:.66)+(n<4?.12:.34)*(1+cy)/2;G.pos[i]={x,y};
-    h+=`<div class="seat" id="s${i}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${s.toFixed(2)};--t:${(-sx*9).toFixed(1)}deg;--d:${r*90}ms"><div class="rb"></div><div class="plate"></div></div>`}
+    h+=`<div class="seat" id="s${i}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${s.toFixed(2)};--t:${(-sx*9).toFixed(1)}deg;--d:${r*90}ms"><div class="rb"></div><div class="plate"></div><div class="tbl"></div></div>`}
   $('seats').innerHTML=h}
 function newG(n,H,q){const deck=[];K.forEach(k=>{for(let i=0;i<counts[k];i++)deck.push(k)});
   const names=Array.from({length:n},(_,i)=>H===1&&i===0?'Ty':i<H?`Hráč ${i+1}`:RAB[i-(H===1?1:H)]);
@@ -524,20 +553,22 @@ const pips=m=>'<s></s>'.repeat(Math.max(0,Math.min(m,9)));
 const card=(c,i,can)=>`<button class="card${can?' can':''}${can&&i===selC?' sel':''}" ${can?`data-i="${i}"`:'disabled'} aria-label="${DEF[c][0]}${MODE==='lab'?': '+DEF[c][1]:''}"><h3>${DEF[c][0]}</h3>${ic(c,'art')}<p>${DEF[c][1]}</p></button>`;
 function render(msg,opts){if(!G||G.q)return;const cur=G.cur,V=G.view,vp=G.P[V],w=G.w;
   for(let i=0;i<G.n;i++){const P=G.P[i],e=$('s'+i);if(!e)continue;e.classList.toggle('cur',i===cur);e.classList.toggle('out',!P.alive);e.classList.toggle('tgt',!!(w&&w.seats&&w.seats.includes(i)));
-    e.querySelector('.rb').innerHTML=ic('cumi','fig')+(P.domu?ic('domu','home'):'')+(P.tree?ic('strom','tr'):'');
+    e.querySelector('.rb').innerHTML=ic('cumi','fig')+(P.tree?ic('strom','tr'):'');
+    const nb=P.alive?P.hand.length:0,tb=e.querySelector('.tbl');if(tb)tb.innerHTML=`<div class="bks">${Array.from({length:nb},(_,k)=>`<i class="bk" style="--r:${((k-(nb-1)/2)*7).toFixed(1)}deg"></i>`).join('')}</div>${P.domu&&P.alive?`<div class="laid"><div class="card mini" aria-hidden="true"><h3>${DEF.DOMU[0]}</h3>${ic('DOMU','art')}</div></div>`:''}`;
     e.querySelector('.plate').innerHTML=`<b>${P.name}</b><span class="pp">${pips(P.max)}</span><span class="hc"><i class="mc"></i>${P.hand.length}${P.domu?' · doma':''}${P.tree?' · strom':''}</span>${P.last&&P.alive?`<span class="lp">↳ ${P.last}</span>`:''}`}
   const want=!!(w&&w.deck);
   $('deck').innerHTML=`<div class="cb">${ic('cumi')}</div><b>balíček ${G.deck.length}</b>`;$('deck').classList.toggle('want',want);$('stage').classList.toggle('wd',want);
   $('disc').innerHTML=G.last?`<div class="card mini" aria-hidden="true"><h3>${DEF[G.last][0]}</h3>${ic(G.last,'art')}</div><b>odhoz ${G.disc.length}</b>`:`<div class="empty"></div><b>odhoz ${G.disc.length}</b>`;
-  $('ring').classList.toggle('ccw',G.dir===1);$('darr').classList.toggle('ccw',G.dir===1);
+  $('ring').classList.toggle('ccw',G.dir===1);
   $('dirc').innerHTML=`${ic(G.dir===1?'prava':'leva')}<span>hraje se ${G.dir===1?'doprava':'doleva'}</span>`;
-  $('me').innerHTML=`<span>${Y(V)?'Ty':vp.name} <span class="pp" style="display:inline-flex;vertical-align:middle">${pips(vp.max)}</span>${vp.alive?'':' – vyřazen'}${vp.domu?' · DOMA':''}${vp.tree?' · pod STROMEM':''}</span><span>${cur===V?(Y(V)?'Jsi na tahu':'Na tahu'):cur>=0?`Hraje ${G.P[cur].name}`:''}</span>`;
+  $('me').innerHTML=`<span>${Y(V)?'Ty':vp.name} <span class="pp" style="display:inline-flex;vertical-align:middle">${pips(vp.max)}</span>${vp.alive?'':' – vyřazen'}${vp.tree?' · pod STROMEM':''}</span>`;
+  $('mylaid').innerHTML=vp.domu?`<div class="laid big"><div class="card mini" aria-hidden="true"><h3>${DEF.DOMU[0]}</h3>${ic('DOMU','art')}</div></div><b>DOMŮ</b>`:'';
   const show=vp.human&&(G.H<2||G.act===V),can=!!(w&&w.cards);
   const ord=vp.hand.map((c,i)=>i).sort((a,b)=>K.indexOf(vp.hand[a])-K.indexOf(vp.hand[b]));
   $('hand').innerHTML=show?ord.map(i=>card(vp.hand[i],i,can)).join(''):'';
   $('lg').innerHTML=G.log.join('');
   const o=opts||(w&&w.opts)||[],m=msg||(w&&w.msg)||G.say||(cur>=0&&!G.P[cur].human?`${G.P[cur].name} přemýšlí…`:'');
-  $('turnb').innerHTML=cur>=0&&G.P[cur].alive?`Na tahu: <b>${Y(cur)?'Ty':G.P[cur].name}</b> · potom ${Y(nxt(cur))?'ty':G.P[nxt(cur)].name} ${G.dir===1?'▶':'◀'}`:'';
+  $('turnb').innerHTML=cur>=0&&G.P[cur].alive?`Na tahu: <b>${Y(cur)?'Ty':G.P[cur].name}</b> ${G.dir===1?'▶':'◀'} potom ${Y(nxt(cur))?'ty':G.P[nxt(cur)].name} · hraje se ${G.dir===1?'doprava':'doleva'}`:'';
   if(!$('dscp').hidden)dscRender(show);
   $('prompt').innerHTML=`<div class="msg">${m}</div><div class="btns">${o.map((x,i)=>`<button class="${i?'':'pri'}" data-o="${i}">${x}</button>`).join('')}</div>`;
   const ur=w&&w.urgent,dk=document.querySelector('.dock'),ab=$('alertb');
