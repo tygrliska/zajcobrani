@@ -519,7 +519,7 @@ async function turn(p){const P=G.P[p];
     else{await showPlay(p,'ZADA',' zahrál','naprázdno – nikdo nejde okrást');log(`${nm(p)}: ZÁDA naprázdno.`)};await take(p)}}
 
 function seats(){const n=G.n,v=G.view;let h='';G.pos=[];G.pos[v]={x:50,y:94};
-  for(let i=0;i<n;i++){if(i===v)continue;const r=(i-v+n)%n,f=r*2*Math.PI/n,sx=Math.sin(f),cy=Math.cos(f),x=50+37*sx,y=48+31*cy,s=(n<4?.88:.66)+(n<4?.12:.34)*(1+cy)/2;G.pos[i]={x,y};
+  for(let i=0;i<n;i++){if(i===v)continue;const r=(i-v+n)%n,f=r*2*Math.PI/n,sx=Math.sin(f),cy=Math.cos(f),x=50+37*sx,y=53+27*cy,s=(n<4?.88:.66)+(n<4?.12:.34)*(1+cy)/2;G.pos[i]={x,y};
     h+=`<div class="seat" id="s${i}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--s:${s.toFixed(2)};--t:${(-sx*9).toFixed(1)}deg;--d:${r*90}ms"><div class="rb"></div><div class="plate"></div><div class="tbl"></div></div>`}
   $('seats').innerHTML=h}
 function newG(n,H,q){const deck=[];K.forEach(k=>{for(let i=0;i<counts[k];i++)deck.push(k)});
