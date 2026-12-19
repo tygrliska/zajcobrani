@@ -36,7 +36,7 @@ button.pri{background:var(--paper);color:var(--ink)}
 @media(max-width:1000px){#bLog{display:block}}
 @media(max-width:480px){.bar{gap:6px;padding:8px 10px}.bar h1{font-size:19px}.bar button{padding:6px 9px;font-size:14px}}
 </style>
-<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> V5</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bDisc" aria-expanded="false">Odhoz</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
+<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> V6</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bDisc" aria-expanded="false">Odhoz</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
 <div class="pass" id="pass" hidden><div><h2 id="passN"></h2><p>Předej zařízení tomuto hráči a klepni.</p><button class="pri" id="passB">Jsem to já</button></div></div>
 
 <style>
@@ -204,7 +204,7 @@ input[type=number]{width:74px}
     <li>Když MAX KARET hráče klesne na 0, je vyřazen. Vyhrává poslední hráč ve hře.</li>
     <li>Základní sada má 31 karet: 7× PRAVÁ, 7× LEVÁ, 5× DOMŮ, 6× STROM, 3× ČUMÍ, 2× ŤAPŤAP, 1× ZÁDA. Bonusové balíčky přidávají KARTY a MKARTY.</li>
     <li>Víc ČUMÍ za tah jde zahrát, ale všechny na téhož hráče. Kdo si po tahu nedobral, smí dobrat, dokud si další hráč nedobere za svůj tah.</li>
-    <li><b>Variace PLNÉ BĚHY</b> (volitelná): začínající dostane jen 4 karty (4 prsty na zadní tlapce) a zvolí směr hry; ve 2 hráčích má navíc MAX 4.</li>
+    <li><b>PLNÉ BĚHY</b> (standard): začínající dostane jen 4 karty (4 prsty na zadní tlapce) a zvolí směr hry; ve 2 hráčích má navíc MAX 4.</li>
     <li>Cíl ČUMÍ nebo ZÁDA zvolíš kliknutím na jmenovku zajíce, nebo tlačítkem v liště.</li>
   </ol></div>
   <h3>Nastavení hry</h3>
@@ -214,7 +214,7 @@ input[type=number]{width:74px}
     <label>Balíček <select id="preset"><option value="rec">Doporučený (32)</option><option value="bonus">Doporučený + bonusové ZÁDA (33)</option><option value="base">Základní sada (31, dle pravidel)</option><option value="own">Vlastní</option></select></label>
     <label>Zajíci <select id="lvl"><option value="smart">Chytří</option><option value="easy">Nešikové</option></select></label>
     <label>Tempo <select id="spd"><option value="vslow">Velmi pomalu</option><option value="slow">Pomalu</option><option value="norm" selected>Normálně</option><option value="fast">Rychle</option><option value="step">Po krocích (klepni Dál)</option></select></label>
-    <label><input type="checkbox" id="hc"> Variace PLNÉ BĚHY: začínající má jen 4 karty (ostatní PLNOU TLAPKU, 5) a zvolí směr hry; ve 2 hráčích má MAX 4</label>
+    <label><input type="checkbox" id="hc" checked> PLNÉ BĚHY (standard): začínající má jen 4 karty (ostatní PLNOU TLAPKU, 5) a zvolí směr hry; ve 2 hráčích má MAX 4</label>
     <label class="lab"><input type="checkbox" id="oc"> Zkouška pravidla: jen 1 ČUMÍ za tah</label>
   </div>
   <label class="lab"><input type="checkbox" id="md" checked> Lízání ručně (klik na balíček)</label>
@@ -407,8 +407,8 @@ const S3=(()=>{
 // ---------- nastavení
 function renderCounts(){$('cl').innerHTML=K.map(k=>`<li>${ic(k)}<div><b>${DEF[k][0]}</b><span>${DEF[k][1]}</span></div><input type="number" min="0" max="20" value="${counts[k]}" data-k="${k}" aria-label="Počet karet ${DEF[k][0]}"></li>`).join('');$('sz').textContent=`Balíček: ${total()} karet`}
 function fillNh(){const n=+$('np').value,cur=+$('nh').value||1,lo=MODE==='lab'?0:1;$('nh').innerHTML=Array.from({length:n-lo+1},(_,i)=>`<option>${i+lo}</option>`).join('');$('nh').value=Math.max(lo,Math.min(n,cur))}
-function save(){try{localStorage.setItem('zajc'+(MODE==='lab'?'-lab':''),JSON.stringify({v:6,counts,np:$('np').value,nh:$('nh').value,md:$('md').checked,preset:$('preset').value,hc:$('hc').checked,lvl:$('lvl').value,spd:$('spd').value}))}catch(e){}}
-try{const s=JSON.parse(localStorage.getItem('zajc'+(MODE==='lab'?'-lab':''))||'null');if(s&&s.v===6){counts=s.counts;$('np').value=s.np;fillNh();$('nh').value=s.nh;$('md').checked=s.md!==false;$('preset').value=MODE==='lab'?s.preset:(s.preset==='base'?'base':'rec');$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
+function save(){try{localStorage.setItem('zajc'+(MODE==='lab'?'-lab':''),JSON.stringify({v:7,counts,np:$('np').value,nh:$('nh').value,md:$('md').checked,preset:$('preset').value,hc:$('hc').checked,lvl:$('lvl').value,spd:$('spd').value}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('zajc'+(MODE==='lab'?'-lab':''))||'null');if(s&&s.v===7){counts=s.counts;$('np').value=s.np;fillNh();$('nh').value=s.nh;$('md').checked=s.md!==false;$('preset').value=MODE==='lab'?s.preset:(s.preset==='base'?'base':'rec');$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
 if(MODE!=='lab'){[...$('preset').options].forEach(o=>{if(o.value==='bonus'||o.value==='own')o.remove()});counts={...(PRE[$('preset').value]||PRE.rec)}}fillNh();
 try{if(MODE==='game'&&!localStorage.getItem('zajc'))$('spd').value='vslow'}catch(e){}
 function showStats(){try{const s=JSON.parse(localStorage.getItem('zajc-stats')||'{}');$('stats').textContent=s.g&&MODE!=='lab'?`Odehráno ${s.g} her, vyhráno ${s.w||0}.`:''}catch(e){}}

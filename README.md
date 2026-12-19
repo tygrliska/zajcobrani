@@ -55,5 +55,5 @@ Hra používá [three.js](https://threejs.org/) r150 (MIT), uloženo lokálně v
 - `index.html` – hra (3D, bez nápověd na kartách, ruční lízání, hotseat 1–5 lidí).
 - `lab.html` – laboratoř (2D): pravidla, úpravy balíčku, nastavení a „Simulovat“ (počítač proti počítači, medián kol, výhoda začínajícího).
 
-## Variace PLNÉ BĚHY (volitelná)
+## PLNÉ BĚHY (standard od V6)
 MAX KARET 5 = PLNÁ TLAPKA. Začínající hráč dostane jen 4 karty (PLNÉ BĚHY) a zvolí směr hry; ve 2 hráčích má navíc MAX 4. Kdo si po tahu nedobral, smí dobrat, dokud si další hráč nedobere za svůj tah (v aplikaci se dobírá ručně).
