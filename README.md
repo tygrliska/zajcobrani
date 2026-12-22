@@ -57,3 +57,6 @@ Hra používá [three.js](https://threejs.org/) r150 (MIT), uloženo lokálně v
 
 ## PLNÉ BĚHY (standard od V6)
 MAX KARET 5 = PLNÁ TLAPKA. Začínající hráč dostane jen 4 karty (PLNÉ BĚHY) a zvolí směr hry; ve 2 hráčích má navíc MAX 4. Kdo si po tahu nedobral, smí dobrat, dokud si další hráč nedobere za svůj tah (v aplikaci se dobírá ručně).
+
+## V7 – Noc u ohně
+Hra se kreslí v nízkém rozlišení (cca 230 řádků) s posterizací a rastrem, jediným zdrojem světla je oheň. MAX KARET ukazuje tlapka (prst = 1). Vyřazenému zajíci zůstanou ve tmě jen oči. Zvuky se generují v prohlížeči. Bez WebGL nebo bez three.js běží plochá 2D verze.
