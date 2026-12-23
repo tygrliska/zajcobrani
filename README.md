@@ -64,3 +64,5 @@ Hra se kreslí v nízkém rozlišení (cca 230 řádků) s posterizací a rastre
 ## V8 – Jedna noc
 Sólo režim: tři ohně (Čumil: ČUMÍ bere 2, Lišák: krade kartu při DOMŮ, Král: 7 prstů a otáčí směr), prsty se přenášejí, po každé výhře +1 prst (nejvýš na 5) a výběr 1 ze 3 odměn. Oheň vyhraješ, když padne hlavní soupeř. Karty CIVÍ (−2) a MRKEV (+1) existují jen v noci. Nastavení síly: `NC` a `GEAR` v `src/src.html`, test síly `__zajc.sim(3000)` v konzoli.
 Povahy zajíců (`PERS`) platí jen ve hře, ne v laboratoři. Klepnutí na scénu přeskočí jednu pauzu, tlačítko Přeskočit všechno do dalšího rozhodnutí hráče.
+
+Vyřazení: MAX 0, nebo když ČUMÍ/ZÁDA vezme poslední kartu z ruky (funkce `lastCard`).

@@ -202,7 +202,7 @@ input[type=number]{width:74px}
     <li>Ze zbylých karet je lícem dolů dobírací hromádka, vedle ní lícem nahoru hromádka odhozených karet. Když dobírací dojde, odhoz se zamíchá a stane se novou dobírací.</li>
     <li>Začíná ten, kdo naposledy spatřil zajíce, králíka nebo krále (v aplikaci se losuje).</li>
     <li>Hráč zahraje libovolnou kartu z ruky, ta se vyhodnotí podle své funkce, položí se na odhoz a hráč dobere novou (ODHOĎ a DOBER). Pak je na tahu další hráč.</li>
-    <li>Když MAX KARET hráče klesne na 0, je vyřazen. Vyhrává poslední hráč ve hře.</li>
+    <li>Když MAX KARET hráče klesne na 0 nebo mu ČUMÍ či ZÁDA vezme poslední kartu, je vyřazen. Vyhrává poslední hráč ve hře.</li>
     <li>Základní sada má 31 karet: 7× PRAVÁ, 7× LEVÁ, 5× DOMŮ, 6× STROM, 3× ČUMÍ, 2× ŤAPŤAP, 1× ZÁDA. Bonusové balíčky přidávají KARTY a MKARTY.</li>
     <li>Víc ČUMÍ za tah jde zahrát, ale všechny na téhož hráče. Kdo si po tahu nedobral, smí dobrat, dokud si další hráč nedobere za svůj tah.</li>
     <li><b>PLNÉ BĚHY</b> (standard): začínající dostane jen 4 karty (4 prsty na zadní tlapce) a zvolí směr hry; ve 2 hráčích má navíc MAX 4.</li>
@@ -547,7 +547,10 @@ async function take(p,n=1){const P=G.P[p];if(over())return;for(let i=0;i<n;i++){
 async function damage(v,d=1){const P=G.P[v];P.max=Math.max(0,P.max-d);sfx('hit');fx(v,'MAX −'+d);anim(v,'shake');if(P.max<=0){eliminate(v);return}
   for(let k=0;k<d;k++){let c;if(P.human&&P.hand.length){const i=(await waitFor(v,k?'Odhoď ještě jednu kartu.':'Odhoď jednu kartu z ruky.',{urgent:`MAX −${d}!`,sub:'Klepni na kartu, kterou odhodíš.',cards:true,ok:a=>a.t==='c'})).i;c=P.hand[i]}
   else c=P.hand.slice().sort((a,b)=>VAL[a]-VAL[b])[0];
-  if(c){discardCard(v,c);log(`${Y(v)?'Odhazuješ':nm(v)+' odhazuje'} ${DEF[c][0]}.`)}}}
+  if(c){discardCard(v,c);log(`${Y(v)?'Odhazuješ':nm(v)+' odhazuje'} ${DEF[c][0]}.`)}}
+  lastCard(v);if(P.max<=0)eliminate(v)}
+// Kdo přijde útokem o poslední kartu, je vyřazen, i kdyby mu zbýval prst (stává se začínajícímu s PLNÝMI BĚHY)
+function lastCard(v){const P=G.P[v];if(P.max>0&&!P.hand.length){P.max=0;log(Y(v)?'Přišel jsi o poslední kartu.':`${nm(v)} přišel o poslední kartu.`,'hit')}}
 async function hit(p,v,cc='CUMI'){const P=G.P[v],W=DEF[cc][0],d=(cc==='CIVI'?2:1)+(nm(p)==='Čumil'?1:0);let use=false;
   if(G.nt&&v===0&&G.nt.shield){G.nt.shield=false;log(`Pacička tě ochránila: ${W} se odrazilo.`);fx(v,'PACIČKA!','ok');sfx('block');await showResult('Zaječí pacička: MAX se nemění');return}
   if(P.human){if(G.H>1||P.hand.includes('TAPTAP')){const a=await waitFor(v,'Zahraj kartu, nebo klepni „Nic“.',{urgent:`${nm(p)}: ${W} na ${acc(v)}!`,sub:'Chceš zasáhnout, nebo to necháš být?',cards:true,opts:['Nic'],ok:a=>a.t==='o'||(a.t==='c'&&P.hand[a.i]==='TAPTAP')});use=a.t==='c'}}
@@ -607,7 +610,7 @@ async function turn(p){const P=G.P[p];
     if(t.length){const v=P.human?await pickSeat(p,'Komu bereš kartu?',t):weakest(t,p);
       await showPlay(p,'ZADA',' zahrál',`→ bere kartu · cíl: ${Y(v)?'TY':nm(v)}`);beam(p,v);say(p,'ZADA');const V=G.P[v],s=rnd(V.hand);V.hand.splice(V.hand.indexOf(s),1);P.hand.push(s);P.max++;V.max--;V.foe=p;sfx('hit');
       fx(v,'MAX −1');fx(p,'MAX +1','ok');anim(v,'shake');
-      log(`${nm(p)} ZÁDA: bere kartu ${dat(v)}${G.H===1&&(p===0||v===0)?` (${DEF[s][0]})`:''}. MAX ${nm(p)} +1, ${nm(v)} −1.`,'hit');await showResult(`MAX ${Y(p)?'ty':nm(p)}: +1 · MAX ${Y(v)?'ty':nm(v)}: −1`);if(V.max<=0)eliminate(v)}
+      log(`${nm(p)} ZÁDA: bere kartu ${dat(v)}${G.H===1&&(p===0||v===0)?` (${DEF[s][0]})`:''}. MAX ${nm(p)} +1, ${nm(v)} −1.`,'hit');await showResult(`MAX ${Y(p)?'ty':nm(p)}: +1 · MAX ${Y(v)?'ty':nm(v)}: −1`);lastCard(v);if(V.max<=0)eliminate(v)}
     else{await showPlay(p,'ZADA',' zahrál','naprázdno – nikdo nejde okrást');log(`${nm(p)}: ZÁDA naprázdno.`)};await take(p)}}
 
 function seats(){const n=G.n,v=G.view;let h='';G.pos=[];G.pos[v]={x:50,y:94};
