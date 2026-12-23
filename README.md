@@ -55,14 +55,14 @@ Hra používá [three.js](https://threejs.org/) r150 (MIT), uloženo lokálně v
 - `index.html` – hra (3D, bez nápověd na kartách, ruční lízání, hotseat 1–5 lidí).
 - `lab.html` – laboratoř (2D): pravidla, úpravy balíčku, nastavení a „Simulovat“ (počítač proti počítači, medián kol, výhoda začínajícího).
 
-## PLNÉ BĚHY (standard od V6)
-MAX KARET 5 = PLNÁ TLAPKA. Začínající hráč dostane jen 4 karty (PLNÉ BĚHY) a zvolí směr hry; ve 2 hráčích má navíc MAX 4. Kdo si po tahu nedobral, smí dobrat, dokud si další hráč nedobere za svůj tah (v aplikaci se dobírá ručně).
+## PLNÁ TLAPKA (standard od 23. 12. 2026) a variace PLNÉ BĚHY
+MAX KARET 5 = PLNÁ TLAPKA. Všichni včetně začínajícího mají 5 karet, začíná se doprava. Variace PLNÉ BĚHY (3+ hráči): začínající má 4 karty a zvolí směr. Začínající s 5 kartami vyhrává v simulaci 56 / 43 / 28 / 23 % (2–5 hráčů); složením 32 karet to srovnat nejde (193 sestav), nejblíž je víc ŤAPŤAP za cenu delší hry. Kdo si po tahu nedobral, smí dobrat, dokud si další hráč nedobere za svůj tah (v aplikaci se dobírá ručně).
 
 ## V7 – Noc u ohně
 Hra se kreslí v nízkém rozlišení (cca 230 řádků) s posterizací a rastrem, jediným zdrojem světla je oheň. MAX KARET ukazuje tlapka (prst = 1). Vyřazenému zajíci zůstanou ve tmě jen oči. Zvuky se generují v prohlížeči. Bez WebGL nebo bez three.js běží plochá 2D verze.
 
 ## V8 – Jedna noc
-Sólo režim: tři ohně (Čumil: ČUMÍ bere 2, Lišák: krade kartu při DOMŮ, Král: 7 prstů a otáčí směr), prsty se přenášejí, po každé výhře +1 prst (nejvýš na 5) a výběr 1 ze 3 odměn. Oheň vyhraješ, když padne hlavní soupeř. Karty CIVÍ (−2) a MRKEV (+1) existují jen v noci. Nastavení síly: `NC` a `GEAR` v `src/src.html`, test síly `__zajc.sim(3000)` v konzoli.
+Sólo režim: tři ohně (Čumil: ČUMÍ bere 2, Lišák: krade kartu při DOMŮ, Král: 8 prstů a otáčí směr), prsty se přenášejí, po každé výhře +1 prst (nejvýš na 5) a výběr 1 ze 3 odměn. Oheň vyhraješ, když padne hlavní soupeř. Karty CIVÍ (−2) a MRKEV (+1) existují jen v noci. Nastavení síly: `NC` a `GEAR` v `src/src.html`, test síly `__zajc.sim(3000)` v konzoli.
 Povahy zajíců (`PERS`) platí jen ve hře, ne v laboratoři. Klepnutí na scénu přeskočí jednu pauzu, tlačítko Přeskočit všechno do dalšího rozhodnutí hráče.
 
 Vyřazení: MAX 0, nebo když ČUMÍ/ZÁDA vezme poslední kartu z ruky (funkce `lastCard`).

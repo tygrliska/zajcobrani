@@ -205,7 +205,7 @@ input[type=number]{width:74px}
     <li>Když MAX KARET hráče klesne na 0 nebo mu ČUMÍ či ZÁDA vezme poslední kartu, je vyřazen. Vyhrává poslední hráč ve hře.</li>
     <li>Základní sada má 31 karet: 7× PRAVÁ, 7× LEVÁ, 5× DOMŮ, 6× STROM, 3× ČUMÍ, 2× ŤAPŤAP, 1× ZÁDA. Bonusové balíčky přidávají KARTY a MKARTY.</li>
     <li>Víc ČUMÍ za tah jde zahrát, ale všechny na téhož hráče. Kdo si po tahu nedobral, smí dobrat, dokud si další hráč nedobere za svůj tah.</li>
-    <li><b>PLNÉ BĚHY</b> (standard): začínající dostane jen 4 karty (4 prsty na zadní tlapce) a zvolí směr hry; ve 2 hráčích má navíc MAX 4.</li>
+    <li>Všichni včetně začínajícího mají PLNOU TLAPKU (5 karet), začíná se doprava. <b>Variace PLNÉ BĚHY</b> (3 a více hráčů): začínající dostane jen 4 karty (4 prsty na zadní tlapce) a zvolí směr hry.</li>
     <li>Cíl ČUMÍ nebo ZÁDA zvolíš kliknutím na jmenovku zajíce, nebo tlačítkem v liště.</li>
   </ol></div>
   <div class="nbox"><i class="ic" style="--m:var(--i-kral)"></i><div><h3>Jedna noc v lese</h3><p>Pro jednoho. Tři ohně, tři soupeři, každý porušuje jedno pravidlo. Ztracené prsty si neseš dál.</p><button class="pri" id="bNight">Vyrazit do noci</button><span id="nst"></span></div></div>
@@ -216,7 +216,7 @@ input[type=number]{width:74px}
     <label>Balíček <select id="preset"><option value="rec">Doporučený (32)</option><option value="bonus">Doporučený + bonusové ZÁDA (33)</option><option value="base">Základní sada (31, dle pravidel)</option><option value="own">Vlastní</option></select></label>
     <label>Zajíci <select id="lvl"><option value="smart">Chytří</option><option value="easy">Nešikové</option></select></label>
     <label>Tempo <select id="spd"><option value="vslow">Velmi pomalu</option><option value="slow">Pomalu</option><option value="norm" selected>Normálně</option><option value="fast">Rychle</option><option value="step">Po krocích (klepni Dál)</option></select></label>
-    <label><input type="checkbox" id="hc" checked> PLNÉ BĚHY (standard): začínající má jen 4 karty (ostatní PLNOU TLAPKU, 5) a zvolí směr hry; ve 2 hráčích má MAX 4</label>
+    <label><input type="checkbox" id="hc"> Variace PLNÉ BĚHY (3 a více hráčů): začínající má jen 4 karty a zvolí směr hry</label>
     <label class="lab"><input type="checkbox" id="oc"> Zkouška pravidla: jen 1 ČUMÍ za tah</label>
   </div>
   <details class="pers"><summary>Povahy zajíců</summary><ul id="pl"></ul></details>
@@ -470,8 +470,8 @@ const S3=(()=>{
 // ---------- nastavení
 function renderCounts(){$('cl').innerHTML=K.map(k=>`<li>${ic(k)}<div><b>${DEF[k][0]}</b><span>${DEF[k][1]}</span></div><input type="number" min="0" max="20" value="${counts[k]}" data-k="${k}" aria-label="Počet karet ${DEF[k][0]}"></li>`).join('');$('sz').textContent=`Balíček: ${total()} karet`}
 function fillNh(){const n=+$('np').value,cur=+$('nh').value||1,lo=MODE==='lab'?0:1;$('nh').innerHTML=Array.from({length:n-lo+1},(_,i)=>`<option>${i+lo}</option>`).join('');$('nh').value=Math.max(lo,Math.min(n,cur))}
-function save(){try{localStorage.setItem('zajc'+(MODE==='lab'?'-lab':''),JSON.stringify({v:7,counts,np:$('np').value,nh:$('nh').value,md:$('md').checked,preset:$('preset').value,hc:$('hc').checked,lvl:$('lvl').value,spd:$('spd').value}))}catch(e){}}
-try{const s=JSON.parse(localStorage.getItem('zajc'+(MODE==='lab'?'-lab':''))||'null');if(s&&s.v===7){counts=s.counts;$('np').value=s.np;fillNh();$('nh').value=s.nh;$('md').checked=s.md!==false;$('preset').value=MODE==='lab'?s.preset:(s.preset==='base'?'base':'rec');$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
+function save(){try{localStorage.setItem('zajc'+(MODE==='lab'?'-lab':''),JSON.stringify({v:8,counts,np:$('np').value,nh:$('nh').value,md:$('md').checked,preset:$('preset').value,hc:$('hc').checked,lvl:$('lvl').value,spd:$('spd').value}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('zajc'+(MODE==='lab'?'-lab':''))||'null');if(s&&s.v===8){counts=s.counts;$('np').value=s.np;fillNh();$('nh').value=s.nh;$('md').checked=s.md!==false;$('preset').value=MODE==='lab'?s.preset:(s.preset==='base'?'base':'rec');$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
 if(MODE!=='lab'){[...$('preset').options].forEach(o=>{if(o.value==='bonus'||o.value==='own')o.remove()});counts={...(PRE[$('preset').value]||PRE.rec)}}fillNh();
 try{if(MODE==='game'&&!localStorage.getItem('zajc'))$('spd').value='vslow'}catch(e){}
 function showStats(){try{const s=JSON.parse(localStorage.getItem('zajc-stats')||'{}');$('stats').textContent=s.g&&MODE!=='lab'?`Odehráno ${s.g} her, vyhráno ${s.w||0}.`:''}catch(e){}}
@@ -506,7 +506,7 @@ const PERS={
  'Zajda':{k:'wild',d:'střelec, neví sám, co udělá',say:{stare:['Hele, já nevím proč!','Eny beny.'],shake:['Hihi. Au.'],STROM:['Jé, spadlo to.']}},
  'Čumil':{k:'bully',d:'jeho ČUMÍ bere 2 prsty',say:{stare:['Dívej. Se. Na. Mě.','Já nemusím mrkat.'],shake:['Něco mi spadlo do oka.'],out:['Konečně… můžu zavřít oči.']}},
  'Lišák':{k:'fox',d:'když jdeš DOMŮ, ukradne ti kartu',say:{steal:['Zadní dveře byly otevřené.','Hezky tu máš. Měls.'],stare:['Voníš dobře.'],shake:['Kožich mi nech.'],out:['Dneska jsem stejně nebyl hladový.']}},
- 'Král':{k:'king',d:'má 7 prstů a každý svůj tah otočí směr',say:{stare:['Poklekni.','Na tohle mám lidi.'],shake:['Víš, kdo já jsem?'],ZADA:['Daně.'],out:['Koruna… se zakutálela.']}}};
+ 'Král':{k:'king',d:'má 8 prstů a každý svůj tah otočí směr',say:{stare:['Poklekni.','Na tohle mám lidi.'],shake:['Víš, kdo já jsem?'],ZADA:['Daně.'],out:['Koruna… se zakutálela.']}}};
 const pk=p=>MODE==='game'&&!G.P[p].human&&PERS[nm(p)]?PERS[nm(p)].k:'';
 let sayT=0;
 function say(p,k,must){if(!G||G.q||G.ff||MODE!=='game'||G.P[p].human)return;const own=PERS[nm(p)]&&PERS[nm(p)].say[k],set=own&&(!SAY[k]||Math.random()<.75)?own:SAY[k];if(!set||!$('s'+p))return;const now=Date.now();if(k!=='out'&&!must&&(now-sayT<3500*SPD()||Math.random()<.35))return;sayT=now;
@@ -622,7 +622,7 @@ function newG(n,H,q,nt){const deck=[],cnt=nt?nt.cnt:counts;ORD.forEach(k=>{for(l
   G={n,H,nt,cnt,ff:false,q:!!q,md:!q&&$('md').checked,view:0,act:-1,w:null,dir:1,deck:shuffle(deck),disc:[],log:[],last:null,cur:-1,pos:[],P:names.map((name,i)=>({name,human:i<H,max:5,hand:[],domu:false,tree:false,alive:true}))};
   if(nt){G.P[0].max=nt.max;G.P[nt.b].max=nt.bmax;G.P[nt.b].boss=nt.art;G.P[nt.h].max=nt.hmax;
     nt.pack.forEach(c=>{const i=G.deck.indexOf(c);if(i>=0&&G.P[0].hand.length<nt.max)G.P[0].hand.push(...G.deck.splice(i,1))});
-    G.P.forEach((P,i)=>{const lim=i?P.max:Math.max(1,Math.min(P.max,P.max>=5?P.max-1:P.max));while(P.hand.length<lim)draw(i)})}
+    G.P.forEach((P,i)=>{while(P.hand.length<P.max)draw(i)})}
   else for(let r=0;r<5;r++)for(let p=0;p<n;p++)draw(p);
   if(!q){seats();S3&&S3.game()}}
 
@@ -634,7 +634,7 @@ async function loop(id,p,q){let turns=0,asked=false;
     p=nxt(p)}
   return turns}
 async function play(q){const id=++gid;const n=+$('np').value,H=q?0:Math.min(n,+$('nh').value);waiter=null;passR=null;$('pass').hidden=true;$('played').classList.remove('on');$('lastc').textContent='';S3&&S3.dawn(0);newG(n,H,q);live=!q;
-  let p=Math.floor(Math.random()*n);const st=p;if($('hc').checked){if(n===2)G.P[p].max=4;G.disc.push(G.P[p].hand.pop())}
+  let p=Math.floor(Math.random()*n);const st=p;if($('hc').checked&&n>2)G.disc.push(G.P[p].hand.pop());
   log(Y(p)?'Začínáš ty – naposledy jsi viděl zajíce.':`Začíná ${nm(p)} – naposledy viděl zajíce.`);
   if($('hc').checked&&n>2){let d;if(G.P[p].human){const a=await waitFor(p,'Máš PLNÉ BĚHY (4 karty). Zvol směr hry.',{opts:['Doprava','Doleva']});d=a.i===1?-1:1}else d=Math.random()<.5?1:-1;G.dir=d;log(Y(p)?`Zvolil jsi směr: ${d===1?'doprava':'doleva'}.`:`${nm(p)} volí směr: ${d===1?'doprava':'doleva'}.`);render();if(!G.P[p].human)await wt(1400)}
   const turns=await loop(id,p,q);if(turns===null||id!==gid)return;
@@ -647,7 +647,7 @@ async function play(q){const id=++gid;const n=+$('np').value,H=q?0:Math.min(n,+$
 const NC={foes:[
   {boss:'Čumil',art:'civi',max:4,help:'Skokan',hmax:4,focus:.5,t:'Nikdy nemrkl. Ani jednou.',r:'Jeho ČUMÍ ti vezme 2 prsty místo jednoho.',tip:'ŤAPŤAP si šetři na něj.'},
   {boss:'Lišák',art:'lisak',max:5,help:'Ušák',hmax:4,focus:.6,t:'Všechny domečky v lese zná zevnitř.',r:'Kdykoliv zahraješ DOMŮ, ukradne ti kartu.',tip:'Ušák se mstí. Nech Lišáka, ať ho naštve první.'},
-  {boss:'Král',art:'kral',max:7,help:'Bobek',hmax:4,focus:.2,t:'Koho jsi naposledy viděl? Zajíce, králíka, nebo krále?',r:'Má 7 prstů a na začátku každého svého tahu otočí směr hry.',tip:'ZÁDA mu prst sebere a tobě přidá.'}],
+  {boss:'Král',art:'kral',max:8,help:'Bobek',hmax:4,focus:.2,t:'Koho jsi naposledy viděl? Zajíce, králíka, nebo krále?',r:'Má 8 prstů a na začátku každého svého tahu otočí směr hry.',tip:'ZÁDA mu prst sebere a tobě přidá.'}],
  rest:1};
 const GEAR=[
  {k:'CIVI',ic:'civi',b:'CIVÍ',d:'Karta. Soused ztratí 2 prsty. U každého ohně ji máš od začátku, ale po zahrání ji může líznout kdokoliv.'},
