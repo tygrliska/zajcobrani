@@ -2,7 +2,7 @@
 import base64, pathlib, re
 here = pathlib.Path(__file__).parent
 t = (here / "src.html").read_text(encoding="utf-8")
-for k in ("CUMI", "DOMU", "TAPTAP", "LEVA", "PRAVA", "STROM", "ZADA"):
+for k in ("CUMI", "DOMU", "TAPTAP", "LEVA", "PRAVA", "STROM", "ZADA", "CIVI", "KRAL", "LISAK", "MRKEV"):
     b = base64.b64encode((here / "img" / f"{k.lower()}.png").read_bytes()).decode()
     t = t.replace(f"__{k}__", "data:image/png;base64," + b)
 for name, mode, title in (("index", "game", "Zajcobraní"), ("lab", "lab", "Zajcobraní – laboratoř")):

@@ -60,3 +60,7 @@ MAX KARET 5 = PLNÁ TLAPKA. Začínající hráč dostane jen 4 karty (PLNÉ BĚ
 
 ## V7 – Noc u ohně
 Hra se kreslí v nízkém rozlišení (cca 230 řádků) s posterizací a rastrem, jediným zdrojem světla je oheň. MAX KARET ukazuje tlapka (prst = 1). Vyřazenému zajíci zůstanou ve tmě jen oči. Zvuky se generují v prohlížeči. Bez WebGL nebo bez three.js běží plochá 2D verze.
+
+## V8 – Jedna noc
+Sólo režim: tři ohně (Čumil: ČUMÍ bere 2, Lišák: krade kartu při DOMŮ, Král: 7 prstů a otáčí směr), prsty se přenášejí, po každé výhře +1 prst (nejvýš na 5) a výběr 1 ze 3 odměn. Oheň vyhraješ, když padne hlavní soupeř. Karty CIVÍ (−2) a MRKEV (+1) existují jen v noci. Nastavení síly: `NC` a `GEAR` v `src/src.html`, test síly `__zajc.sim(3000)` v konzoli.
+Povahy zajíců (`PERS`) platí jen ve hře, ne v laboratoři. Klepnutí na scénu přeskočí jednu pauzu, tlačítko Přeskočit všechno do dalšího rozhodnutí hráče.
