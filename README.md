@@ -66,3 +66,7 @@ Sólo režim: tři ohně (Čumil: ČUMÍ bere 2, Lišák: krade kartu při DOMŮ
 Povahy zajíců (`PERS`) platí jen ve hře, ne v laboratoři. Klepnutí na scénu přeskočí jednu pauzu, tlačítko Přeskočit všechno do dalšího rozhodnutí hráče.
 
 Vyřazení: MAX 0, nebo když ČUMÍ/ZÁDA vezme poslední kartu z ruky (funkce `lastCard`).
+
+## V9 – Vnitroblok
+Scéna je dvůr mezi paneláky s pár jehličnany, ohněm a popelnicí. Každá z 32 karet má vlastní otisk líce i rubu z tiskové verze (`src/img/lice.webp`, `ruby.webp`, atlasy 8×4, skript `sim/atlas_otisku.py`). Pravidla počítají jen s druhem karty, vzhled drží `ids()`.
+Ovládání: vybrat kartu a ukázat na zajíce (klepnutím nebo tažením), ostatní karty klepnutím na odhoz nebo znovu na kartu. MAX KARET soupeřů ukazují karty před nimi, čárkované místo = karta, která chybí do MAX.
