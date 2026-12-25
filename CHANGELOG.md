@@ -1,5 +1,11 @@
 # Změny
 
+## 1.0.2 (25. 12. 2026)
+- Soupeři hrají pomaleji a jejich karta zůstane asi sekundu a půl zepředu na očích.
+- Pod jménem zajíce zůstává, co zahrál naposled a na koho (do jeho dalšího tahu).
+- Vynechaný tah, obrana STROMEM a otočení směru Králem se teď ukážou i textem.
+- Šipky mezi zajíci obcházejí balíček a odhoz.
+
 ## 1.0.1 (25. 12. 2026)
 - Krémová šipka na trávě vede od hráče na tahu k tomu, kdo hraje po něm (i k tobě a od tebe).
 - Červená šipka ukazuje, na koho míří ČUMÍ nebo ZÁDA, dokud se karta neprovede.
