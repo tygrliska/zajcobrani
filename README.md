@@ -77,3 +77,6 @@ Klidné první kolo (výchozí zapnuto, `pc`): dokud každý nebyl jednou na tah
 
 ## V11 – Pohyb karet ve scéně
 Karty létají přímo ve 3D (`S3.move`, `S3.pose`): otočení z rubu na líc, stín na zemi, dopad přesně tam, kde karta zůstane. Tři styly (`MV`: a položit, b ukázat a položit, c plesknout), volba v menu „Vybrat pohyb karet“, ukládá se do `zajc-mv`. Účinek karty nastane až po dopadu.
+
+## V12 – Moje karty ve scéně
+Scéna sahá až dolů. Moje karty kreslí 3D scéna (`handMv`) podle neviditelných tlačítek v `#hand`, takže výběr, tažení i klávesnice fungují dál. Pod nimi je jméno „Ty (Tvůj tah)“ a jediný řádek textu (`stat`, `#prompt`). Popisky nahoře zmizely, deník se otevírá tlačítkem.

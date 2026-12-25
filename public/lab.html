@@ -36,7 +36,7 @@ button.pri{background:var(--paper);color:var(--ink)}
 @media(max-width:1000px){#bLog{display:block}}
 @media(max-width:480px){.bar{gap:6px;padding:8px 10px}.bar h1{font-size:19px}.bar button{padding:6px 9px;font-size:14px}}
 </style>
-<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> V11</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bDisc" aria-expanded="false">Odhoz</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
+<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> V12</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bDisc" aria-expanded="false">Odhoz</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
 <div class="pass" id="pass" hidden><div><h2 id="passN"></h2><p>Předej zařízení tomuto hráči a klepni.</p><button class="pri" id="passB">Jsem to já</button></div></div>
 
 <style>
@@ -162,8 +162,8 @@ button.pri{background:var(--paper);color:var(--ink)}
   @keyframes pop{from{transform:scale(1.3) rotate(-10deg)}}
   </style>
   <div class="dock">
-    <div class="info" id="info"><div class="irow"><div class="me" id="me"></div><div class="turnb" id="turnb"></div></div><div class="lastc" id="lastc" hidden></div><div class="prompt" id="prompt" role="status"></div></div>
     <div class="hand" id="hand"></div>
+    <div class="info" id="info"><div class="irow"><div class="me" id="me"></div><div class="turnb" id="turnb"></div></div><div class="lastc" id="lastc" hidden></div><div class="prompt" id="prompt" role="status"></div></div>
   </div>
   <aside class="log" id="log" aria-live="polite"><div id="lg"></div></aside>
 </section>
@@ -287,8 +287,28 @@ body.m-lab .bar h1 small{font:400 14px "Courier Prime",monospace;color:var(--acc
 .pass{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;text-align:center;background:#07161a;padding:24px}
 .pass[hidden]{display:none}.pass h2{font-size:34px;margin-bottom:8px}.pass p{margin:0 0 18px;color:var(--mut)}
 </style><style>
+/* V12 moje karty ve scéně */
+.m-game #played,.m-game #alertb,.m-game .turnb{display:none!important}
+.m-game .log{display:none!important}.m-game .log.open{display:block!important;position:absolute!important;left:0;right:0;bottom:0;max-height:46svh;z-index:8;background:#0a0d0df2!important}
+.m-game .col{position:relative}
+.m-game .dock{padding:0 0 10px}
+.m-game .info{align-items:center;gap:4px;padding:0 12px;min-height:96px;margin:0;justify-content:flex-start}
+.m-game .irow{justify-content:center}
+.m-game .irow .me{font:700 18px "Courier Prime",monospace;background:rgba(5,9,10,.8);border-radius:8px;padding:3px 12px;transition:background .2s}
+.m-game .irow .me.on{background:#f1e6ca;color:#14130f;box-shadow:0 0 16px rgba(255,160,70,.75)}
+.m-game .prompt{background:none;color:#f1e6ca;padding:4px 8px;min-height:48px;justify-content:center;flex-wrap:nowrap;gap:12px;max-width:640px}
+.m-game .prompt .msg,.m-game .prompt:has([data-o]+[data-o]) .msg{flex:0 1 auto;font-weight:500;font-size:15px;line-height:1.3;text-align:center;text-shadow:0 1px 3px #000,0 0 8px #000}
+.m-game .prompt .btns{flex-wrap:nowrap}.m-game .prompt button{border-color:#f1e6ca;color:#f1e6ca;background:rgba(5,9,10,.7);white-space:nowrap}.m-game .prompt button.pri{background:#f1e6ca;color:#14130f}
+.m-game .dock.act .prompt{box-shadow:none}.m-game .dock.hot .msg{color:#ff9a55;font-weight:700}
+.m-game .dock.urgent{box-shadow:none}.m-game .dock.urgent .prompt{background:#e5382c;color:#fff;border-radius:12px;padding:8px 14px;box-shadow:0 0 26px rgba(229,56,44,.8)}.m-game .dock.urgent .prompt .msg{font-size:17px;text-shadow:none}.m-game .dock.urgent .prompt .btns button{background:#fff;color:#7a1710;border-color:#fff}
+body.m-game.g3 .stage.gl{flex:none;height:calc(100svh - 56px);min-height:560px;touch-action:manipulation}
+body.m-game.g3 .dock{position:absolute;left:0;right:0;bottom:0;background:none;pointer-events:none;z-index:4}.g3 .dock button,.g3 .dock .prompt{pointer-events:auto}
+.g3 .info{background:linear-gradient(180deg,rgba(5,8,8,0),rgba(5,8,8,.72) 45%)}
+body.m-game.g3 .hand{min-height:0;height:clamp(150px,24svh,206px);align-items:center;padding:0 12px}
+body.m-game.g3 .hand .card{min-height:0;aspect-ratio:162/227;padding:0;background:none;border-color:transparent;box-shadow:none;color:transparent;animation:none;filter:none}
+body.m-game.g3 .hand .card>*{visibility:hidden}body.m-game.g3 .hand .card.sel{outline:none}body.m-game.g3 .dock.urgent .card.can{outline:none}body.m-game.g3 .hand .card.can:focus-visible{outline:3px solid #ff8a3d}
 /* V11 výběr pohybu */
-#mv{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:11;width:min(560px,calc(100vw - 20px));box-sizing:border-box;background:#120d0a;border:3px solid #f1e6ca;border-radius:16px;padding:12px;display:grid;gap:10px;text-align:center}#mv[hidden]{display:none}
+#mv{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:11;width:min(560px,calc(100vw - 20px));box-sizing:border-box;background:#120d0a;border:3px solid #f1e6ca;border-radius:16px;padding:12px;display:grid;gap:10px;text-align:center}#mv[hidden]{display:none}
 .mvb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mvb button{white-space:normal;padding:8px 6px;min-height:52px;line-height:1.2}.mvb [aria-pressed=true]{background:#ff8a3d;border-color:#ff8a3d;color:#14130f}.m-lab #bMv{display:none}
 /* V10 pohyb karet */
 .m-game .hand .card.nope{filter:brightness(.6) saturate(.5)}
@@ -504,7 +524,7 @@ const S3=(()=>{
  const KEYS=['cumi','domu','taptap','leva','prava','strom','zada','civi','kral','lisak','mrkev','at','bt'],IMG={},TEX={},FACE={};
  let ready=false,W=1,H=1,Rx=4,Rz=4.3,camZ=10,time=0,px=0,anims={},rb=[],pf=0,last=0,flare=0,dim=0,hurtV=0,fl=1;
  let TZ=1.55,ZB=3.1;const tb=new T.Group();let dk,dc,hm,gnd,glow,cone,lamp,rt,post,pcam,psc;const trees=[],spy=[],bl=[],tv=[],dcs=[],FB={},SM={};let PLG,RG,GH,puffs;
- const FX=0,FZ=.2,CARD=[1.62,2.27],TILT=-1.25;let SHG,SHT;
+ let HV=1;const own=new Map();let RND=null;const FX=0,FZ=.2,CARD=[1.62,2.27],TILT=-1.25;let SHG,SHT;
  const urlOf=k=>getComputedStyle(document.documentElement).getPropertyValue((k==='at'||k==='bt'?'--':'--i-')+k).trim().slice(4,-1);
  const px1=t=>{t.magFilter=T.NearestFilter;t.minFilter=T.LinearFilter;t.generateMipmaps=false;return t};
  const spr=(k,w,h,col=0xffffff,cy=0)=>{const m=new T.SpriteMaterial({map:TEX[k],color:col,alphaTest:.35,transparent:true});const s=new T.Sprite(m);s.center.set(.5,cy);s.scale.set(w,h,1);return s};
@@ -559,28 +579,28 @@ const S3=(()=>{
   dk=mkp(-1.35);dc=mkp(.45);hm=mkp(2.3);hm.rotation.z=-.08;hm.visible=false;for(const o of[dk,dc,hm]){o.userData.m.material[4].transparent=true;o.userData.m.material[4].alphaTest=.5}
   PLG=new T.PlaneGeometry(CARD[0],CARD[1]);SHG=new T.PlaneGeometry(2.3,2.3);SHT=mk(64,64,x=>{x.filter='blur(5px)';x.fillStyle='#000';x.fillRect(16,16,32,32)});if(!('filter' in document.createElement('canvas').getContext('2d')))SHT=mk(64,64,x=>{const q=x.createRadialGradient(32,32,8,32,32,30);q.addColorStop(0,'rgba(0,0,0,.95)');q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(0,0,64,64)});dc.userData.m.visible=false;
   for(let i=0;i<9;i++){const m=new T.Mesh(PLG,new T.MeshBasicMaterial({color:0xfff3dc,alphaTest:.5}));m.visible=false;dcs.push(m);dc.add(m)}
-  RG=new T.PlaneGeometry(1,1.4);RG.translate(0,.7,0);
+  RG=new T.PlaneGeometry(1,1.4);RG.translate(0,.7,0);GH=mk(128,180,(x,w,h)=>{x.strokeStyle='#f4ead0';x.lineWidth=8;x.setLineDash([22,16]);rr(x,8,8,w-16,h-16,14);x.stroke()});
   puffs=new T.Points(new T.BufferGeometry(),new T.PointsMaterial({size:2.4,sizeAttenuation:false,color:0xd9c39a,transparent:true,fog:false}));puffs.geometry.setAttribute('position',new T.BufferAttribute(new Float32Array(54),3));puffs.frustumCulled=false;puffs.visible=false;sc.add(puffs);
   // závěrečný průchod: rastr + méně tmavých odstínů, světlé zůstávají jemné (karty jsou čitelné)
   psc=new T.Scene();pcam=new T.OrthographicCamera(-1,1,1,-1,0,1);
-  post=new T.ShaderMaterial({depthTest:false,uniforms:{m:{value:null},r:{value:new T.Vector2(1,1)},hu:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
-   fragmentShader:'varying vec2 u;uniform sampler2D m;uniform vec2 r;uniform float hu;float b2(vec2 a){a=floor(a);return fract(a.x/2.+a.y*a.y*.75);}void main(){vec3 c=texture2D(m,u).rgb;vec2 q=u*r;float d=b2(q*.5)*.25+b2(q);d-=.5;vec2 e=(u-.5)*vec2(1.5,1.35);c*=1.-smoothstep(.35,1.05,dot(e,e)*1.5)*.75;c=mix(c,vec3(dot(c,vec3(.5)),c.g*.25,c.b*.2),hu*.55);float l=max(c.r,max(c.g,c.b));float n=mix(9.,26.,smoothstep(.45,.85,l));vec3 z=floor(c*n+.5+d*.6*(1.-smoothstep(.55,.85,l)))/n;gl_FragColor=vec4(z,1.);}'});
+  post=new T.ShaderMaterial({depthTest:false,uniforms:{m:{value:null},r:{value:new T.Vector2(1,1)},hu:{value:0},hb:{value:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}',
+   fragmentShader:'varying vec2 u;uniform sampler2D m;uniform vec2 r;uniform float hu,hb;float b2(vec2 a){a=floor(a);return fract(a.x/2.+a.y*a.y*.75);}void main(){vec3 c=texture2D(m,u).rgb;vec2 q=u*r;float d=b2(q*.5)*.25+b2(q);d-=.5;vec2 uv2=vec2(u.x,(u.y-hb)/(1.-hb));vec2 e=(uv2-.5)*vec2(1.5,1.35);float vg=1.-smoothstep(.35,1.05,dot(e,e)*1.5)*.75;vg=mix(1.,vg,smoothstep(hb-.03,hb+.03,u.y));c*=mix(vg,1.,smoothstep(.45,.7,max(c.r,c.g)));c=mix(c,vec3(dot(c,vec3(.5)),c.g*.25,c.b*.2),hu*.55);float l=max(c.r,max(c.g,c.b));float n=mix(9.,26.,smoothstep(.45,.85,l));vec3 z=floor(c*n+.5+d*.6*(1.-smoothstep(.55,.85,l)))/n;gl_FragColor=vec4(z,1.);}'});
   psc.add(new T.Mesh(new T.PlaneGeometry(2,2),post));
   rt=new T.WebGLRenderTarget(4,4,{minFilter:T.NearestFilter,magFilter:T.NearestFilter});post.uniforms.m.value=rt.texture;
-  ready=true;stage.classList.add('gl');
+  ready=true;stage.classList.add('gl');document.body.classList.add('g3');
   const ro=new ResizeObserver(resize);ro.observe(stage);resize();game();
   stage.addEventListener('pointermove',e=>{if(RM)return;const r=stage.getBoundingClientRect();px=((e.clientX-r.left)/r.width-.5)*2},{passive:true});
   requestAnimationFrame(loop)}
 
- function resize(){W=stage.clientWidth||1;H=stage.clientHeight||1;const rh0=Math.max(ROWS,Math.round(H/3)),rw=Math.max(2,Math.round(W/H*rh0));rd.setSize(rw,rh0,false);rt.setSize(rw,rh0);post.uniforms.r.value.set(rw,rh0);cam.aspect=W/H;
-  const asp=W/H;Rx=T.MathUtils.clamp(asp*2.75,3.35,6);Rz=T.MathUtils.clamp(5.6-asp*.5,4.6,5.2);const rh=T.MathUtils.clamp(2.5+asp*.6,2.9,3.3);
-  const hf=2*Math.atan(Math.tan(cam.fov*Math.PI/360)*asp),zw=Math.max(Rz+3.4,(Rx+1.1)/Math.tan(hf/2)),tg=new T.Vector3(0,.5,-1);
+ function resize(){W=stage.clientWidth||1;H=stage.clientHeight||1;{const h=$('hand').getBoundingClientRect(),q=stage.getBoundingClientRect();HV=Math.max(H*.45,Math.min(H,h.top-q.top-14));post.uniforms.hb.value=1-HV/H}const rh0=Math.max(ROWS,Math.round(H/1.85)),rw=Math.max(2,Math.round(W/H*rh0));rd.setSize(rw,rh0,false);rt.setSize(rw,rh0);post.uniforms.r.value.set(rw,rh0);cam.aspect=W/H;
+  const asp=W/HV;Rx=T.MathUtils.clamp(asp*2.75,3.35,6);Rz=T.MathUtils.clamp(5.6-asp*.5,4.6,5.2);const rh=T.MathUtils.clamp(2.5+asp*.6,2.9,3.3);
+  const hf=2*Math.atan(Math.tan(cam.fov*Math.PI/360)*W/H),zw=Math.max(Rz+3.4,(Rx+1.1)/Math.tan(hf/2)),tg=new T.Vector3(0,.5,-1);
   const po=T.MathUtils.clamp((1.7-asp)/.7,0,1);TZ=.35+po*1.75;ZB=TZ+2.1;[dk,dc].forEach(o=>o.position.set(o.position.x,.05,TZ+1));hm.position.set(2.3-po*.15,.05,TZ+1.5);
   const place=z=>{cam.clearViewOffset();cam.position.set(0,1+z*.62,z);cam.lookAt(tg);cam.updateProjectionMatrix();cam.updateMatrixWorld()};
   const sy=(x,y,z)=>{V.set(x,y,z).project(cam);return(-V.y*.5+.5)*H};
-  let zv=zw;for(let i=0;i<6;i++){place(zv);zv*=(sy(0,0,ZB)-sy(0,rh*1.34,-Rz))/(H*.9)}
+  let zv=zw;for(let i=0;i<6;i++){place(zv);zv*=(sy(0,0,ZB)-sy(0,rh*1.34,-Rz))/(HV*.92)}
   const cz=Math.max(zw,zv);place(cz);camZ=cz;
-  const mid=(sy(0,0,ZB)+sy(0,rh*1.34,-Rz))/2;cam.setViewOffset(W,H,0,mid-H*.5,W,H);cam.updateProjectionMatrix();
+  const mid=(sy(0,0,ZB)+sy(0,rh*1.34,-Rz))/2;cam.setViewOffset(W,H,0,mid-HV*.5,W,H);cam.updateProjectionMatrix();
   rb.forEach(r=>{if(!r)return;r.x=Rx*Math.sin(r.f);r.z=Rz*Math.cos(r.f)*(Math.cos(r.f)>0?.35-po*.8:1);r.h=rh*r.bs;r.w=r.h*.714;r.row.position.set(0,.04,0);r.side=Math.abs(Math.sin(r.f))<.05;if(r.side)r.x=-.9;
    const ax=r.x-FX,az=r.z-FZ,d=Math.hypot(ax,az);r.L=1.18/(1+d*d*.022);r.sh.position.set(r.x-ax/d*.15,.03,r.z-az/d*.15);r.sh.rotation.y=Math.atan2(-ax,-az);if(r.el)r.el.classList.toggle('sd',r.side)})}
 
@@ -619,11 +639,11 @@ const S3=(()=>{
  // ---- pohyb karet ve scéně: poloha = střed karty, natočení, měřítko, a jestli je vidět líc
  const tmp=new T.Object3D(),M4=new T.Matrix4(),YP=new T.Vector3(0,1,0),QF=new T.Quaternion(),mvs=[];
  const local=(g,x,y,z,rz)=>{tmp.position.set(x,y,z);tmp.rotation.set(0,0,rz);tmp.scale.set(1,1,1);tmp.updateMatrix();g.updateMatrixWorld(true);M4.multiplyMatrices(g.matrixWorld,tmp.matrix);const o={p:new T.Vector3(),q:new T.Quaternion(),s:1,f:1},sc0=new T.Vector3();M4.decompose(o.p,o.q,sc0);o.s=sc0.x;return o};
- const screen=(x,y,w,rot)=>{const F=H/2/Math.tan(cam.fov*Math.PI/360),d=CARD[0]*F/w,fw=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion),dir=new T.Vector3(x/W*2-1,1-y/H*2,.5).unproject(cam).sub(cam.position).normalize();return{p:cam.position.clone().addScaledVector(dir,d/dir.dot(fw)),q:cam.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-(rot||0)*Math.PI/180)),s:1,f:1,own:1}};
+ const screen=(x,y,w,rot,z=1)=>{const F=H/2/Math.tan(cam.fov*Math.PI/360),d=CARD[0]*F/w*z,fw=new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion),dir=new T.Vector3(x/W*2-1,1-y/H*2,.5).unproject(cam).sub(cam.position).normalize();return{p:cam.position.clone().addScaledVector(dir,d/dir.dot(fw)),q:cam.quaternion.clone().multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),-(rot||0)*Math.PI/180)),s:z,f:1,own:1}};
  function pose(k,id){if(!ready||!G)return null;const p=+k.slice(1);cam.updateMatrixWorld();
   if(k==='d'){const o=local(dk,0,CARD[1]/2,.05*Math.max(1,Math.ceil(G.deck.length/3))+.02,0);o.f=0;return o}
   if(k==='o'){const o=off(id),n=dcs.filter(m=>m.visible).length;return local(dc,o[0],CARD[1]/2+o[1],.012*n+.035,o[2])}
-  if(p===G.view){if(k[0]==='l')return local(hm,0,CARD[1]/2,.04,0);const r=stage.getBoundingClientRect(),s=spotH(id);return screen(s.x-r.left,s.y-r.top,s.w,s.rot)}
+  if(p===G.view){if(k[0]==='l')return local(hm,0,CARD[1]/2,.04,0);const r=stage.getBoundingClientRect(),s=spotH(id);return screen(s.x-r.left,s.y-r.top,s.w,s.rot,.35)}
   const r=rb[p];if(!r)return null;let o;if(k[0]==='l'){const sx=r.side?1:-Math.sign(r.x);tmp.position.set(sx*(r.side?2.3:1.75),.05,1.05);tmp.rotation.set(TILT,0,.08);tmp.scale.setScalar(1.25);tmp.updateMatrix();r.row.updateMatrixWorld(true);M4.multiplyMatrices(r.row.matrixWorld,tmp.matrix)}
   else{const j=r.a?r.a.indexOf(id):-1,m=r.cs[j>=0?j:Math.floor(r.cs.length/2)];if(!m)return null;m.updateWorldMatrix(true,false);M4.copy(m.matrixWorld)}
   o={p:new T.Vector3(),q:new T.Quaternion(),s:1,f:k[0]==='l'||(G.nt&&G.nt.ears&&p===G.nt.b)?1:0};const v=new T.Vector3();M4.decompose(o.p,o.q,v);o.s=v.x/CARD[0];o.p.set(0,.7,0).applyMatrix4(M4);return o}
@@ -637,7 +657,7 @@ const S3=(()=>{
  const P1=new T.Vector3(),Q1=new T.Quaternion();
  function stepMv(dt){for(const m of[...mvs]){if(!mvs.includes(m))continue;m.t+=dt;if(m.t<0)continue;const own=m.k==='h'+(G?G.view:0);if(!m.b||own)m.b=pose(m.k,m.id)||m.a;if(!m.snd){m.snd=1;sfx('play')}
    const u=Math.min(1,m.t/m.d),a=m.a,b=m.b,S=m.o.style;let q=Q1,s,fl,hi=0;
-   if(S==='b'){const c=m.c||(m.c=Object.assign(screen(W/2,H*.5,Math.min(150,W*.38),0)));
+   if(S==='b'){const c=m.c||(m.c=Object.assign(screen(W/2,HV*.5,Math.min(150,W*.38),0)));
      if(u<.36){const e=eio(u/.36);P1.lerpVectors(a.p,c.p,e);q.slerpQuaternions(a.q,c.q,e);s=a.s+(1-a.s)*e;fl=eio(cl(u,.06,.3))}
      else{const v=cl(u,.62,.93),e=eio(v);P1.lerpVectors(c.p,b.p,e);P1.y+=Math.sin(e*Math.PI)*.35+(v===0?Math.sin((u-.36)/.26*Math.PI)*.06:0);q.slerpQuaternions(c.q,b.q,eio(cl(u,.68,1)));s=1+(b.s-1)*e;fl=1}}
    else if(S==='c'){const v=cl(u,0,.7),e=v*(.55+.45*v);P1.lerpVectors(a.p,b.p,e);hi=Math.sin(e*Math.PI)*2.1;const w=cl(u,.7,1);hi+=Math.abs(Math.sin(w*Math.PI*1.5))*(1-w)*.32;q.slerpQuaternions(a.q,b.q,eio(cl(u,.1,.7)));s=a.s+(b.s-a.s)*Math.min(1,e*1.6);fl=eio(cl(u,.05,.45))}
@@ -651,6 +671,14 @@ const S3=(()=>{
    if(u>=1&&!m.fin){m.fin=1;m.done&&m.done();if(!m.o.keep&&mvs.includes(m)){mvs.splice(mvs.indexOf(m),1);kill(m)}}}}
  const spotR=q=>{const d=cam.quaternion.clone().invert().multiply(q);return-2*Math.atan2(d.z,d.w)*180/Math.PI};
  let jolt=0,soft=0;
+ // moje ruka: neviditelná tlačítka v HTML určují místo, kartu kreslí scéna stejně jako u ostatních
+ function handMv(dt){const L=[...$('hand').children],r0=stage.getBoundingClientRect(),seen=new Set(),n=L.length;L.forEach((e,i)=>{const gh=e.classList.contains('gh'),id=gh?'g'+i:e.dataset.id;if(!id||e.classList.contains('inair'))return;seen.add(id);
+   const q=e.getBoundingClientRect(),M=new DOMMatrixReadOnly(getComputedStyle(e).transform),tr={x:q.left+q.width/2-r0.left,y:q.top+q.height/2-r0.top,w:e.offsetWidth,r:Math.atan2(M.b,M.a)*180/Math.PI};let o=own.get(id);
+   if(!o){const m=new T.Mesh(PLG,new T.MeshBasicMaterial({alphaTest:gh?.3:.5,transparent:gh,map:gh?GH:face(id),fog:false}));const b=new T.Mesh(PLG,new T.MeshBasicMaterial({color:0xff8a3d,map:RND||(RND=mk(128,180,(x,w,h)=>{x.fillStyle='#fff';rr(x,1,1,w-2,h-2,12);x.fill()})),alphaTest:.5,fog:false}));b.scale.set(1.07,1.05,1);b.position.z=-.03;m.add(b);sc.add(m);o={m,b,...tr};own.set(id,o)}
+   const k=1-Math.exp(-dt*16);for(const f of['x','y','w','r'])o[f]+=(tr[f]-o[f])*k;const sel=e.classList.contains('sel'),z=.35*(1-.008*i-(sel?.09:0)),P=screen(o.x,o.y,o.w,o.r,z);o.m.position.copy(P.p);o.m.quaternion.copy(P.q);o.m.scale.setScalar(z);o.b.visible=sel;
+   const v=gh?1:e.classList.contains('nope')?.56:e.disabled?.82:1,c=o.m.material.color,t=v*(gh?.8:1)*(1-.6*dim);c.setRGB(t,t*.955,t*.86);if(gh)o.m.material.opacity=.5;o.m.visible=true});
+  for(const[id,o]of own)if(!seen.has(id)){sc.remove(o.m);o.m.material.dispose();o.b.material.dispose();own.delete(id)}}
+
  // ukázka: každý zahraje jednu kartu zvoleným pohybem
  let dmT=[];function demo(st){dmT.forEach(clearTimeout);dmT=[];for(let i=mvs.length-1;i>=0;i--)if(mvs[i].o.demo){kill(mvs[i]);mvs.splice(i,1)}if(!ready||!G)return;const d=MVD[st]*TS(),L=[1,0,G.n-1].filter((x,i,z)=>z.indexOf(x)===i&&G.P[x].alive);
   L.forEach((p,i)=>dmT.push(setTimeout(()=>{const h=(G.id['h'+p]||[]).filter(x=>!AIR.has(x)),id=h[Math.floor(h.length/2)];if(!id)return;const a=pose('h'+p,id);if(!a)return;move(id,a,'o',{dur:d,style:st,slap:true,keep:true,demo:true},()=>dmT.push(setTimeout(()=>{const m=mvs.find(x=>x.o.demo&&x.id===id);if(m){mvs.splice(mvs.indexOf(m),1);kill(m)}},900)))},i*(d+350))))}
@@ -683,11 +711,12 @@ const S3=(()=>{
    if(st>.05)r.eyes.material.color.setRGB(1,.25+.3*st,.05);else if(r.fade<.5)r.eyes.material.color.setRGB(.95,.75,.35);else r.eyes.material.color.setRGB(.05,.04,.03);
    const sl=.62;r.sm.scale.set(r.w*1.05,r.h*sl,1);r.sm.material.opacity=.6*r.fade;
    const[fx0,fy0]=pr(r.x,0,r.z+1.15),[hx,hy]=pr(r.x,r.h*.6,r.z);
-   if(r.el){if(r.side){const ex=pr(r.x-r.w*.42,0,r.z)[0];r.el.style.left=ex+'px';r.el.style.top=hy-8+'px'}else{r.el.style.left=Math.max(50,Math.min(W-50,fx0))+'px';r.el.style.top=Math.min(H-30,fy0+3)+'px'}}
+   if(r.el){if(r.side){const ex=pr(r.x-r.w*.42,0,r.z)[0];r.el.style.left=ex+'px';r.el.style.top=hy-8+'px'}else{r.el.style.left=Math.max(50,Math.min(W-50,fx0+(W<480?Math.sign(Math.round((fx0-W/2)/20))*18:0)))+'px';r.el.style.top=Math.min(HV-26,fy0+3)+'px'}}
    if(G.pos)G.pos[r.i]={x:hx/W*100,y:hy/H*100}});
+  if(G&&G.pos)G.pos[G.view]={x:50,y:(HV-16)/H*100};
   const a=pr(dk.position.x,0,TZ+1.12),b=pr(dc.position.x,0,TZ+1.75),dp=pr(dk.position.x,.6,TZ);
   $('dkbtn').style.left=dp[0]+'px';$('dkbtn').style.top=dp[1]+'px';$('l3a').style.left=a[0]+'px';$('l3a').style.top=a[1]+'px';$('l3b').style.left=b[0]+'px';$('l3b').style.top=b[1]+'px';
-  stepMv(dt);jolt=Math.max(0,jolt-dt*4);soft=Math.max(0,soft-dt*5);dc.position.y=.05+jolt*.1*Math.abs(Math.sin(jolt*9))-soft*.02;
+  stepMv(dt);handMv(dt);jolt=Math.max(0,jolt-dt*4);soft=Math.max(0,soft-dt*5);dc.position.y=.05+jolt*.1*Math.abs(Math.sin(jolt*9))-soft*.02;
   post.uniforms.hu.value=hurtV;
   rd.setRenderTarget(rt);rd.render(sc,cam);rd.setRenderTarget(null);rd.render(psc,pcam)}
 
@@ -742,13 +771,16 @@ function say(p,k,must){if(!G||G.q||G.ff||MODE!=='game'||G.P[p].human)return;cons
 function anim(p,c){if(!G.q)say(p,c);if(G.q)return;S3&&S3.anim(p,c);const e=$('s'+p);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),700)}
 
 let pt=0,at=0,selC=-1,moved=false;
-function flash(t,sub,ms=1500){if(G.q)return Promise.resolve();const a=$('alertb');a.innerHTML=`<b>${t}</b><span>${sub||''}</span>`;a.classList.add('on');$('stage').classList.add('alarm');clearTimeout(at);at=setTimeout(()=>{if(!(G.w&&G.w.urgent)){a.classList.remove('on');$('stage').classList.remove('alarm')}},ms*SPD());sfx('hit');try{navigator.vibrate&&navigator.vibrate([90,60,90])}catch(e){}return wt(ms*.75)}
+function flash(t,sub,ms=1500){if(G.q)return Promise.resolve();if(MODE==='game')stat(`${t} ${sub||''}`,true);const a=$('alertb');a.innerHTML=`<b>${t}</b><span>${sub||''}</span>`;a.classList.add('on');$('stage').classList.add('alarm');clearTimeout(at);at=setTimeout(()=>{if(!(G.w&&G.w.urgent)){a.classList.remove('on');$('stage').classList.remove('alarm')}},ms*SPD());sfx('hit');try{navigator.vibrate&&navigator.vibrate([90,60,90])}catch(e){}return wt(ms*.75)}
+// jediný řádek textu ve hře (pod kartami)
+function stat(t,red){G.st=t;const m=$('prompt').querySelector('.msg');if(m&&!(G.w&&G.w.msg))m.textContent=t;document.querySelector('.dock').classList.toggle('hot',!!red)}
 function showPlay(p,c,verb=' zahrál',tgt=''){if(G.q||G.ff)return Promise.resolve();const e=$('played'),who=Y(p)?'Zahrál jsi':nm(p)+verb;
   G.P[p].last=verb===' zahrál'?DEF[c][0]:'uskočil (ŤAPŤAP)';
-  e.innerHTML=`<div class="pw">${who}</div>${tgt?`<div class="pt">${tgt}</div>`:''}`;e.classList.add('on');const ms=hold(p,c);
+  if(MODE==='game')stat(`${who} ${DEF[c][0]} ${tgt&&!tgt.startsWith('→')?'· ':''}${tgt.replace('→ cíl: ','→ ').replace('→ TY','→ ty')}`);
+  else{e.innerHTML=`<div class="pw">${who}</div>${tgt?`<div class="pt">${tgt}</div>`:''}`;e.classList.add('on')}const ms=hold(p,c);
   $('lastc').textContent=`${who}: ${DEF[c][0]}${tgt?' '+tgt.replace(/<[^>]*>/g,''):''}`;clearTimeout(pt);pt=setTimeout(()=>e.classList.remove('on'),ms+(G.P[p].human?900:1500)*SPD());
   return wt(ms/SPD()+(G.P[p].human?120:850))}
-function showResult(t,ms=1700){if(G.q||G.ff)return Promise.resolve();const e=$('played');let r=e.querySelector('.pr');if(!r){r=document.createElement('div');r.className='pr';e.append(r)}r.textContent=t;e.classList.add('on');clearTimeout(pt);pt=setTimeout(()=>e.classList.remove('on'),(ms+900)*SPD());return wt(ms)}
+function showResult(t,ms=1700){if(G.q||G.ff)return Promise.resolve();if(MODE==='game'){stat(t,true);return wt(ms)}const e=$('played');let r=e.querySelector('.pr');if(!r){r=document.createElement('div');r.className='pr';e.append(r)}r.textContent=t;e.classList.add('on');clearTimeout(pt);pt=setTimeout(()=>e.classList.remove('on'),(ms+900)*SPD());return wt(ms)}
 function descPlay(p,c){const q=c==='PRAVA'?nxt(p,1):c==='LEVA'?nxt(p,-1):nxt(p),Z=Y(q);
   if(c==='PRAVA')return `Hra pokračuje DOPRAVA · další hraje ${Y(q)?'ty':nm(q)}`;
   if(c==='LEVA')return `Hra pokračuje DOLEVA · další hraje ${Y(q)?'ty':nm(q)}`;
@@ -856,7 +888,7 @@ function newG(n,H,q,nt){const deck=[],cnt=nt?nt.cnt:counts;ORD.forEach(k=>{for(l
   G.deal=false;if(!q){ids();seats();S3&&S3.game()}}
 
 async function loop(id,p,q){let turns=0,asked=false;
-  while(!over()){if(id!==gid)return null;G.cur=p;G.tl=[];G.say=G.P[p].human?'':`${nm(p)} je na tahu…`;render();if(!G.P[p].human)await wt(G.P[G.view].alive?1100:200);if(id!==gid)return null;
+  while(!over()){if(id!==gid)return null;G.cur=p;G.tl=[];G.st='';G.say=G.P[p].human?'':`${nm(p)} je na tahu…`;render();if(!G.P[p].human)await wt(G.P[G.view].alive?1100:200);if(id!==gid)return null;
     await turn(p);if(id!==gid)return null;if(!q){await airWait();if(id!==gid)return null}if(!q&&!G.P[p].human&&!over()){render();await wt(500);if($('spd').value==='step'&&G.H>0&&!G.ff)await cont();if(id!==gid)return null}
     turns++;if(q&&turns>3000)break;if(over())break;
     if(!q&&!asked&&G.H===1&&!G.P[0].alive){asked=true;G.w=null;const a=await waitFor(0,'Jsi vyřazen. Co teď?',{opts:['Rozdat znovu','Dokoukat']});if(id!==gid)return null;if(a.i===0){addStat(false);start();return null}}
@@ -949,16 +981,18 @@ function render(msg,opts){if(!G||G.q)return;ids();const cur=G.cur,V=G.view,vp=G.
   table();$('deck').classList.toggle('want',want);$('stage').classList.toggle('wd',want);
   $('ring').classList.toggle('ccw',G.dir===1);
   $('dirc').innerHTML=`${ic(G.dir===1?'prava':'leva')}<span>hraje se ${G.dir===1?'doprava':'doleva'}</span>`;
-  $('me').innerHTML=`<span>${Y(V)?'Ty':vp.name} ${MODE==='lab'?`<span class="pp" style="display:inline-flex;vertical-align:middle">${pips(vp.max)}</span>`:''}${vp.alive?'':' – vyřazen'}${vp.tree?' · pod STROMEM':''}</span>`;
+  const myT=cur===V&&vp.alive&&live;$('me').classList.toggle('on',myT);$('me').innerHTML=`<span>${Y(V)?'Ty':vp.name}${MODE==='game'&&myT?` (${Y(V)?'Tvůj tah':'na tahu'})`:''} ${MODE==='lab'?`<span class="pp" style="display:inline-flex;vertical-align:middle">${pips(vp.max)}</span>`:''}${vp.alive?'':' – vyřazen'}${vp.tree?' · pod STROMEM':''}</span>`;
   $('mylaid').innerHTML=vp.domu?`<div class="laid big"><div class="card mini" aria-hidden="true"><h3>${DEF.DOMU[0]}</h3>${art(G.id['l'+V][0])}</div></div><b>DOMŮ</b>`:'';
   const show=vp.human&&(G.H<2||G.act===V);handR();
   $('lg').innerHTML=G.log.join('');
-  const o=opts||(w&&w.opts)||[],m=msg||(w&&w.msg)||G.say||(cur>=0&&!G.P[cur].human?`${G.P[cur].name} přemýšlí…`:'');
+  const o=opts||(w&&w.opts)||[],ar=G.dir===1?'▶':'◀',nx=cur>=0&&G.P[cur].alive?nxt(cur):-1,nxN=nx<0?'':Y(nx)?'ty':G.P[nx].name;
+  const m=MODE==='lab'?msg||(w&&w.msg)||G.say||(cur>=0&&!G.P[cur].human?`${G.P[cur].name} přemýšlí…`:''):msg||(w&&w.msg?(w.aim&&/^(Tvůj tah|Na tahu)/.test(w.msg)?(calm()?'První kolo je bez útoků. ':'')+`Vyber kartu. Pak hraje ${nxN} ${ar}`:(w.urgent?`<b>${w.urgent}</b> `:'')+w.msg):G.st||(cur>=0&&!G.P[cur].human?`Hraje ${G.P[cur].name} ${ar} pak ${nxN}`:''));
+  if(w)document.querySelector('.dock').classList.remove('hot')
   $('turnb').innerHTML=cur>=0&&G.P[cur].alive?`Na tahu: <b>${Y(cur)?'Ty':G.P[cur].name}</b> ${G.dir===1?'▶':'◀'} potom ${Y(nxt(cur))?'ty':G.P[nxt(cur)].name} · ${G.dir===1?'doprava':'doleva'}`:'';
   if(!$('dscp').hidden)dscRender(show);
   $('prompt').innerHTML=`<div class="msg">${m}</div><div class="btns">${o.map((x,i)=>`<button class="${i?'':'pri'}" data-o="${i}">${x}</button>`).join('')}${live&&!w&&!opts&&cur>=0&&!G.P[cur].human&&!G.ff&&G.H>0?`<button data-skip>${vp.alive&&G.P[0].alive?'Přeskočit':'Na konec'}</button>`:''}</div>`;
   const ur=w&&w.urgent,dk=document.querySelector('.dock'),ab=$('alertb');
-  dk.classList.toggle('urgent',!!ur);dk.classList.toggle('act',!ur&&!!(w&&(w.cards||w.deck)));
+  dk.classList.toggle('urgent',!!ur);dk.classList.toggle('act',!ur&&!!(w&&(w.cards||w.deck)));if(!G.st)dk.classList.remove('hot');dk.classList.toggle('opt',o.length>0);
   if(ur){ab.innerHTML=`<b>${ur}</b><span>${w.sub||''}</span>`;ab.classList.add('on');$('stage').classList.add('alarm');G.ur=1}else if(G.ur){G.ur=0;ab.classList.remove('on');$('stage').classList.remove('alarm')}
   aimState();S3&&S3.sync()}
 function dscRender(show){const K=ORD.filter(k=>G.cnt[k]),counts=G.cnt,dc={},lay={},own={};K.forEach(k=>{dc[k]=0;lay[k]=0;own[k]=0});G.disc.forEach(c=>dc[c]++);G.P.forEach(P=>{if(P.domu)lay.DOMU++});if(show)G.P[G.view].hand.forEach(c=>own[c]++);
