@@ -1,5 +1,11 @@
 # Změny
 
+## 1.1 (25. 12. 2026)
+- Zajíci hrají, co je na kartě: koukají, kam jde kolo, při ČUMÍ vyvalí oči na cíl, při ŤAPŤAP běhají a skáčou, při DOMŮ zalezou do domečku, STROM na ně spadne, při ZÁDA se otočí zády. Kresby jsou z karet.
+- Krémová šipka se u soupeře objeví až po dohraném tahu, takže se neplete s útokem.
+- Balíček a odhoz jsou dál od sebe a šipky je obcházejí.
+- Nový Lišák: zajíc se škraboškou a huňatým ocasem.
+
 ## 1.0.5 (25. 12. 2026)
 - Karty létají a plácají i v systému s omezenými animacemi (dřív se jen objevily na odhozu). Vypnout jdou v „Nová hra“ → Bez animací karet.
 - Krémová šipka nepřekrývá ukazovanou kartu.

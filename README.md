@@ -1,9 +1,9 @@
-# Zajcobraní 1.0
+# Zajcobraní 1.1
 
 Karetní hra o tom, kdo se schová, uskočí a zasadí tvrdé pohledy. Autor: Tygr Liška. Pro 2 a více hráčů, sada 32 karet.
 Repo obsahuje webovou hru, pravidla, karty k tisku a simulátor.
 
-## Co je ve verzi 1.0
+## Co je ve verzi 1.1
 | Část | Kde |
 |---|---|
 | Hra (3D, 2–5 hráčů, hotseat, režim Jedna noc) | `public/index.html` |
@@ -40,6 +40,7 @@ Nasazení: push do `main`, Cloudflare Worker `zajcobrani` servíruje složku `pu
 - Pravidla počítají s druhem karty (`STROM`), vzhled konkrétní karty drží `ids()` (`STROM3`).
 - `S3` = 3D scéna v nízkém rozlišení s rastrem (three.js r150). Bez WebGL běží 2D verze.
 - Pohyb karty: `hold` (zahraná: ukáže se a pleskne, `MVD.c`), `release` (odhoz, `MVD.q`), `pull` (lízání). Účinek nastane po dopadu.
+- Postavy: kresbu volí smyčka `rb.forEach` v `loop` podle `G.att`, `P.domu`, `P.tree`, `G.dir` a krátkých akcí `anim` (`hop`, `throw`, `look`).
 - Šipky: `arrow()` v `S3`; další na řadě z `nxt()`, útok z `G.att` (nastavuje `beam`).
 - Moje karty: neviditelná tlačítka v `#hand`, kreslí je `handMv`.
 - Režim noc: `NC`, `GEAR`, `night()`, `fight()`. Test síly v konzoli: `__zajc.sim(3000)`.
