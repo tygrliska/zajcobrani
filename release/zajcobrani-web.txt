@@ -1,0 +1,92 @@
+<a href='https://tygrliska.com/'><h1>ZAJCOBRANÍ</h1></a>
+
+<h2>- <a href='https://tygrliska.com/files/Zajcobrani_CZ.pdf' target='_new'>CZ MANUÁL PDF</a> 
+- <a href='https://tygrliska.com/files/Zajcobrani_EN.pdf' target='_new'>EN MANUAL PDF</a></h2>
+
+A card game about hiding, dodging, and delivering steely glares.
+
+- The game is designed for 2 or more PLAYERS, sitting in a circle facing the middle.
+- Shuffle and deal the CARDS. Each PLAYER starts with 5 CARDS (FULL PAW — like the fingers on one hand).
+- Create a face-down DRAW PILE from the remaining CARDS. Next to it, create a face-up DISCARD PILE. When the DRAW PILE runs out, shuffle the DISCARD PILE and use it as the new DRAW PILE.
+- The PLAYER who most recently spotted a hare, a rabbit, or a king goes first. The neighbour on their right plays next, until a RIGHT or LEFT CARD changes the direction.
+- Every PLAYER has MAX CARDS 5. When it drops, you refill your hand only to the lower number. Once a PLAYER'S MAX CARDS reaches 0, that PLAYER is eliminated from the game. The same happens when STARE or BACK takes the last CARD from their hand.
+- The PLAYER plays any CARD from their hand.
+- The played CARD is resolved according to the card functions described below (and on the other side of the printed instructions).
+- Then, the PLAYER places the played CARD onto the DISCARD PILE and draws a new CARD from the DRAW PILE = DISCARD and DRAW.
+- FORGOTTEN DRAW: if you did not draw after your turn, you may still draw, but only until the next PLAYER has drawn for their own turn.
+- It is now the next PLAYER'S turn.
+- The last PLAYER remaining in the game wins.
+- VARIATION: FULL RUNS (3 or more PLAYERS). Going first is an advantage. To even it out, deal the starting PLAYER only 4 CARDS. In return they choose the direction of play.
+- VARIATION: CALM FIRST ROUND. Until every PLAYER has had one turn (a skipped turn counts), STARE and BACK do nothing. So nobody loses CARDS before they first get to play.
+
+BASIC PACK (32 CARDS)
+
+<media:gimg '68_32right.png' /> <strong>4x RIGHT</strong>
+From now on, play continues to the right.
+
+<media:gimg '68_32left.png' /> <strong>4x LEFT</strong>
+From now on, play continues to the left.
+
+<media:gimg '68_32dom.png' /> <strong>4x HOUSE</strong>
+Lay the HOUSE CARD face-up in front of you (no discard, no draw). While it lies there, you are protected from STARE, BACK, and TREE. At the start of your next TURN, discard the HOUSE CARD, draw 1 CARD, and play as usual.
+
+<media:gimg '68_32strom.png' /> <strong>8x TREE</strong>
+The NEXT PLAYER must skip their TURN unless they play another TREE CARD (then the PLAYER after them skips, and so on). A PLAYER protected by HOUSE is not affected.
+
+<media:gimg '68_32damage.png' /> <strong>8x STARE (MORAL DAMAGE)</strong>
+Choose your neighbour on the right or on the left. Their MAX CARDS is reduced by 1, they discard 1 CARD of their own choice and do not draw. Multiple STARE CARDS can be played during a single TURN, but all against the same PLAYER. A PLAYER protected by HOUSE cannot be targeted.
+
+<media:gimg '68_32hophop.png' /> <strong>3x TAPTAP</strong>
+If you are targeted by STARE, play a TAPTAP CARD (even when it is not your turn) to prevent the damage. Discard the TAPTAP CARD and draw a new one. TAPTAP does not help against BACK or TREE.
+
+<media:gimg '68_32zada.png' /> <strong>1x BACK</strong>
+Choose any PLAYER (not one protected by HOUSE) and pull one CARD blindly out of their hand. Their MAX CARDS is reduced by 1 and yours is increased by 1. TAPTAP does not work against this.
+
+%%%%%%%%%%%%%%
+
+Mighty CARDs
+
+<media:gimg '68_IMG_5783.png' />
+
+
+<hr>
+
+<h2>CZ pravidla (1.0)</h2>
+
+Karetní hra o tom, kdo se schová, uskočí a zasadí tvrdé pohledy.
+
+- Hra je pro 2 a více HRÁČŮ. Sedíte v kruhu čelem do středu.
+- Zamíchej a rozdej KARTY. Každý HRÁČ začíná s 5 KARTAMI (PLNÁ TLAPKA).
+- Ze zbylých KARET udělej lícem dolů DOBÍRACÍ hromádku a vedle ní lícem nahoru ODKLÁDACÍ hromádku. Když DOBÍRACÍ hromádka dojde, zamíchej ODKLÁDACÍ a použij ji jako novou DOBÍRACÍ.
+- Začíná HRÁČ, který naposledy spatřil zajíce, králíka nebo krále. Po něm hraje soused po pravé ruce, dokud směr nezmění PRAVÁ nebo LEVÁ.
+- Každý HRÁČ má MAX KARET 5. Když klesne, doplňuješ ruku jen na nižší číslo. Když klesne na 0, HRÁČ je vyřazen. Stejně tak, když mu ČUMÍ nebo ZÁDA vezme poslední KARTU z ruky.
+- HRÁČ zahraje libovolnou KARTU ze své ruky a provede, co říká (viz níže).
+- Potom KARTU položí na ODKLÁDACÍ hromádku a dobere si novou z DOBÍRACÍ = ODHOĎ a DOBER.
+- ZAPOMENUTÉ DOBÍRÁNÍ: kdo si po tahu nedobral, může tak učinit jen do chvíle, než si další HRÁČ dobere za svůj tah.
+- Na tahu je další HRÁČ.
+- Vyhrává HRÁČ, který zůstane jako poslední ve hře.
+- VARIACE: PLNÉ BĚHY (3 a více HRÁČŮ). První tah je výhoda. Kdo ji chce vyrovnat, dá začínajícímu jen 4 KARTY. Ten si za to zvolí směr hry.
+- VARIACE: KLIDNÉ PRVNÍ KOLO. Dokud každý HRÁČ nebyl jednou na tahu (počítá se i vynechaný tah), ČUMÍ a ZÁDA nic neudělají. Nikdo tak nepřijde o KARTY dřív, než poprvé hraje.
+
+ZÁKLADNÍ BALÍČEK (32 KARET)
+
+<media:gimg '68_32right.png' /> <strong>4x PRAVÁ</strong>
+Hra od teď pokračuje doprava.
+
+<media:gimg '68_32left.png' /> <strong>4x LEVÁ</strong>
+Hra od teď pokračuje doleva.
+
+<media:gimg '68_32dom.png' /> <strong>4x DOMŮ</strong>
+Vylož ji lícem nahoru před sebe (neodhazuješ, nedobíráš). Dokud tam leží, nepůsobí na tebe ČUMÍ, ZÁDA ani STROM. Na začátku svého dalšího tahu ji odhoď, dober si 1 KARTU a hraj normálně.
+
+<media:gimg '68_32strom.png' /> <strong>8x STROM</strong>
+Následující HRÁČ musí vynechat tah, pokud nezahraje také STROM (pak vynechá ten po něm atd.). HRÁČE chráněného DOMŮ STROM nezasáhne.
+
+<media:gimg '68_32damage.png' /> <strong>8x ČUMÍ (MORAL DAMAGE)</strong>
+Vyber souseda po pravé nebo levé ruce. Jeho MAX KARET klesne o 1, odhodí 1 KARTU podle vlastního výběru a nedobírá. V jednom tahu můžeš zahrát víc ČUMÍ, ale všechny na téhož HRÁČE. HRÁČE chráněného DOMŮ nelze zasáhnout.
+
+<media:gimg '68_32hophop.png' /> <strong>3x ŤAPŤAP</strong>
+Když na tebe míří ČUMÍ, zahraj ŤAPŤAP (i když nejsi na tahu) a poškození se zruší. Odhoď ji a dober. Proti ZÁDA ani STROM nepomůže.
+
+<media:gimg '68_32zada.png' /> <strong>1x ZÁDA</strong>
+Vyber libovolného HRÁČE (ne chráněného DOMŮ) a vytáhni mu jednu KARTU z ruky naslepo. Jemu MAX KARET −1, tobě +1. ŤAPŤAP nepomůže.

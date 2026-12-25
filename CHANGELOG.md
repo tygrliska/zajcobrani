@@ -1,0 +1,16 @@
+# Změny
+
+## 1.0 (25. 12. 2026)
+- Zahraná karta se rychle ukáže a pleskne na odhoz. Výběr pohybu z menu zmizel.
+- Variace KLIDNÉ PRVNÍ KOLO v pravidlech CZ i EN, na webu i ve hře.
+- Z nabídky zmizel balíček se dvěma ZÁDA.
+- Směr už se nikde nepopisuje hodinovými ručičkami.
+- Kompletní dokumentace a složka `release/`.
+
+## Před 1.0
+- V12: moje karty ve scéně, „Ty (Tvůj tah)“ pod nimi.
+- V11: pohyb karet přímo ve 3D.
+- V10: klidné první kolo, bez pařezu a ohně.
+- V9: vnitroblok, každá karta má vlastní otisk, míření na zajíce.
+- V8: režim Jedna noc, povahy zajíců.
+- V7: PLNÁ TLAPKA pro všechny, PLNÉ BĚHY jako variace.

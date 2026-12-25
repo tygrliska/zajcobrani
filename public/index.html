@@ -36,7 +36,7 @@ button.pri{background:var(--paper);color:var(--ink)}
 @media(max-width:1000px){#bLog{display:block}}
 @media(max-width:480px){.bar{gap:6px;padding:8px 10px}.bar h1{font-size:19px}.bar button{padding:6px 9px;font-size:14px}}
 </style>
-<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> V12</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bDisc" aria-expanded="false">Odhoz</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
+<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> 1.0</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bDisc" aria-expanded="false">Odhoz</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
 <div class="pass" id="pass" hidden><div><h2 id="passN"></h2><p>Předej zařízení tomuto hráči a klepni.</p><button class="pri" id="passB">Jsem to já</button></div></div>
 
 <style>
@@ -194,20 +194,19 @@ input[type=number]{width:74px}
 @media(max-width:380px){.cl{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="modal" id="nm" role="dialog" aria-modal="true" aria-labelledby="nt"><div class="sheet" id="ns"></div></div>
-<div id="mv" hidden role="dialog" aria-label="Pohyb karet"><b>Jak se má karta zahrát?</b><div class="mvb"><button data-mv="a">A · Položit</button><button data-mv="b">B · Ukázat a položit</button><button data-mv="c">C · Plesknout</button></div><button class="pri" id="mvOk">Tenhle chci</button></div>
 <div class="modal open" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="sheet">
   <h2 id="mt">Zajcobraní</h2>
   <p>Karetní hra o tom, kdo se schová, uskočí a zasadí tvrdé pohledy. Sedíš mezi paneláky v kruhu s počítačovými zajíci.</p>
-  <div class="lab"><h3>Pravidla (podle nové karty pravidel)</h3>
+  <div class="lab"><h3>Pravidla 1.0</h3>
   <ol>
     <li>Hra je pro 2 a více hráčů. Zamíchej a rozdej každému 5 karet (MAX KARET = 5 = PLNÁ TLAPKA, 5 prstů na přední tlapce zajíce).</li>
     <li>Ze zbylých karet je lícem dolů dobírací hromádka, vedle ní lícem nahoru hromádka odhozených karet. Když dobírací dojde, odhoz se zamíchá a stane se novou dobírací.</li>
     <li>Začíná ten, kdo naposledy spatřil zajíce, králíka nebo krále (v aplikaci se losuje).</li>
     <li>Hráč zahraje libovolnou kartu z ruky, ta se vyhodnotí podle své funkce, položí se na odhoz a hráč dobere novou (ODHOĎ a DOBER). Pak je na tahu další hráč.</li>
     <li>Když MAX KARET hráče klesne na 0 nebo mu ČUMÍ či ZÁDA vezme poslední kartu, je vyřazen. Vyhrává poslední hráč ve hře.</li>
-    <li>Základní sada má 31 karet: 7× PRAVÁ, 7× LEVÁ, 5× DOMŮ, 6× STROM, 3× ČUMÍ, 2× ŤAPŤAP, 1× ZÁDA. Bonusové balíčky přidávají KARTY a MKARTY.</li>
+    <li>Sada má 32 karet: 4× PRAVÁ, 4× LEVÁ, 4× DOMŮ, 8× STROM, 8× ČUMÍ, 3× ŤAPŤAP, 1× ZÁDA.</li>
     <li>Víc ČUMÍ za tah jde zahrát, ale všechny na téhož hráče. Kdo si po tahu nedobral, smí dobrat, dokud si další hráč nedobere za svůj tah.</li>
-    <li>Všichni včetně začínajícího mají PLNOU TLAPKU (5 karet), začíná se doprava. <b>Variace PLNÉ BĚHY</b> (3 a více hráčů): začínající dostane jen 4 karty (4 prsty na zadní tlapce) a zvolí směr hry.</li>
+    <li>Všichni včetně začínajícího mají PLNOU TLAPKU (5 karet), začíná se doprava. <b>Variace PLNÉ BĚHY</b> (3 a více hráčů): začínající dostane jen 4 karty (4 prsty na zadní tlapce) a zvolí směr hry. <b>Variace KLIDNÉ PRVNÍ KOLO:</b> dokud každý nebyl jednou na tahu, ČUMÍ a ZÁDA nic neudělají.</li>
     <li>Cíl ČUMÍ nebo ZÁDA zvolíš kliknutím na jmenovku zajíce, nebo tlačítkem v liště.</li>
   </ol></div>
   <div class="nbox"><i class="ic" style="--m:var(--i-kral)"></i><div><h3>Jedna noc na sídlišti</h3><p>Pro jednoho. Tři dvory, tři soupeři, každý porušuje jedno pravidlo. Ztracené prsty si neseš dál.</p><button class="pri" id="bNight">Vyrazit do noci</button><span id="nst"></span></div></div>
@@ -215,15 +214,14 @@ input[type=number]{width:74px}
   <div class="opts">
     <label>Hráčů celkem <select id="np"><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
     <label>Lidských hráčů (hotseat) <select id="nh"></select></label>
-    <label>Balíček <select id="preset"><option value="rec">Doporučený (32)</option><option value="bonus">Doporučený + bonusové ZÁDA (33)</option><option value="base">Základní sada (31, dle pravidel)</option><option value="own">Vlastní</option></select></label>
+    <label>Balíček <select id="preset"><option value="rec">Sada 1.0 (32)</option><option value="base">Původní sada (31)</option><option value="own">Vlastní</option></select></label>
     <label>Zajíci <select id="lvl"><option value="smart">Chytří</option><option value="easy">Nešikové</option></select></label>
     <label>Tempo <select id="spd"><option value="vslow">Velmi pomalu</option><option value="slow">Pomalu</option><option value="norm" selected>Normálně</option><option value="fast">Rychle</option><option value="step">Po krocích (klepni Dál)</option></select></label>
     <label><input type="checkbox" id="hc"> Variace PLNÉ BĚHY (3 a více hráčů): začínající má jen 4 karty a zvolí směr hry</label>
-    <label><input type="checkbox" id="pc" checked> Klidné první kolo: dokud každý nebyl jednou na tahu, nehraje se ČUMÍ ani ZÁDA</label>
+    <label><input type="checkbox" id="pc" checked> Variace KLIDNÉ PRVNÍ KOLO: dokud každý nebyl jednou na tahu, ČUMÍ a ZÁDA nic neudělají</label>
     <label><input type="checkbox" id="c2"> Nejvýš 2 ČUMÍ za tah</label>
     <label class="lab"><input type="checkbox" id="oc"> Zkouška pravidla: jen 1 ČUMÍ za tah</label>
   </div>
-  <button id="bMv" type="button">Vybrat pohyb karet</button>
   <details class="pers"><summary>Povahy zajíců</summary><ul id="pl"></ul></details>
   <label class="lab"><input type="checkbox" id="md" checked> Lízání ručně (klik na balíček)</label>
   <div class="lab"><h3>Karty a jejich počty v balíčku</h3>
@@ -288,7 +286,7 @@ body.m-lab .bar h1 small{font:400 14px "Courier Prime",monospace;color:var(--acc
 .pass[hidden]{display:none}.pass h2{font-size:34px;margin-bottom:8px}.pass p{margin:0 0 18px;color:var(--mut)}
 </style>
 <style>
-/* V12 moje karty ve scéně */
+/* moje karty ve scéně */
 .m-game #played,.m-game #alertb,.m-game .turnb{display:none!important}
 .m-game .log{display:none!important}.m-game .log.open{display:block!important;position:absolute!important;left:0;right:0;bottom:0;max-height:46svh;z-index:8;background:#0a0d0df2!important}
 .m-game .col{position:relative}
@@ -309,8 +307,6 @@ body.m-game.g3 .hand{min-height:0;height:clamp(150px,24svh,206px);align-items:ce
 body.m-game.g3 .hand .card{min-height:0;aspect-ratio:162/227;padding:0;background:none;border-color:transparent;box-shadow:none;color:transparent;animation:none;filter:none}
 body.m-game.g3 .hand .card>*{visibility:hidden}body.m-game.g3 .hand .card.sel{outline:none}body.m-game.g3 .dock.urgent .card.can{outline:none}body.m-game.g3 .hand .card.can:focus-visible{outline:3px solid #ff8a3d}
 /* V11 výběr pohybu */
-#mv{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);z-index:11;width:min(560px,calc(100vw - 20px));box-sizing:border-box;background:#120d0a;border:3px solid #f1e6ca;border-radius:16px;padding:12px;display:grid;gap:10px;text-align:center}#mv[hidden]{display:none}
-.mvb{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mvb button{white-space:normal;padding:8px 6px;min-height:52px;line-height:1.2}.mvb [aria-pressed=true]{background:#ff8a3d;border-color:#ff8a3d;color:#14130f}.m-lab #bMv{display:none}
 /* V10 pohyb karet */
 .m-game .hand .card.nope{filter:brightness(.6) saturate(.5)}
 /* V9 karty se hýbou */
@@ -396,12 +392,12 @@ body.m-game .bar button{border-color:#5d5747;border-width:1.5px}
 <script>
 {
 const $=id=>document.getElementById(id);
-const DEF={PRAVA:['PRAVÁ','Změň směr hry po směru hodinových ručiček (doprava).'],LEVA:['LEVÁ','Změň směr hry proti směru hodinových ručiček (doleva).'],DOMU:['DOMŮ','Polož před sebe lícem nahoru: chrání před ČUMÍ, ZÁDA a STROM. Při svém příštím tahu ji odhoď a dober.'],STROM:['STROM','Následující hráč vynechá tah, pokud nezahraje další STROM.'],CUMI:['ČUMÍ','MAX KARET dalšího nebo předchozího hráče −1. Terč odhodí 1 kartu a nedobírá. V jednom tahu jde zahrát víc ČUMÍ, vždy na téhož hráče.'],TAPTAP:['ŤAPŤAP','Když se staneš terčem ČUMÍ, zahraj ŤAPŤAP a poškození se zruší. Odhoď a dober.'],ZADA:['ZÁDA','Vyber libovolného hráče a kartu z jeho ruky: jemu MAX −1, tobě MAX +1. ŤAPŤAP nepomůže.']};
+const DEF={PRAVA:['PRAVÁ','Hra od teď pokračuje doprava. Už se tam hraje? Nic se nezmění.'],LEVA:['LEVÁ','Hra od teď pokračuje doleva. Už se tam hraje? Nic se nezmění.'],DOMU:['DOMŮ','Polož před sebe lícem nahoru: chrání před ČUMÍ, ZÁDA a STROM. Při svém příštím tahu ji odhoď a dober.'],STROM:['STROM','Následující hráč vynechá tah, pokud nezahraje další STROM.'],CUMI:['ČUMÍ','MAX KARET dalšího nebo předchozího hráče −1. Terč odhodí 1 kartu a nedobírá. V jednom tahu jde zahrát víc ČUMÍ, vždy na téhož hráče.'],TAPTAP:['ŤAPŤAP','Když se staneš terčem ČUMÍ, zahraj ŤAPŤAP a poškození se zruší. Odhoď a dober.'],ZADA:['ZÁDA','Vyber libovolného hráče a kartu z jeho ruky: jemu MAX −1, tobě MAX +1. ŤAPŤAP nepomůže.']};
 const K=Object.keys(DEF);
 DEF.CIVI=['CIVÍ','Jako ČUMÍ, ale soused přijde o 2 prsty a 2 karty.'];DEF.MRKEV=['MRKEV','MAX KARET +1. Dober si 2 karty.'];
 const ORD=Object.keys(DEF),isC=c=>c==='CUMI'||c==='CIVI';
-const PRE={rec:{PRAVA:4,LEVA:4,DOMU:4,STROM:8,CUMI:8,TAPTAP:3,ZADA:1},bonus:{PRAVA:4,LEVA:4,DOMU:4,STROM:8,CUMI:8,TAPTAP:3,ZADA:2},base:{PRAVA:7,LEVA:7,DOMU:5,STROM:6,CUMI:3,TAPTAP:2,ZADA:1}};
-const SIM=[["Základní sada",31,"48","45","44","53 / 38 / 28 %","33 %"],["Doporučený: 4 PRAVÁ, 4 LEVÁ, 4 DOMŮ, 8 STROM, 8 ČUMÍ, 3 ŤAPŤAP, 1 ZÁDA",32,"16","15","15","55 / 44 / 30 %","25 %",1],["Doporučený + začínající má 4 karty",32,"16","16","16","39 / 33 / 22 %","25 %"],["Doporučený + bonusové ZÁDA",33,"16","15","15","57 / 44 / 29 %","24 %"],["Doporučený se 6 ČUMÍ",32,"24","23","23","55 / 42 / 29 %","28 %"],["Doporučený s 10 ČUMÍ",32,"10","11","11","57 / 45 / 30 %","22 %"],["Doporučený + 8 PRAVÁ/LEVÁ",40,"21","20","20","54 / 41 / 28 %","30 %"],["Doporučený ×2",64,"16","19","19","57 / 43 / 29 %","27 %"]];
+const PRE={rec:{PRAVA:4,LEVA:4,DOMU:4,STROM:8,CUMI:8,TAPTAP:3,ZADA:1},base:{PRAVA:7,LEVA:7,DOMU:5,STROM:6,CUMI:3,TAPTAP:2,ZADA:1}};
+const SIM=[["Původní sada",31,"48","45","44","53 / 38 / 28 %","33 %"],["Doporučený: 4 PRAVÁ, 4 LEVÁ, 4 DOMŮ, 8 STROM, 8 ČUMÍ, 3 ŤAPŤAP, 1 ZÁDA",32,"16","15","15","55 / 44 / 30 %","25 %",1],["Doporučený + začínající má 4 karty",32,"16","16","16","39 / 33 / 22 %","25 %"],["Doporučený + bonusové ZÁDA",33,"16","15","15","57 / 44 / 29 %","24 %"],["Doporučený se 6 ČUMÍ",32,"24","23","23","55 / 42 / 29 %","28 %"],["Doporučený s 10 ČUMÍ",32,"10","11","11","57 / 45 / 30 %","22 %"],["Doporučený + 8 PRAVÁ/LEVÁ",40,"21","20","20","54 / 41 / 28 %","30 %"],["Doporučený ×2",64,"16","19","19","57 / 43 / 29 %","27 %"]];
 $('simt').innerHTML=SIM.map(r=>`<tr${r[7]?' class="rec"':''}>${r.slice(0,7).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
 const RAB=['Ušák','Skokan','Bobek','Fousek','Zajda'];
 const VAL={TAPTAP:6,CUMI:7,ZADA:7,DOMU:4,STROM:5,PRAVA:1,LEVA:1,CIVI:8,MRKEV:7};
@@ -456,7 +452,8 @@ const which=(p,c)=>{const h=G.id['h'+p]||[];return G.pid&&typ(G.pid)===c&&h.incl
 
 // ---------- pohyb karet: jeden souvislý pohyb z ruky na odhoz. Ve 3D ho kreslí scéna (S3.move), bez ní obyčejný posun.
 const AIR=new Set(),RM0=matchMedia('(prefers-reduced-motion:reduce)').matches,AW=132,AH=184,TW=new Set();let HOLD=null,BUSY={},traf=0;
-const MVD={a:1050,b:2100,c:720};let MV='a';try{const q=localStorage.getItem('zajc-mv');if(MVD[q])MV=q}catch(e){}
+// c = zahraná karta: rychle se ukáže a pleskne; q = vynucený odhoz: jen pleskne
+const MVD={c:1250,q:720};
 const still=()=>!G||G.q||G.ff||RM0||document.hidden;
 const ctr=(r,o)=>({x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,...o});
 function spot(k,id){const st=$('stage').getBoundingClientRect(),p=+k.slice(1);
@@ -482,14 +479,14 @@ function landed(id,g){dropMv(id);AIR.delete(id);if(g!==G||!G||G.q)return;table()
 const book=(p,ms)=>{const n=performance.now(),w=Math.max(0,(BUSY[p]||0)-n);BUSY[p]=n+w+ms;return w};
 const airWait=()=>still()?Promise.resolve():wt(Math.max(0,...Object.values(BUSY).map(t=>t-performance.now()))/SPD());
 // zahraná karta: vyrazí hned a zůstane ležet na místě, dokud hra neprovede její účinek. Vrací délku pohybu.
-function hold(p,c){unhold();const id=which(p,c);if(!id)return 0;const a=where('h'+p,id),dur=MVD[MV]*TS(),h=HOLD={id,p,fin:false,then:null};AIR.add(id);table();handR();S3&&S3.sync();
+function hold(p,c){unhold();const id=which(p,c);if(!id)return 0;const a=where('h'+p,id),dur=MVD.c*TS(),h=HOLD={id,p,fin:false,then:null};AIR.add(id);table();handR();S3&&S3.sync();
   if(RM0||document.hidden){h.fin=true;return 0}
-  go(id,a,c==='DOMU'?'l'+p:'o',{dur,style:MV,slap:true,keep:true,p},()=>{h.fin=true;h.then&&h.then()});return dur}
+  go(id,a,c==='DOMU'?'l'+p:'o',{dur,style:'c',slap:true,keep:true,p},()=>{h.fin=true;h.then&&h.then()});return dur}
 function unhold(){if(HOLD){dropMv(HOLD.id);AIR.delete(HOLD.id);HOLD=null}}
 function clearAir(){HOLD=null;AIR.clear();TW.clear();BUSY={};$('air').innerHTML='';S3&&S3.clearMv()}
 function release(id,k,src,o={}){const g=G,h=HOLD&&HOLD.id===id?HOLD:null;if(h){HOLD=null;if(h.fin||still())landed(id,g);else h.then=()=>landed(id,g);return}
   unhold();if(still()){landed(id,g);return}
-  const p=o.p==null?G.view:o.p,dur=MVD[MV==='b'?'a':MV]*TS();AIR.add(id);go(id,src,k,{dur,delay:Math.max(book(p,dur*.8),o.delay||0),style:MV==='b'?'a':MV,slap:true,p},()=>landed(id,g))}
+  const p=o.p==null?G.view:o.p,dur=MVD.q*TS();AIR.add(id);go(id,src,k,{dur,delay:Math.max(book(p,dur*.8),o.delay||0),style:'q',slap:true,p},()=>landed(id,g))}
 function pull(id,a,p,o={}){const g=G;AIR.add(id);if(p===G.view)handR();table();S3&&S3.sync();if(still()){landed(id,g);return}
   const dur=(o.dur||900)*TS();go(id,a,'h'+p,{dur,delay:book(p,dur*.75),style:'d',back:o.back,p},()=>landed(id,g))}
 function airDraw(p){const h=G.id['h'+p],id=h[h.length-1];pull(id,where('d',id),p,{back:true})}
@@ -654,22 +651,22 @@ const S3=(()=>{
   const sh=new T.Mesh(SHG,new T.MeshBasicMaterial({map:SHT,transparent:true,depthWrite:false,opacity:0,fog:false}));sh.rotation.x=-Math.PI/2;sh.visible=false;sc.add(sh);
   mvs.push({id,a,k,o,done,g,sh,t:-(o.delay||0)/1000,d:o.dur/1000,el:null,b:null,snd:0,end:0})}
  const kill=m=>{sc.remove(m.g);sc.remove(m.sh);m.g.children.forEach(c=>c.material.dispose());m.sh.material.dispose();if(m.el)m.el.remove()};
- const drop=id=>{for(let i=mvs.length-1;i>=0;i--)if(mvs[i].id===id&&!mvs[i].o.demo){kill(mvs[i]);mvs.splice(i,1)}};
+ const drop=id=>{for(let i=mvs.length-1;i>=0;i--)if(mvs[i].id===id){kill(mvs[i]);mvs.splice(i,1)}};
  const clearMv=()=>{mvs.splice(0).forEach(kill)};
  const P1=new T.Vector3(),Q1=new T.Quaternion();
  function stepMv(dt){for(const m of[...mvs]){if(!mvs.includes(m))continue;m.t+=dt;if(m.t<0)continue;const own=m.k==='h'+(G?G.view:0);if(!m.b||own)m.b=pose(m.k,m.id)||m.a;if(!m.snd){m.snd=1;sfx('play')}
    const u=Math.min(1,m.t/m.d),a=m.a,b=m.b,S=m.o.style;let q=Q1,s,fl,hi=0;
-   if(S==='b'){const c=m.c||(m.c=Object.assign(screen(W/2,HV*.5,Math.min(150,W*.38),0)));
-     if(u<.36){const e=eio(u/.36);P1.lerpVectors(a.p,c.p,e);q.slerpQuaternions(a.q,c.q,e);s=a.s+(1-a.s)*e;fl=eio(cl(u,.06,.3))}
-     else{const v=cl(u,.62,.93),e=eio(v);P1.lerpVectors(c.p,b.p,e);P1.y+=Math.sin(e*Math.PI)*.35+(v===0?Math.sin((u-.36)/.26*Math.PI)*.06:0);q.slerpQuaternions(c.q,b.q,eio(cl(u,.68,1)));s=1+(b.s-1)*e;fl=1}}
-   else if(S==='c'){const v=cl(u,0,.7),e=v*(.55+.45*v);P1.lerpVectors(a.p,b.p,e);hi=Math.sin(e*Math.PI)*2.1;const w=cl(u,.7,1);hi+=Math.abs(Math.sin(w*Math.PI*1.5))*(1-w)*.32;q.slerpQuaternions(a.q,b.q,eio(cl(u,.1,.7)));s=a.s+(b.s-a.s)*Math.min(1,e*1.6);fl=eio(cl(u,.05,.45))}
+   if(S==='c'){const c=m.c||(m.c=Object.assign(screen(W/2,HV*.5,Math.min(150,W*.36),0)));
+     if(u<.26){const e=eio(u/.26);P1.lerpVectors(a.p,c.p,e);q.slerpQuaternions(a.q,c.q,e);s=a.s+(1-a.s)*e;fl=eio(cl(u,.03,.22))}
+     else{const v=cl(u,.56,.76),e=v*v,w=cl(u,.76,1);P1.lerpVectors(c.p,b.p,e);hi=Math.abs(Math.sin(w*Math.PI*1.5))*(1-w)*.32;q.slerpQuaternions(c.q,b.q,e);s=1+(b.s-1)*e;fl=1}}
+   else if(S==='q'){const v=cl(u,0,.7),e=v*(.55+.45*v);P1.lerpVectors(a.p,b.p,e);hi=Math.sin(e*Math.PI)*2.1;const w=cl(u,.7,1);hi+=Math.abs(Math.sin(w*Math.PI*1.5))*(1-w)*.32;q.slerpQuaternions(a.q,b.q,eio(cl(u,.1,.7)));s=a.s+(b.s-a.s)*Math.min(1,e*1.6);fl=eio(cl(u,.05,.45))}
    else{const v=cl(u,0,S==='d'?1:.84),e=eio(v);P1.lerpVectors(a.p,b.p,e);hi=Math.sin(e*Math.PI)*(S==='d'?.8:1.05);q.slerpQuaternions(a.q,b.q,S==='d'?e:eio(cl(u,.3,1)));s=a.s+(b.s-a.s)*eio(cl(u,.05,.7));fl=eio(cl(u,.1,.66))}
    P1.y+=hi;m.g.visible=true;m.g.position.copy(P1);QF.setFromAxisAngle(YP,Math.PI*((1-a.f)*(1-fl)+(1-b.f)*fl));m.g.quaternion.copy(q).multiply(QF);m.g.scale.setScalar(s);
    const y=Math.max(0,P1.y-.35),near=P1.distanceTo(cam.position)<camZ*.55;m.sh.visible=!near&&u<1;m.sh.position.set(P1.x+y*.12,.035,P1.z+.25);m.sh.scale.setScalar(s*(1+y*.22));m.sh.material.opacity=.62/(1+y*.75);
    // karta z mé ruky: pod okrajem scény ji kreslí ostrý obrázek a nad ním plynule přejde do scény
    if(a.own||b.own){V.copy(P1).project(cam);const x=(V.x*.5+.5)*W,yy=(-V.y*.5+.5)*H,F=H/2/Math.tan(cam.fov*Math.PI/360),dp=P1.clone().sub(cam.position).dot(new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion)),w=CARD[0]*s*F/dp,al=cl(yy+w*.7,H-24,H+36);
      if(al>0){if(!m.el)m.el=airEl(m.id,false);const r=stage.getBoundingClientRect(),z=a.own?spotR(a.q):spotR(b.q),cs=Math.abs(Math.cos(Math.PI*((1-a.f)*(1-fl)+(1-b.f)*fl)));m.el.style.opacity=al;m.el.style.transform=tf({x:r.left+x,y:r.top+yy,w,rot:z*al})+` scaleX(${Math.max(.05,cs).toFixed(3)})`;m.el.classList.toggle('bkside',Math.cos(Math.PI*((1-a.f)*(1-fl)+(1-b.f)*fl))<0)}else if(m.el){m.el.remove();m.el=null}}
-   const hit=S==='c'?.7:S==='b'?.93:.84;if(m.o.slap&&!m.end&&u>=hit){m.end=1;sfx('slap');if(S==='c'){puff();jolt=1}else if(S==='a')soft=1}
+   const hit=S==='c'?.76:S==='q'?.7:.84;if(m.o.slap&&!m.end&&u>=hit){m.end=1;sfx('slap');puff();jolt=1}
    if(u>=1&&!m.fin){m.fin=1;m.done&&m.done();if(!m.o.keep&&mvs.includes(m)){mvs.splice(mvs.indexOf(m),1);kill(m)}}}}
  const spotR=q=>{const d=cam.quaternion.clone().invert().multiply(q);return-2*Math.atan2(d.z,d.w)*180/Math.PI};
  let jolt=0,soft=0;
@@ -681,9 +678,6 @@ const S3=(()=>{
    const v=gh?1:e.classList.contains('nope')?.56:e.disabled?.82:1,c=o.m.material.color,t=v*(gh?.8:1)*(1-.6*dim);c.setRGB(t,t*.955,t*.86);if(gh)o.m.material.opacity=.5;o.m.visible=true});
   for(const[id,o]of own)if(!seen.has(id)){sc.remove(o.m);o.m.material.dispose();o.b.material.dispose();own.delete(id)}}
 
- // ukázka: každý zahraje jednu kartu zvoleným pohybem
- let dmT=[];function demo(st){dmT.forEach(clearTimeout);dmT=[];for(let i=mvs.length-1;i>=0;i--)if(mvs[i].o.demo){kill(mvs[i]);mvs.splice(i,1)}if(!ready||!G)return;const d=MVD[st]*TS(),L=[1,0,G.n-1].filter((x,i,z)=>z.indexOf(x)===i&&G.P[x].alive);
-  L.forEach((p,i)=>dmT.push(setTimeout(()=>{const h=(G.id['h'+p]||[]).filter(x=>!AIR.has(x)),id=h[Math.floor(h.length/2)];if(!id)return;const a=pose('h'+p,id);if(!a)return;move(id,a,'o',{dur:d,style:st,slap:true,keep:true,demo:true},()=>dmT.push(setTimeout(()=>{const m=mvs.find(x=>x.o.demo&&x.id===id);if(m){mvs.splice(mvs.indexOf(m),1);kill(m)}},900)))},i*(d+350))))}
  const anim=(p,c)=>{if(!ready)return;anims[p]={c,t:0};if(c==='shake'){flare=1;if(p===G.view)hurtV=1}};
  const out=()=>{dim=1};let dawnT=0,dawnV=0;const dawn=v=>{dawnT=v};const CN=new T.Color(NIGHT),CD=new T.Color(0xc9764a);
  const pr=(x,y,z)=>{V.set(x,y,z).project(cam);return[(V.x*.5+.5)*W,(-V.y*.5+.5)*H]};
@@ -723,14 +717,14 @@ const S3=(()=>{
   rd.setRenderTarget(rt);rd.render(sc,cam);rd.setRenderTarget(null);rd.render(psc,pcam)}
 
  Promise.all(KEYS.map(k=>new Promise((res,rej)=>{const i=new Image();i.onload=res;i.onerror=rej;i.src=urlOf(k);IMG[k]=i}))).then(()=>document.fonts?Promise.race([document.fonts.load('700 40px "Courier Prime"'),sleep(1500)]).catch(()=>{}):0).then(init).catch(e=>{console.warn('3D scéna vypnuta',e);stage.classList.remove('gl');ready=false});
- return{sync,game,spot,pose,move,drop,clearMv,demo,puff,anim,out,dawn}
+ return{sync,game,spot,pose,move,drop,clearMv,puff,anim,out,dawn}
 })();
 
 // ---------- nastavení
 function renderCounts(){$('cl').innerHTML=K.map(k=>`<li>${ic(k)}<div><b>${DEF[k][0]}</b><span>${DEF[k][1]}</span></div><input type="number" min="0" max="20" value="${counts[k]}" data-k="${k}" aria-label="Počet karet ${DEF[k][0]}"></li>`).join('');$('sz').textContent=`Balíček: ${total()} karet`}
 function fillNh(){const n=+$('np').value,cur=+$('nh').value||1,lo=MODE==='lab'?0:1;$('nh').innerHTML=Array.from({length:n-lo+1},(_,i)=>`<option>${i+lo}</option>`).join('');$('nh').value=Math.max(lo,Math.min(n,cur))}
-function save(){try{localStorage.setItem('zajc'+(MODE==='lab'?'-lab':''),JSON.stringify({v:9,pc:$('pc').checked,c2:$('c2').checked,counts,np:$('np').value,nh:$('nh').value,md:$('md').checked,preset:$('preset').value,hc:$('hc').checked,lvl:$('lvl').value,spd:$('spd').value}))}catch(e){}}
-try{const s=JSON.parse(localStorage.getItem('zajc'+(MODE==='lab'?'-lab':''))||'null');if(s&&s.v===9){$('pc').checked=s.pc!==false;$('c2').checked=!!s.c2;counts=s.counts;$('np').value=s.np;fillNh();$('nh').value=s.nh;$('md').checked=s.md!==false;$('preset').value=MODE==='lab'?s.preset:(s.preset==='base'?'base':'rec');$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
+function save(){try{localStorage.setItem('zajc'+(MODE==='lab'?'-lab':''),JSON.stringify({v:10,pc:$('pc').checked,c2:$('c2').checked,counts,np:$('np').value,nh:$('nh').value,md:$('md').checked,preset:$('preset').value,hc:$('hc').checked,lvl:$('lvl').value,spd:$('spd').value}))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem('zajc'+(MODE==='lab'?'-lab':''))||'null');if(s&&s.v===10){$('pc').checked=s.pc!==false;$('c2').checked=!!s.c2;counts=s.counts;$('np').value=s.np;fillNh();$('nh').value=s.nh;$('md').checked=s.md!==false;$('preset').value=MODE==='lab'?s.preset:(s.preset==='base'?'base':'rec');$('hc').checked=s.hc;$('lvl').value=s.lvl||'smart';$('spd').value=s.spd||'norm'}}catch(e){}
 if(MODE!=='lab'){[...$('preset').options].forEach(o=>{if(o.value==='bonus'||o.value==='own')o.remove()});counts={...(PRE[$('preset').value]||PRE.rec)}}fillNh();
 try{if(MODE==='game'&&!localStorage.getItem('zajc'))$('spd').value='vslow'}catch(e){}
 function showStats(){try{const s=JSON.parse(localStorage.getItem('zajc-stats')||'{}');$('stats').textContent=s.g&&MODE!=='lab'?`Odehráno ${s.g} her, vyhráno ${s.w||0}.`:''}catch(e){}}
@@ -1024,10 +1018,6 @@ function closeM(){$('modal').classList.remove('open')}
 function openM(){$('bBack').hidden=!live;$('warn').textContent='';$('modal').classList.add('open')}
 function start(){const n=+$('np').value;if(MODE!=='lab')counts={...(PRE[$('preset').value]||PRE.rec)};if(total()<n*5+3){$('warn').textContent=`Balíček je moc malý: pro ${n} hráče potřebuješ aspoň ${n*5+3} karet.`;return}closeM();sfx('play');if(!mute)try{ac()}catch(e){}ambient();play()}
 $('start').addEventListener('click',start);$('bNight').addEventListener('click',()=>{closeM();sfx('play');if(!mute)try{ac()}catch(e){}ambient();night()});
-const mvUi=()=>document.querySelectorAll('[data-mv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mv===MV));
-$('bMv').addEventListener('click',()=>{closeM();$('mv').hidden=false;mvUi();try{if(!mute)ac()}catch(e){}S3&&S3.demo(MV)});
-$('mv').addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(b){MV=b.dataset.mv;try{localStorage.setItem('zajc-mv',MV)}catch(e){}mvUi();S3&&S3.demo(MV)}});
-$('mvOk').addEventListener('click',()=>{$('mv').hidden=true;if(!live)openM()});
 $('pl').innerHTML=RAB.map(n=>`<li><b>${n}</b>: ${PERS[n].d}</li>`).join('');showNight();$('bBack').addEventListener('click',closeM);$('bMenu').addEventListener('click',openM);
 $('bLog').addEventListener('click',e=>{const o=$('log').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&live)closeM()});

@@ -1,5 +1,7 @@
 # Zajcobraní – analýza pravidel a sady (simulace, 11. 12. 2026)
 
+> Historická analýza z 11. 12. 2026. Některá doporučení pak změnilo hraní: platí pravidla 1.0 (`docs/PRAVIDLA.md`), všichni začínají s 5 kartami a víc ČUMÍ za tah je povoleno.
+
 Simulátor `sim/zajco.py` (chytrá AI = "smart", náhodná = "random"), skripty `sim/night1–5.py`.
 Medián kol: kolo = n tahů. Výhoda začínajícího = podíl výher hráče, který začíná (férově 1/n).
 
