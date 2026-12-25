@@ -74,3 +74,6 @@ Ovládání: vybrat kartu a ukázat na zajíce (klepnutím nebo tažením), osta
 ## V10 – Pohyb karet
 Bez pařezu a ohně, dvůr svítí jedna lampa. Karta se vysune z ruky (`hold`) a obloukem se položí na odhoz (`release`), líznutá se posune z balíčku před hráče (`pull`). Tlapky se nekreslí.
 Klidné první kolo (výchozí zapnuto, `pc`): dokud každý nebyl jednou na tahu, nehraje se ČUMÍ ani ZÁDA. Simulace 4 hráčů: bez pravidla má po prvním kole někdo MAX 2 a méně v 52 % her, s pravidlem v 0,1 %. Volitelně nejvýš 2 ČUMÍ za tah (`c2`).
+
+## V11 – Pohyb karet ve scéně
+Karty létají přímo ve 3D (`S3.move`, `S3.pose`): otočení z rubu na líc, stín na zemi, dopad přesně tam, kde karta zůstane. Tři styly (`MV`: a položit, b ukázat a položit, c plesknout), volba v menu „Vybrat pohyb karet“, ukládá se do `zajc-mv`. Účinek karty nastane až po dopadu.
