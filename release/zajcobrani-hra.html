@@ -36,7 +36,7 @@ button.pri{background:var(--paper);color:var(--ink)}
 @media(max-width:1000px){#bLog{display:block}}
 @media(max-width:480px){.bar{gap:6px;padding:8px 10px}.bar h1{font-size:19px}.bar button{padding:6px 9px;font-size:14px}}
 </style>
-<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> 1.0</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bDisc" aria-expanded="false">Odhoz</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
+<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> 1.0.1</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bDisc" aria-expanded="false">Odhoz</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
 <div class="pass" id="pass" hidden><div><h2 id="passN"></h2><p>Předej zařízení tomuto hráči a klepni.</p><button class="pri" id="passB">Jsem to já</button></div></div>
 
 <style>
@@ -631,7 +631,7 @@ const S3=(()=>{
    r.cs.forEach((m,k)=>{m.visible=k<n;if(k>=n)return;const[id,t]=a[k],g=t==='g'||AIR.has(id),q=id?hsh(id)-.5:0;m.material.map=g?GH:t==='f'||ears?small(id):back(G.bm[id]||0);m.material.needsUpdate=true;m.userData.g=g;
     const q0=k-(n-1)/2,hn=a.filter(z=>z[1]!=='f').length,qh=k-(hn-1)/2;
     if(t==='f'){m.scale.setScalar(1.25);const sx=r.side?1:-Math.sign(r.x);m.position.set(sx*(r.side?2.3:1.75),.05,1.05);m.rotation.set(TILT,0,.08);return}
-    const fs=Math.min(.4,1.8/Math.max(1,hn));m.scale.setScalar(.86);m.position.set(qh*fs,.12-qh*qh*.03,.62+.06*k);m.rotation.set(-.3,0,-qh*Math.min(.15,.6/hn))});
+    const fs=Math.min(.4,1.8/Math.max(1,hn));m.scale.setScalar(.86);m.position.set(qh*fs,.12-qh*qh*.03,.62+.06*k+qh*qh*.0094);m.rotation.set(-.3,0,-qh*Math.min(.15,.6/hn))});
    r.a=a.map(x=>x[0])});
   $('l3a').textContent='balíček\n'+G.deck.length;$('l3b').textContent='odhoz\n'+G.disc.length}
  // kde na obrazovce leží karta (pro letící karty)
@@ -685,6 +685,23 @@ const S3=(()=>{
    const v=gh?1:e.classList.contains('nope')?.56:e.disabled?.82:1,c=o.m.material.color,t=v*(gh?.8:1)*(1-.6*dim);c.setRGB(t,t*.955,t*.86);if(gh)o.m.material.opacity=.5;o.m.visible=true});
   for(const[id,o]of own)if(!seen.has(id)){sc.remove(o.m);o.m.material.dispose();o.b.material.dispose();own.delete(id)}}
 
+ // šipka po trávě: od hráče na tahu k dalšímu na řadě (krémová), při ČUMÍ a ZÁDA od útočníka k cíli (červená)
+ const AN=28;let AR=null,arK='',arG=0;
+ const arrMesh=(ord)=>{const g=new T.BufferGeometry(),N=(AN+3)*2,ix=[];g.setAttribute('position',new T.BufferAttribute(new Float32Array(N*3),3));g.setAttribute('uv',new T.BufferAttribute(new Float32Array(N*2),2));for(let i=0;i<AN+2;i++){const a=i*2;ix.push(a,a+1,a+2,a+1,a+3,a+2)}g.setIndex(ix);
+  const m=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,uniforms:{c:{value:new T.Color(0xf4e2b4)},t:{value:0},k:{value:ord?1:0}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform vec3 c;uniform float t,k;void main(){float s=step(.42,fract(u.x*1.15+abs(u.y)*.28-t));vec3 q=c*(u.x>90.?1.:mix(.62,1.,s));gl_FragColor=k>.5?vec4(q,1.):vec4(.05,.045,.04,.9);}'}));m.frustumCulled=false;m.visible=false;m.renderOrder=ord;sc.add(m);return m};
+ // místo hráče na zemi; já sedím dole, vedle odhozu na straně, kam šipka vede
+ const seatP=(p,to)=>{if(p===G.view){const o=rb[to],sx=o&&o.x<-1.5?-1:1;V.set(0,1-(HV-10)/H*2,.5).unproject(cam).sub(cam.position);const z=cam.position.z-V.z*cam.position.y/V.y;return new T.Vector3(sx*Math.min(2.75,Rx*.72),.03,Math.max(ZB-.25,Math.min(z,ZB+2.2)))}const o=rb[p];if(!o)return null;const q=new T.Vector3(o.x,.03,o.z+.75);if(to!==G.view){const d=new T.Vector3(-q.x,0,.6-q.z),l=d.length();q.addScaledVector(d,Math.min(rb[to]&&Math.abs(rb[to].x-o.x)<2.6?1.35:.6,l*.4)/l)}return q};
+ function arrow(dt){const at=G&&G.att,c=G?G.cur:-1;let a=-1,b=-1;if(at){a=at.p;b=at.v}else if(G&&live&&c>=0&&G.P[c].alive&&living()>1){a=c;b=nxt(c)}
+  if(!AR)AR=[arrMesh(0),arrMesh(1)];const A=a>=0&&b>=0&&a!==b&&seatP(a,b),B=A&&seatP(b,a);if(!A||!B){AR.forEach(m=>m.visible=false);arK='';return}
+  const K=(at?'x':'n')+a+'>'+b;if(K!==arK){arK=K;arG=0}arG=RM?1:Math.min(1,arG+dt*2.6);
+  const C=A.clone().add(B).multiplyScalar(.5),L0=A.distanceTo(B),out=new T.Vector3(C.x-FX,0,C.z-.2),ol=out.length()||1;
+  if(at){C.y+=1.5}else C.addScaledVector(out,(a===G.view||b===G.view?.95:0)/ol);
+  const mine=a===G.view||b===G.view,trA=a===G.view?.1:mine?1.25:.3,trB=b===G.view?.1:mine?1.25:.3;const f=t=>{const u=1-t;return new T.Vector3(A.x*u*u+2*C.x*u*t+B.x*t*t,A.y*u*u+2*C.y*u*t+B.y*t*t,A.z*u*u+2*C.z*u*t+B.z*t*t)};
+  const ta=Math.min(.3,trA/L0),tb0=1-Math.min(.3,trB/L0),te=ta+(tb0-ta)*eio(arG),hd=Math.min(.95,L0*.4)/L0,w=at?.21:.17,U=new T.Vector3(),D=new T.Vector3();
+  AR.forEach((m,k)=>{const o=k?0:.085,P=m.geometry.attributes.position,X=m.geometry.attributes.uv;m.visible=te-ta>.04;m.material.depthTest=!at&&mine;m.material.uniforms.t.value=RM?0:time*1.5;m.material.uniforms.c.value.set(at?0xff5a3c:0xf4e2b4);
+   const h0=Math.max(ta,te-hd);let l=0,pv=null;for(let i=0;i<AN+3;i++){const hd2=i>AN,t=i<=AN?ta+(h0-ta)*i/AN:i===AN+1?h0:te,q=f(t);D.copy(f(Math.min(1,t+.02))).sub(f(Math.max(0,t-.02))).normalize();if(!k){if(i===0)q.addScaledVector(D,-o);if(i===AN+1)q.addScaledVector(D,-o);if(i===AN+2)q.addScaledVector(D,o*2)}if(pv)l+=pv.distanceTo(q);pv=q.clone();
+    U.set(-D.z,0,D.x).normalize();const ww=i<=AN?w+o:i===AN+1?w*2.7+o*1.6:.001;q.y+=k*.012;P.setXYZ(i*2,q.x-U.x*ww,q.y,q.z-U.z*ww);P.setXYZ(i*2+1,q.x+U.x*ww,q.y,q.z+U.z*ww);X.setXY(i*2,hd2?99:l,-1);X.setXY(i*2+1,hd2?99:l,1)}
+   P.needsUpdate=X.needsUpdate=true})}
  const anim=(p,c)=>{if(!ready)return;anims[p]={c,t:0};if(c==='shake'){flare=1;if(p===G.view)hurtV=1}};
  const out=()=>{dim=1};let dawnT=0,dawnV=0;const dawn=v=>{dawnT=v};const CN=new T.Color(NIGHT),CD=new T.Color(0xc9764a);
  const pr=(x,y,z)=>{V.set(x,y,z).project(cam);return[(V.x*.5+.5)*W,(-V.y*.5+.5)*H]};
@@ -701,25 +718,25 @@ const S3=(()=>{
   tv.forEach(q=>{const u=q.userData;if(u.tv){const v=RM?.7:.55+.25*Math.sin(time*5+u.k)+.2*Math.sin(time*13.7+u.k*3);q.material.color.setRGB(.28*v,.5*v,.8*v)}else{const on=Math.sin(time*.13+u.k)>-.2;q.material.color.setRGB(on?1:.06,on?.78:.11,on?.4:.14)}});
   if(pf>0){const u=1-pf,P=puffs.geometry.attributes.position;for(let i=0;i<18;i++){const a=i/18*6.283,q=.7+u*(.7+(i%3)*.25);P.setXYZ(i,dc.position.x+Math.cos(a)*q*1.2,.15+u*(.5+(i%4)*.16),TZ+Math.sin(a)*q)}P.needsUpdate=true;puffs.material.opacity=1-u;pf=Math.max(0,pf-dt*2.6)}puffs.visible=pf>0;
   spy.forEach(s=>{const q=(time+s.userData.p)%s.userData.q;s.visible=q>1.6&&!(q>3&&q<3.13)});
-  rb.forEach(r=>{if(!r||!G)return;const a=anims[r.i],P=G.P[r.i],cur=G.cur===r.i&&P.alive;let dx=0,dy=0,dz=0,k=1,st=0;
+  const pitch=-new T.Vector3(0,0,-1).applyQuaternion(cam.quaternion).y;rb.forEach(r=>{if(!r||!G)return;r.cf0=Math.max(0,(.5-r.foot)*r.h*pitch-.5);const a=anims[r.i],P=G.P[r.i],cur=G.cur===r.i&&P.alive;let dx=0,dy=0,dz=0,k=1,st=0;
    if(a){a.t+=dt;const u=a.t/(a.c==='stare'?1.4:a.c==='throw'?.7:.6);if(u>=1)delete anims[r.i];else{if(a.c==='shake')dx=Math.sin(u*30)*.22*(1-u);if(a.c==='reach')dy=.35*Math.sin(u*Math.PI);if(a.c==='hop')dy=Math.sin(u*Math.PI)*1.1;if(a.c==='stare'){st=Math.sin(u*Math.PI);k=1+.25*st}}}
    if(cur&&!RM)dy+=Math.abs(Math.sin(time*3.4))*.12;
    r.fade+=((P.alive?1:0)-r.fade)*Math.min(1,dt*1.6);
    const L=Math.min(1.05,r.L*fl*(cur?1.25:.86))*r.fade,c=r.body.material.color;c.setRGB(.03+.97*L,.05+.84*L,.06+.60*L);
-   const bh=r.h*k,by=bh*(.5-r.foot);r.g.position.set(r.x+dx,dy,r.z+dz);r.row.position.set(r.x+dx,.04+dy,r.z+dz);
+   const bh=r.h*k,by=bh*(.5-r.foot);r.g.position.set(r.x+dx,dy,r.z+dz);r.cf=Math.max(0,(.5-r.foot)*bh*pitch-.5);r.row.position.set(r.x+dx,.04+dy,r.z+dz+r.cf);
    for(const s of[r.body,r.eyes]){s.scale.set(r.w*k,bh,1);s.position.y=by}
    const tg=G.tg&&G.tg.includes(r.i),hv=tg&&G.ho===r.i;r.halo.visible=cur||tg;if(tg)r.halo.material.color.setRGB(1,hv?.75:.42,hv?.3:.1);else r.halo.material.color.setRGB(1,.48,.13);
    r.cs.forEach(m=>{const v=Math.min(1,.5+.55*L);m.material.color.setRGB(v,v*.95,v*.84);m.material.opacity=m.userData.g?.45:1});r.halo.scale.set(r.w*k*(tg?1.14+(hv?.1:.04*Math.sin(time*6)):1.1),bh*(hv?1.12:1.06),1);r.halo.position.y=by;
    const bq=(time+r.bl)%4.6,blink=bq<.13;r.eyes.visible=!blink;
    if(st>.05)r.eyes.material.color.setRGB(1,.25+.3*st,.05);else if(r.fade<.5)r.eyes.material.color.setRGB(.95,.75,.35);else r.eyes.material.color.setRGB(.05,.04,.03);
    const sl=.62;r.sm.scale.set(r.w*1.05,r.h*sl,1);r.sm.material.opacity=.6*r.fade;
-   const[fx0,fy0]=pr(r.x,0,r.z+1.15),[hx,hy]=pr(r.x,r.h*.6,r.z);
+   const[fx0,fy0]=pr(r.x,0,r.z+1.15+(r.cf0||0)),[hx,hy]=pr(r.x,r.h*.6,r.z);
    if(r.el){if(r.side){const ex=pr(r.x-r.w*.42,0,r.z)[0];r.el.style.left=ex+'px';r.el.style.top=hy-8+'px'}else{r.el.style.left=Math.max(50,Math.min(W-50,fx0+(W<480?Math.sign(Math.round((fx0-W/2)/20))*18:0)))+'px';r.el.style.top=Math.min(HV-26,fy0+3)+'px'}}
    if(G.pos)G.pos[r.i]={x:hx/W*100,y:hy/H*100}});
   if(G&&G.pos)G.pos[G.view]={x:50,y:(HV-16)/H*100};
   const a=pr(dk.position.x,0,TZ+1.12),b=pr(dc.position.x,0,TZ+1.75),dp=pr(dk.position.x,.6,TZ);
   $('dkbtn').style.left=dp[0]+'px';$('dkbtn').style.top=dp[1]+'px';$('l3a').style.left=a[0]+'px';$('l3a').style.top=a[1]+'px';$('l3b').style.left=b[0]+'px';$('l3b').style.top=b[1]+'px';
-  stepMv(dt);handMv(dt);jolt=Math.max(0,jolt-dt*4);soft=Math.max(0,soft-dt*5);dc.position.y=.05+jolt*.1*Math.abs(Math.sin(jolt*9))-soft*.02;
+  arrow(dt);stepMv(dt);handMv(dt);jolt=Math.max(0,jolt-dt*4);soft=Math.max(0,soft-dt*5);dc.position.y=.05+jolt*.1*Math.abs(Math.sin(jolt*9))-soft*.02;
   post.uniforms.hu.value=hurtV;
   rd.setRenderTarget(rt);rd.render(sc,cam);rd.setRenderTarget(null);rd.render(psc,pcam)}
 
@@ -755,7 +772,7 @@ function discardCard(p,c){const h=G.P[p].hand,id=G.q?0:which(p,c),src=G.q?0:wher
 function eliminate(v){const P=G.P[v],fl=G.q?[]:[...G.id['h'+v].map(x=>[x,where('h'+v,x)]),...G.id['l'+v].map(x=>[x,where('l'+v,x)])];P.alive=false;G.disc.push(...P.hand);P.hand=[];if(P.domu){G.disc.push('DOMU');P.domu=false}P.tree=false;if(!G.q){ids();fl.forEach(([x,a],i)=>release(x,'o',a,{p:v,delay:i*90}))}log(Y(v)?'Jsi vyřazen!':`${nm(v)} je vyřazen!`,'hit');fx(v,'VYŘAZEN');if(!G.q){S3&&S3.out();setTimeout(()=>G&&G.P[v]&&say(v,'out'),500)}}
 const NS='http://www.w3.org/2000/svg';
 function fx(p,t,cls=''){if(G.q)return;const o=G.pos[p];if(!o)return;const e=document.createElement('div');e.className='fl '+cls;e.textContent=t;e.style.left=o.x+'%';e.style.top=o.y+'%';$('fx').append(e);setTimeout(()=>e.remove(),1300)}
-function beam(a,b){if(G.q)return;const A=G.pos[a],B=G.pos[b];if(!A||!B)return;const l=document.createElementNS(NS,'line');l.setAttribute('x1',A.x);l.setAttribute('y1',A.y);l.setAttribute('x2',B.x);l.setAttribute('y2',B.y);$('beam').append(l);setTimeout(()=>l.remove(),700)}
+function beam(a,b){if(G.q)return;G.att={p:a,v:b};if(document.body.classList.contains('g3'))return;const A=G.pos[a],B=G.pos[b];if(!A||!B)return;const l=document.createElementNS(NS,'line');l.setAttribute('x1',A.x);l.setAttribute('y1',A.y);l.setAttribute('x2',B.x);l.setAttribute('y2',B.y);$('beam').append(l);setTimeout(()=>l.remove(),700)}
 const SAY={stare:['Kouká ti to ven.','Já nic, já jen čumím.','Máš něco na čumáku.','Nemrkej.'],shake:['Au, moje tlapka!','To bolelo uvnitř.','No dovol!'],hop:['Ťap. Ťap. Vedle.','Jsem rychlejší!','Příště líp.'],DOMU:['Nejsem doma.','Zavřeno.','Klepej, neotevřu.'],STROM:['Padááá!','Pozor na hlavu.'],ZADA:['To nebylo tvoje?','Půjčuju si.'],out:['Zhasněte za mnou.','Na dvoře bylo hezky.']};
 // Povahy: jak který zajíc hraje a co u toho říká
 const PERS={
@@ -841,7 +858,7 @@ const weakest=(t,p)=>{if(easy())return rnd(t);const k=p==null?'':pk(p),foe=p==nu
 function strom(p){const q=nxt(p);if(q===p)return;if(G.P[q].domu){log(`STROM – ale ${nm(q)} je DOMA.`);return}G.P[q].tree=true;fx(q,'STROM');log(`${Y(p)?'Hážeš':nm(p)+' hází'} STROM: ${Y(q)?'vynecháš':nm(q)+' vynechá'} tah, pokud ${Y(q)?'nezahraješ':'nezahraje'} STROM.`)}
 
 function steal(v,p,i){const id=G.q?0:G.id['h'+v][i],a=G.q?0:where('h'+v,id),s=G.P[v].hand.splice(i,1)[0];G.P[p].hand.push(s);if(G.q)return s;G.pid=id;ids();G.pid=null;pull(id,a,p,{back:p!==G.view&&v!==G.view,dur:1300,show:true});return s}
-async function turn(p){try{return await turn1(p)}finally{if(G&&G.P[p])G.P[p].had=true}}
+async function turn(p){try{return await turn1(p)}finally{if(G&&G.P[p]){G.P[p].had=true;G.att=null}}}
 async function turn1(p){const P=G.P[p];
   if(G.nt&&nm(p)==='Král'&&living()>2){G.dir*=-1;log(`Král otočil směr: ${G.dir===1?'doprava':'doleva'}.`);render();await wt(700)}
   if(P.domu){const id=G.q?0:G.id['l'+p][0],a=G.q?0:where('l'+p,id);P.domu=false;G.disc.push('DOMU');G.last='DOMU';if(!G.q){ids();release(id,'o',a,{p});table()}log(Y(p)?'Vycházíš z DOMŮ.':`${nm(p)} vychází z DOMŮ.`);await take(p)}
@@ -867,13 +884,13 @@ async function turn1(p){const P=G.P[p];
       if(!t.length){await showPlay(p,cc,' zahrál',calm()?'naprázdno – první kolo je klidné':'naprázdno – sousedé jsou DOMA');discardCard(p,cc);log(`${nm(p)}: ${DEF[cc][0]} do prázdna – sousedi jsou DOMA.`);continue}
       const v=P.human?(t.includes(aim)?aim:t.length>1?await pickSeat(p,'Na koho?',t):t[0]):weakest(t,p);
       lock=G.lock=v;await showPlay(p,cc,' zahrál',`→ cíl: ${Y(v)?'TY':nm(v)}`);discardCard(p,cc);anim(p,'stare');beam(p,v);render();await wt(620);
-      await hit(p,v,cc);render();if(over())break;await wt(P.human?100:900)}
+      await hit(p,v,cc);G.att=null;render();if(over())break;await wt(P.human?100:900)}
     await take(p,k)}
   else if(c==='ZADA'){const t=targets(p,c);
     if(t.length){const v=P.human?(t.includes(aim)?aim:t.length>1?await pickSeat(p,'Komu bereš kartu?',t):t[0]):weakest(t,p);
       await showPlay(p,'ZADA',' zahrál',`→ bere kartu · cíl: ${Y(v)?'TY':nm(v)}`);discardCard(p,'ZADA');beam(p,v);say(p,'ZADA');await wt(400);const V=G.P[v],s=rnd(V.hand);steal(v,p,V.hand.indexOf(s));P.max++;V.max--;V.foe=p;sfx('hit');
       fx(v,'MAX −1');fx(p,'MAX +1','ok');anim(v,'shake');
-      log(`${nm(p)} ZÁDA: bere kartu ${dat(v)}${G.H===1&&(p===0||v===0)?` (${DEF[s][0]})`:''}. MAX ${nm(p)} +1, ${nm(v)} −1.`,'hit');await showResult(`MAX ${Y(p)?'ty':nm(p)}: +1 · MAX ${Y(v)?'ty':nm(v)}: −1`);lastCard(v);if(V.max<=0)eliminate(v)}
+      log(`${nm(p)} ZÁDA: bere kartu ${dat(v)}${G.H===1&&(p===0||v===0)?` (${DEF[s][0]})`:''}. MAX ${nm(p)} +1, ${nm(v)} −1.`,'hit');await showResult(`MAX ${Y(p)?'ty':nm(p)}: +1 · MAX ${Y(v)?'ty':nm(v)}: −1`);G.att=null;lastCard(v);if(V.max<=0)eliminate(v)}
     else{await showPlay(p,'ZADA',' zahrál',calm()?'naprázdno – první kolo je klidné':'naprázdno – nikdo nejde okrást');discardCard(p,'ZADA');log(`${nm(p)}: ZÁDA naprázdno.`)};await take(p)}}
 
 function seats(){const n=G.n,v=G.view;let h='';G.pos=[];G.pos[v]={x:50,y:94};

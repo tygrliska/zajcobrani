@@ -40,6 +40,7 @@ Nasazení: push do `main`, Cloudflare Worker `zajcobrani` servíruje složku `pu
 - Pravidla počítají s druhem karty (`STROM`), vzhled konkrétní karty drží `ids()` (`STROM3`).
 - `S3` = 3D scéna v nízkém rozlišení s rastrem (three.js r150). Bez WebGL běží 2D verze.
 - Pohyb karty: `hold` (zahraná: ukáže se a pleskne, `MVD.c`), `release` (odhoz, `MVD.q`), `pull` (lízání). Účinek nastane po dopadu.
+- Šipky: `arrow()` v `S3`; další na řadě z `nxt()`, útok z `G.att` (nastavuje `beam`).
 - Moje karty: neviditelná tlačítka v `#hand`, kreslí je `handMv`.
 - Režim noc: `NC`, `GEAR`, `night()`, `fight()`. Test síly v konzoli: `__zajc.sim(3000)`.
 

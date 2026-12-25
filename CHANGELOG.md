@@ -1,5 +1,10 @@
 # Změny
 
+## 1.0.1 (25. 12. 2026)
+- Krémová šipka na trávě vede od hráče na tahu k tomu, kdo hraje po něm (i k tobě a od tebe).
+- Červená šipka ukazuje, na koho míří ČUMÍ nebo ZÁDA, dokud se karta neprovede.
+- Nohy Čumila, Lišáka a Krále už neprochází kartami; vějíř s mnoha kartami se nepřekrývá špatně.
+
 ## 1.0 (25. 12. 2026)
 - Zahraná karta se rychle ukáže a pleskne na odhoz. Výběr pohybu z menu zmizel.
 - Variace KLIDNÉ PRVNÍ KOLO v pravidlech CZ i EN, na webu i ve hře.
