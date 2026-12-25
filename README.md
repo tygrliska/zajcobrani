@@ -20,7 +20,7 @@ Repo obsahuje webovou hru, pravidla, karty k tisku a simulátor.
 ## Rozhodnutí
 - PLNÁ TLAPKA: všichni mají 5 karet. První hráč má výhodu (v simulaci vyhrává 56 / 43 / 28 / 23 % při 2–5 hráčích).
 - Variace PLNÉ BĚHY (3+ hráči): začínající má 4 karty a zvolí směr.
-- Variace KLIDNÉ PRVNÍ KOLO: dokud každý nebyl na tahu, ČUMÍ a ZÁDA nic neudělají. V simulaci 4 hráčů klesne podíl her, kde má někdo po prvním kole MAX 2 a méně, z 52 % na 0,1 %. V aplikaci je zapnutá, dá se vypnout.
+- Variace KLIDNÉ PRVNÍ KOLO: dokud každý nebyl na tahu, ČUMÍ a ZÁDA nic neudělají. V simulaci 4 hráčů klesne podíl her, kde má někdo po prvním kole MAX 2 a méně, z 52 % na 0,1 %. V aplikaci je vypnutá, dá se zapnout v „Nová hra“.
 - Víc ČUMÍ za tah je povoleno, všechny na téhož hráče. ZÁDA je jen jedna.
 - Kdo přijde o poslední kartu kvůli ČUMÍ nebo ZÁDA, je vyřazen.
 - Směr se určuje pravou a levou rukou hráče čelem do kruhu, ne hodinovými ručičkami.

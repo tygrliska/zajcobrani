@@ -1,5 +1,8 @@
 # Změny
 
+## 1.0.3 (25. 12. 2026)
+- První kolo je normálně s útoky. KLIDNÉ PRVNÍ KOLO zůstává jako volitelná variace.
+
 ## 1.0.2 (25. 12. 2026)
 - Soupeři hrají pomaleji a jejich karta zůstane asi sekundu a půl zepředu na očích.
 - Pod jménem zajíce zůstává, co zahrál naposled a na koho (do jeho dalšího tahu).
