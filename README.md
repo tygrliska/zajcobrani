@@ -70,3 +70,7 @@ Vyřazení: MAX 0, nebo když ČUMÍ/ZÁDA vezme poslední kartu z ruky (funkce 
 ## V9 – Vnitroblok
 Scéna je dvůr mezi paneláky s pár jehličnany, ohněm a popelnicí. Každá z 32 karet má vlastní otisk líce i rubu z tiskové verze (`src/img/lice.webp`, `ruby.webp`, atlasy 8×4, skript `sim/atlas_otisku.py`). Pravidla počítají jen s druhem karty, vzhled drží `ids()`.
 Ovládání: vybrat kartu a ukázat na zajíce (klepnutím nebo tažením), ostatní karty klepnutím na odhoz nebo znovu na kartu. MAX KARET soupeřů ukazují karty před nimi, čárkované místo = karta, která chybí do MAX.
+
+## V10 – Tlapky a hody
+Bez pařezu a ohně, dvůr svítí jedna lampa. Karty drží tlapky: karta se zvedne, ukáže, napřáhne a hodí doprostřed (`hold`, `release`, `pull`).
+Klidné první kolo (výchozí zapnuto, `pc`): dokud každý nebyl jednou na tahu, nehraje se ČUMÍ ani ZÁDA. Simulace 4 hráčů: bez pravidla má po prvním kole někdo MAX 2 a méně v 52 % her, s pravidlem v 0,1 %. Volitelně nejvýš 2 ČUMÍ za tah (`c2`).
