@@ -1,5 +1,9 @@
 # Změny
 
+## 1.0.5 (25. 12. 2026)
+- Karty létají a plácají i v systému s omezenými animacemi (dřív se jen objevily na odhozu). Vypnout jdou v „Nová hra“ → Bez animací karet.
+- Krémová šipka nepřekrývá ukazovanou kartu.
+
 ## 1.0.4 (25. 12. 2026)
 - Plácnutí karty je vidět: nápřah, tvrdý dopad, prach, otřes hromádky a scény.
 
