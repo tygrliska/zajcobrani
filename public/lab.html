@@ -130,7 +130,7 @@ button.pri{background:var(--paper);color:var(--ink)}
 .log{max-height:72px;min-height:56px}
 @media(max-width:480px){.bar h1{font-size:16px;line-height:1}.bar h1 small{display:block;font-size:11px}.bar button{padding:4px 7px;font-size:13px;min-height:40px}.bar{gap:4px;padding:6px 8px}}
 </style>
-<div id="air" aria-hidden="true"><svg id="arms"></svg></div><svg id="aim" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff8a3d"/></marker></defs><path marker-end="url(#ah)"/></svg>
+<div id="air" aria-hidden="true"></div><svg id="aim" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ff8a3d"/></marker></defs><path marker-end="url(#ah)"/></svg>
 <main class="game">
 <section class="col">
   <div class="stage" id="stage">
@@ -164,7 +164,6 @@ button.pri{background:var(--paper);color:var(--ink)}
   <div class="dock">
     <div class="info" id="info"><div class="irow"><div class="me" id="me"></div><div class="turnb" id="turnb"></div></div><div class="lastc" id="lastc" hidden></div><div class="prompt" id="prompt" role="status"></div></div>
     <div class="hand" id="hand"></div>
-    <div class="paws" id="paws" aria-hidden="true"><svg viewBox="0 0 100 70"><path d="M2 72C0 50 6 34 20 28C24 12 40 10 44 24C52 12 68 16 66 32C78 26 90 38 82 50C78 60 70 66 60 72z"/><path d="M44 24C46 30 46 36 43 42M66 32C66 38 63 44 58 48"/></svg><svg viewBox="0 0 100 70"><path d="M2 72C0 50 6 34 20 28C24 12 40 10 44 24C52 12 68 16 66 32C78 26 90 38 82 50C78 60 70 66 60 72z"/><path d="M44 24C46 30 46 36 43 42M66 32C66 38 63 44 58 48"/></svg></div>
   </div>
   <aside class="log" id="log" aria-live="polite"><div id="lg"></div></aside>
 </section>
@@ -286,11 +285,7 @@ body.m-lab .bar h1 small{font:400 14px "Courier Prime",monospace;color:var(--acc
 .pass{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;text-align:center;background:#07161a;padding:24px}
 .pass[hidden]{display:none}.pass h2{font-size:34px;margin-bottom:8px}.pass p{margin:0 0 18px;color:var(--mut)}
 </style><style>
-/* V10 tlapky */
-#arms{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#arms path,#arms circle{fill:none;stroke-linecap:round}#arms .o{stroke:#14130f}#arms .i{stroke:#d9cba6}#arms circle.o{fill:#14130f;stroke:none}#arms circle.i{fill:#d9cba6;stroke:none}#arms .t{stroke:#14130f;stroke-width:2.5}
-.toes{position:absolute;left:50%;bottom:-16px;width:62px;height:36px;margin-left:-31px;display:none}.toes path{fill:#d9cba6;stroke:#14130f;stroke-width:3.5}.toes path+path{fill:none}.air.held .toes{display:block}
-.paws{display:none}.m-game .paws{display:block;position:relative;height:0;z-index:70;pointer-events:none}.paws svg{position:absolute;bottom:-6px;width:clamp(74px,20vw,104px);left:max(1%,calc(50% - 330px))}.paws svg+svg{left:auto;right:max(1%,calc(50% - 330px));transform:scaleX(-1)}
-.paws path{fill:#d9cba6;stroke:#14130f;stroke-width:3.5;stroke-linejoin:round}.paws path+path{fill:none}
+/* V10 pohyb karet */
 .m-game .hand .card.nope{filter:brightness(.6) saturate(.5)}
 /* V9 karty se hýbou */
 .forest .bin{position:absolute;left:69%;top:35%;width:clamp(20px,3.4vw,34px);aspect-ratio:3/4;background:repeating-linear-gradient(#7d8a8a 0 5px,#5c6a6b 5px 7px);border-radius:3px 3px 5px 5px;border-top:6px solid #9aa6a4}
@@ -298,7 +293,7 @@ body.m-lab .bar h1 small{font:400 14px "Courier Prime",monospace;color:var(--acc
 #aim path{fill:none;stroke:#ff8a3d;stroke-width:5;stroke-dasharray:2 11;stroke-linecap:round}#aim marker path{stroke:none;fill:#ff8a3d}
 .air{position:absolute;left:0;top:0;width:132px;height:184px;will-change:transform}
 .air .card{width:132px;height:184px;box-shadow:0 8px 14px rgba(0,0,0,.55)}.air .card .art{height:auto;flex:1}
-.air>.bk{position:absolute;inset:0;width:auto;height:auto;margin:0;border-width:3px;border-radius:12px;transform:none;box-shadow:0 8px 14px rgba(0,0,0,.55)}
+#air .air>.bk{position:absolute;inset:0;width:auto;height:auto;margin:0;border-width:3px;border-radius:12px;transform:none;box-shadow:0 8px 14px rgba(0,0,0,.55)}
 #played{top:8px;transform:translate(-50%,-8px)}#played.on{transform:translate(-50%,0)}#played .pt,#played .pr{display:block;width:max-content;max-width:min(330px,84vw);margin:5px auto 0;font-size:15px;line-height:1.25;padding:4px 10px}#played .pt:has(+.pr){display:none}
 span.art{display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}
 .av,.bv{display:block;background:currentColor;-webkit-mask:var(--at) var(--x) var(--y)/800% 400% no-repeat;mask:var(--at) var(--x) var(--y)/800% 400% no-repeat}
@@ -431,7 +426,7 @@ function ids(){if(!G||G.q)return;const H=[[G.deck,'d'],[G.disc,'o']];G.P.forEach
 // která karta toho druhu z ruky odejde: vybraná, jinak poslední
 const which=(p,c)=>{const h=G.id['h'+p]||[];return G.pid&&typ(G.pid)===c&&h.includes(G.pid)?G.pid:h.filter(x=>typ(x)===c).pop()};
 
-// ---------- tlapky a hody: karta je pořád v něčí tlapce, dokud ji nehodí doprostřed
+// ---------- pohyb karet: z ruky na odhoz, z balíčku do ruky
 const AIR=new Set(),RM0=matchMedia('(prefers-reduced-motion:reduce)').matches,AW=132,AH=184,TW=new Set();let HOLD=null,BUSY={},traf=0;
 const still=()=>!G||G.q||G.ff||RM0||document.hidden;
 const ctr=(r,o)=>({x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,...o});
@@ -441,51 +436,33 @@ function spot(k,id){const st=$('stage').getBoundingClientRect(),p=+k.slice(1);
   if(k==='d')return ctr($('deck').getBoundingClientRect());if(k==='o')return ctr($('disc').getBoundingClientRect());
   if(p===G.view)return{x:st.left+st.width/2,y:st.bottom-50,w:48};
   const e=$('s'+p),t=e&&e.querySelector('.tbl');return t?ctr(t.getBoundingClientRect(),{w:26}):{x:st.left+st.width/2,y:st.top+60,w:30}}
-const mid=()=>{const r=$('stage').getBoundingClientRect();return{x:r.left+r.width/2,y:r.top+Math.max(r.height*.5,200),w:112,rot:3}};
+// vysunutá karta: kousek z ruky směrem ke středu, dost velká na přečtení
+const lift=(p,a)=>{const r=$('stage').getBoundingClientRect(),o=spot('o');if(p===G.view)return{x:a.x+(o.x-a.x)*.12,y:Math.min(a.y-96,r.bottom-30),w:a.w*1.02,rot:0};const w=88;return{x:Math.max(r.left+w/2+6,Math.min(r.right-w/2-6,a.x+(o.x-a.x)*.2)),y:Math.max(r.top+w*.7+8,a.y-34),w,rot:0}};
 const tf=s=>`translate(${(s.x-AW/2).toFixed(1)}px,${(s.y-AH/2).toFixed(1)}px) perspective(700px) rotateX(${(s.tilt||0).toFixed(1)}deg) rotateZ(${(s.rot||0).toFixed(1)}deg) scale(${(s.w/AW).toFixed(3)})`;
 const mix=(a,b,u)=>({x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u,w:a.w+(b.w-a.w)*u,tilt:(a.tilt||0)+((b.tilt||0)-(a.tilt||0))*u,rot:(a.rot||0)+((b.rot||0)-(a.rot||0))*u});
 const eio=u=>u<.5?2*u*u:1-2*(1-u)*(1-u),eo=u=>1-(1-u)*(1-u),cl=(u,a,b)=>Math.max(0,Math.min(1,(u-a)/(b-a)));
-function shoulder(p){const r=$('stage').getBoundingClientRect();if(p===G.view){const h=$('hand').getBoundingClientRect();return{x:r.left+r.width/2+Math.min(150,r.width*.36),y:h.top+70,s:1.7}}
-  const o=G.pos[p]||{x:50,y:20},big=G.P[p].boss?1.25:1;return{x:r.left+o.x/100*r.width,y:r.top+o.y/100*r.height+16*big,s:big*Math.max(.8,Math.min(1.1,r.width/480))}}
-// paže: silný tah barvy zajíce s tuší kolem, na konci tlapka
-function arm(key,p,h){let g=$('arms').querySelector(`[data-k="${key}"]`);if(!h){if(g)g.remove();return}
-  if(!g){g=document.createElementNS('http://www.w3.org/2000/svg','g');g.dataset.k=key;g.innerHTML='<path class="o"/><path class="i"/><circle class="o"/><circle class="i"/><path class="t"/>';$('arms').append(g)}
-  const s=shoulder(p),k=s.s,dx=h.x-s.x,dy=h.y-s.y,L=Math.hypot(dx,dy)||1,b=Math.min(34,L*.16)*(dx<0?-1:1),d=`M${s.x} ${s.y}Q${(s.x+h.x)/2-dy/L*b} ${(s.y+h.y)/2+dx/L*b} ${h.x} ${h.y}`,e=g.children,R=11*k,ux=dx/L,uy=dy/L;
-  e[0].setAttribute('d',d);e[1].setAttribute('d',d);e[0].style.strokeWidth=15*k+5;e[1].style.strokeWidth=15*k;for(const c of[e[2],e[3]]){c.setAttribute('cx',h.x);c.setAttribute('cy',h.y)}e[2].setAttribute('r',R+2.5);e[3].setAttribute('r',R);
-  e[4].setAttribute('d',[-.42,0,.42].map(q=>`M${h.x+ux*R*.25-uy*R*q} ${h.y+uy*R*.25+ux*R*q}L${h.x+ux*R*.95-uy*R*q} ${h.y+uy*R*.95+ux*R*q}`).join(''))}
-const TOES='<svg class="toes" viewBox="0 0 60 34"><path d="M6 34V15a8 8 0 0 1 16 0v3a8 8 0 0 1 16-1a8 8 0 0 1 16 0V34z"/><path d="M22 17V32M38 17V32"/></svg>';
-function airEl(id,back){const e=document.createElement('div');e.className='air';e.innerHTML=(back?backH(id):`<div class="card pc"><h3>${DEF[typ(id)][0]}</h3>${art(id)}</div>`)+TOES;$('air').append(e);return e}
-// kde drží tlapka kartu: střed dolní hrany po natočení
-const grip=s=>{const a=(s.rot||0)*Math.PI/180,h=AH/2*s.w/AW*.9*Math.cos((s.tilt||0)*Math.PI/180);return{x:s.x-Math.sin(a)*h,y:s.y+Math.cos(a)*h}};
+function airEl(id,back){const e=document.createElement('div');e.className='air';e.innerHTML=back?backH(id):`<div class="card pc"><h3>${DEF[typ(id)][0]}</h3>${art(id)}</div>`;$('air').append(e);return e}
 function tick(t){traf=0;for(const w of[...TW]){if(w.g!==G){TW.delete(w);continue}const u=Math.max(0,Math.min(1,(t-w.t0)/w.dur));if(t<w.t0)continue;w.f(u);if(u>=1){TW.delete(w);w.done&&w.done()}}if(TW.size&&!traf)traf=requestAnimationFrame(tick)}
 function tween(dur,delay,f,done){TW.add({g:G,t0:performance.now()+delay,dur,f,done});if(!traf)traf=requestAnimationFrame(tick)}
 const TS=()=>Math.max(.55,Math.min(1.45,SPD()));
 function landed(id,g,el){if(el)el.remove();AIR.delete(id);if(g!==G||!G||G.q)return;table();handR();S3&&S3.sync()}
 const book=(p,ms)=>{const n=performance.now(),w=Math.max(0,(BUSY[p]||0)-n);BUSY[p]=n+w+ms;return w};
 const airWait=()=>still()?Promise.resolve():wt(Math.max(0,...Object.values(BUSY).map(t=>t-performance.now()))/SPD());
-// zvedne kartu z ruky doprostřed a drží ji, aby ji všichni viděli
-function hold(p,c){unhold();const id=which(p,c);if(!id)return;const a=spot('h'+p,id),el=airEl(id),b=mid();AIR.add(id);HOLD={id,el,p};el.classList.add('held');S3&&S3.anim(p,'reach');
-  const put=s=>{el.style.transform=tf(s);arm('hold',p,grip(s))};if(RM0)put(b);else{put(a);const h=HOLD;tween(520*TS(),0,u=>{if(HOLD===h)put({...mix(a,b,eio(u)),y:mix(a,b,eio(u)).y-Math.sin(u*Math.PI)*30})})}table();handR();S3&&S3.sync()}
-function unhold(){if(HOLD){HOLD.el.remove();AIR.delete(HOLD.id);arm('hold');HOLD=null}}
-function clearAir(){HOLD=null;AIR.clear();TW.clear();BUSY={};$('air').querySelectorAll('.air').forEach(e=>e.remove());$('arms').innerHTML=''}
-// k==='o': nápřah, hod s otočkami do středu, dopad, doklouznutí. Jinak kartu položí tlapkou.
+// karta se vysune z ruky, aby bylo vidět, kdo co hraje
+function hold(p,c){unhold();const id=which(p,c);if(!id)return;const a=spot('h'+p,id),el=airEl(id),b=lift(p,a);AIR.add(id);HOLD={id,el,p,s:b};S3&&S3.anim(p,'reach');
+  const put=s=>{el.style.transform=tf(s)};if(RM0)put(b);else{put(a);const h=HOLD;h.s=a;tween(480*TS(),0,u=>{if(HOLD===h){h.s=mix(a,b,eio(u));put(h.s)}})}table();handR();S3&&S3.sync()}
+function unhold(){if(HOLD){HOLD.el.remove();AIR.delete(HOLD.id);HOLD=null}}
+function clearAir(){HOLD=null;AIR.clear();TW.clear();BUSY={};$('air').innerHTML=''}
+// plynulý oblouk na místo a měkké položení
 function release(id,k,src,o={}){const h=HOLD&&HOLD.id===id?HOLD:null;if(h)HOLD=null;else unhold();const p=o.p==null?(h?h.p:G.view):o.p;
-  if(still()){if(h)h.el.remove();arm('hold');landed(id,G);return}
-  const g=G,el=h?h.el:airEl(id),a=h?mid():src,b=spot(k,id),s=shoulder(p),key='r'+id;AIR.add(id);el.classList.add('held');arm('hold');el.style.transform=tf(a);if(!h)el.style.visibility='hidden';
-  const thr=k==='o',dur=(thr?1300:750)*TS(),wait=book(p,dur*.8),dl=Math.max(wait,o.delay||0);let slap=false,let0=false;
-  if(!thr){tween(dur,dl,u=>{el.style.visibility='';const q=mix(a,b,eio(cl(u,0,.7)));el.style.transform=tf(q);if(u<.7)arm(key,p,grip(q));else{el.classList.remove('held');const r=mix(grip(b),s,eo(cl(u,.7,1)));arm(key,p,u<.98?r:null)}},()=>{arm(key);sfx('slap');landed(id,g,el)});return}
-  const dir=b.x>=s.x?1:-1,wk=p===G.view?.3:.62,back={...a,x:a.x+(s.x-a.x)*wk,y:a.y+(s.y-a.y)*wk-22,w:a.w*(p===G.view?.95:.72),rot:-34*dir},turns=360*dir*(a.w>90?1:2),L=Math.hypot(b.x-back.x,b.y-back.y),hi=Math.max(70,L*.38),ov={...b,x:b.x+(b.x-back.x)*.1+dir*10,y:b.y+(b.y-back.y)*.08};
-  tween(dur,dl,u=>{el.style.visibility='';let q;
-    if(u<.24){q=mix(a,back,eio(u/.24));arm(key,p,grip(q))}
-    else if(u<.72){if(!let0){let0=true;el.classList.remove('held');sfx('play');S3&&S3.anim(p,'throw')}const v=(u-.24)/.48,e=v*.75+v*v*.25;q=mix(back,ov,e);q.y-=Math.sin(v*Math.PI)*hi;q.w=(back.w+(b.w-back.w)*e)*(1+Math.sin(v*Math.PI)*.38);q.rot=back.rot+(ov.rot+turns-back.rot)*eo(v);
-      const gb=grip(back),f={x:gb.x+(b.x-gb.x)*.3,y:gb.y+(b.y-gb.y)*.3-20};arm(key,p,v<.3?mix(gb,f,eo(v/.3)):v<.85?mix(f,s,eio((v-.3)/.55)):null)}
-    else{if(!slap){slap=true;arm(key);sfx('slap');S3&&S3.puff()}const v=(u-.72)/.28;q=mix(ov,b,eo(v));q.y-=Math.abs(Math.sin(v*Math.PI*2))*(1-v)*12}
-    el.style.transform=tf(q)},()=>{arm(key);landed(id,g,el)})}
-// tlapka sáhne pro kartu (do balíčku nebo k sousedovi) a přitáhne si ji
+  if(still()){if(h)h.el.remove();landed(id,G);return}
+  const g=G,el=h?h.el:airEl(id),a=h?h.s:src,b=spot(k,id),dur=1150*TS(),dl=Math.max(book(p,dur*.8),o.delay||0),hi=Math.max(34,Math.hypot(b.x-a.x,b.y-a.y)*.2),big=Math.max(a.w,b.w)*1.16;let done=false;AIR.add(id);el.style.transform=tf(a);if(!h)el.style.visibility='hidden';else sfx('play');
+  tween(dur,dl,u=>{if(!h&&el.style.visibility){el.style.visibility='';sfx('play')}const v=cl(u,0,.84),e=eio(v),q=mix(a,b,e);q.y-=Math.sin(e*Math.PI)*hi;q.w=q.w+(big-q.w)*Math.sin(v*Math.PI);q.tilt=(b.tilt||0)*cl(v,.55,1);q.rot=(a.rot||0)+((b.rot||0)-(a.rot||0))*cl(v,.35,1);
+    if(u>=.84){if(!done){done=true;sfx('slap');S3&&S3.puff()}q.w*=1+.05*Math.sin(cl(u,.84,1)*Math.PI)}el.style.transform=tf(q)},()=>landed(id,g,el))}
+// karta se posune z balíčku (nebo od souseda) před hráče, který ji bere
 function pull(id,a,p,o={}){AIR.add(id);if(p===G.view)handR();table();if(still()){landed(id,G);return}
-  const g=G,b=spot('h'+p,id),el=airEl(id,o.back),s=shoulder(p),key='p'+id,dur=(o.dur||1000)*TS(),dl=book(p,dur*.72);el.style.visibility='hidden';let got=false;
-  tween(dur,dl,u=>{if(u<.36){arm(key,p,mix(s,grip(a),eio(u/.36)));if(o.show){el.style.visibility='';el.style.transform=tf(a)}return}
-    if(!got){got=true;el.style.visibility='';el.classList.add('held');sfx('play')}const v=(u-.36)/.64,q=mix(a,b,eio(v));q.y-=Math.sin(v*Math.PI)*46;q.w*=1+Math.sin(v*Math.PI)*.45;q.rot+=Math.sin(v*Math.PI)*(b.x>a.x?14:-14);el.style.transform=tf(q);arm(key,p,v<.95?grip(q):null)},()=>{arm(key);landed(id,g,el)})}
+  const g=G,b=spot('h'+p,id),el=airEl(id,o.back),dur=(o.dur||1000)*TS(),dl=book(p,dur*.72);let got=false;el.style.transform=tf(a);if(!o.show)el.style.visibility='hidden';
+  tween(dur,dl,u=>{if(!got){got=true;el.style.visibility='';sfx('play')}const e=eio(u),q=mix(a,b,e);q.y-=Math.sin(e*Math.PI)*40;q.w*=1+Math.sin(u*Math.PI)*.4;el.style.transform=tf(q)},()=>landed(id,g,el))}
 function airDraw(p){const h=G.id['h'+p],id=h[h.length-1];pull(id,spot('d'),p,{back:true})}
 
 // ---------- míření: vyber kartu, ukaž na zajíce
@@ -575,7 +552,7 @@ const S3=(()=>{
   dk=mkp(-1.35);dc=mkp(.45);hm=mkp(2.3);hm.rotation.z=-.08;hm.visible=false;for(const o of[dk,dc,hm]){o.userData.m.material[4].transparent=true;o.userData.m.material[4].alphaTest=.5}
   PLG=new T.PlaneGeometry(CARD[0],CARD[1]);dc.userData.m.visible=false;
   for(let i=0;i<9;i++){const m=new T.Mesh(PLG,new T.MeshBasicMaterial({color:0xfff3dc,alphaTest:.5}));m.visible=false;dcs.push(m);dc.add(m)}
-  RG=new T.PlaneGeometry(1,1.4);RG.translate(0,.7,0);TEX.paw=mk(96,72,x=>{x.fillStyle='#14130f';x.beginPath();x.ellipse(48,40,42,30,0,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.ellipse(48,40,36,24,0,0,7);x.fill();x.strokeStyle='#14130f';x.lineWidth=6;x.beginPath();for(const a of[34,62]){x.moveTo(a,17);x.lineTo(a,38)}x.stroke()});GH=mk(128,180,(x,w,h)=>{x.strokeStyle='#f4ead0';x.lineWidth=8;x.setLineDash([22,16]);rr(x,8,8,w-16,h-16,14);x.stroke()});
+  RG=new T.PlaneGeometry(1,1.4);RG.translate(0,.7,0);
   puffs=new T.Points(new T.BufferGeometry(),new T.PointsMaterial({size:2.4,sizeAttenuation:false,color:0xd9c39a,transparent:true,fog:false}));puffs.geometry.setAttribute('position',new T.BufferAttribute(new Float32Array(54),3));puffs.frustumCulled=false;puffs.visible=false;sc.add(puffs);
   // závěrečný průchod: rastr + méně tmavých odstínů, světlé zůstávají jemné (karty jsou čitelné)
   psc=new T.Scene();pcam=new T.OrthographicCamera(-1,1,1,-1,0,1);
@@ -608,7 +585,7 @@ const S3=(()=>{
    const eyes=spr(ek,w,h,0x14130f,.5);eyes.material.rotation=rot;eyes.material.fog=false;eyes.position.z=.05;g.add(eyes);
    const tree=spr('strom',1.3,1.82,0x9fe3b0,0);tree.position.set(1.1,.3,.2);g.add(tree);
    const sh=new T.Group(),sm=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:TEX[art],color:0x000000,transparent:true,opacity:.55,depthWrite:false,alphaTest:.3}));sm.geometry.translate(0,.37,0);sm.rotation.x=-Math.PI/2;sh.add(sm);
-   const row=new T.Group();sc.add(row);const pw=[0,1].map(()=>{const q=spr('paw',.62,.46,0xffffff,.5);row.add(q);return q});sc.add(g);sc.add(sh);rb[i]={i,row,pw,cs:[],bs,foot:art==='kral'?.065:.12,f,h,w,g,halo,body,eyes,tree,sh,sm,x:0,z:0,L:1,fade:G.P[i].alive?1:0,bl:rn()*5,el:$('s'+i)}}
+   const row=new T.Group();sc.add(row);sc.add(g);sc.add(sh);rb[i]={i,row,cs:[],bs,foot:art==='kral'?.065:.12,f,h,w,g,halo,body,eyes,tree,sh,sm,x:0,z:0,L:1,fade:G.P[i].alive?1:0,bl:rn()*5,el:$('s'+i)}}
   resize();sync()}
 
  function sync(){if(!ready||!G||!G.P)return;
@@ -622,7 +599,7 @@ const S3=(()=>{
     const q0=k-(n-1)/2,hn=a.filter(z=>z[1]!=='f').length,qh=k-(hn-1)/2;
     if(t==='f'){m.scale.setScalar(1.25);const sx=r.side?1:-Math.sign(r.x);m.position.set(sx*(r.side?2.3:1.75),.05,1.05);m.rotation.set(-1.05,0,.08);return}
     const fs=Math.min(.4,1.8/Math.max(1,hn));m.scale.setScalar(.86);m.position.set(qh*fs,.12-qh*qh*.03,.62+.06*k);m.rotation.set(-.3,0,-qh*Math.min(.15,.6/hn))});
-   const hn=a.filter(z=>z[1]!=='f').length,sp=Math.min(.4,1.8/Math.max(1,hn))*(hn-1)/2;r.pw.forEach((q,j)=>{q.visible=hn>0;q.position.set((j?1:-1)*(sp*.6+.2),.12,.62+.06*hn+.1)});r.a=a.map(x=>x[0])});
+   r.a=a.map(x=>x[0])});
   $('l3a').textContent='balíček\n'+G.deck.length;$('l3b').textContent='odhoz\n'+G.disc.length}
  // kde na obrazovce leží karta (pro letící karty)
  function spot(k,id){if(!ready||!G)return null;const p=+k.slice(1),at=(x,y,z,w,tilt)=>{const a=pr(x-w/2,y,z),b=pr(x+w/2,y,z);return{x:(a[0]+b[0])/2,y:a[1],w:b[0]-a[0],tilt}},TY=CARD[1]/2*Math.cos(1.05)+.05,DZ=CARD[1]/2*Math.sin(1.05);
@@ -649,14 +626,14 @@ const S3=(()=>{
   if(pf>0){const u=1-pf,P=puffs.geometry.attributes.position;for(let i=0;i<18;i++){const a=i/18*6.283,q=.7+u*(.7+(i%3)*.25);P.setXYZ(i,dc.position.x+Math.cos(a)*q*1.2,.15+u*(.5+(i%4)*.16),TZ+Math.sin(a)*q)}P.needsUpdate=true;puffs.material.opacity=1-u;pf=Math.max(0,pf-dt*2.6)}puffs.visible=pf>0;
   spy.forEach(s=>{const q=(time+s.userData.p)%s.userData.q;s.visible=q>1.6&&!(q>3&&q<3.13)});
   rb.forEach(r=>{if(!r||!G)return;const a=anims[r.i],P=G.P[r.i],cur=G.cur===r.i&&P.alive;let dx=0,dy=0,dz=0,k=1,st=0;
-   if(a){a.t+=dt;const u=a.t/(a.c==='stare'?1.4:a.c==='throw'?.7:.6);if(u>=1)delete anims[r.i];else{if(a.c==='shake')dx=Math.sin(u*30)*.22*(1-u);if(a.c==='throw'){const e=Math.sin(Math.min(1,u*1.6)*Math.PI);dx=-r.x*.16*e;dz=.75*e;dy=.35*e}if(a.c==='reach')dy=.35*Math.sin(u*Math.PI);if(a.c==='hop')dy=Math.sin(u*Math.PI)*1.1;if(a.c==='stare'){st=Math.sin(u*Math.PI);k=1+.25*st}}}
+   if(a){a.t+=dt;const u=a.t/(a.c==='stare'?1.4:a.c==='throw'?.7:.6);if(u>=1)delete anims[r.i];else{if(a.c==='shake')dx=Math.sin(u*30)*.22*(1-u);if(a.c==='reach')dy=.35*Math.sin(u*Math.PI);if(a.c==='hop')dy=Math.sin(u*Math.PI)*1.1;if(a.c==='stare'){st=Math.sin(u*Math.PI);k=1+.25*st}}}
    if(cur&&!RM)dy+=Math.abs(Math.sin(time*3.4))*.12;
    r.fade+=((P.alive?1:0)-r.fade)*Math.min(1,dt*1.6);
    const L=Math.min(1.05,r.L*fl*(cur?1.25:.86))*r.fade,c=r.body.material.color;c.setRGB(.03+.97*L,.05+.84*L,.06+.60*L);
    const bh=r.h*k,by=bh*(.5-r.foot);r.g.position.set(r.x+dx,dy,r.z+dz);r.row.position.set(r.x+dx,.04+dy,r.z+dz);
    for(const s of[r.body,r.eyes]){s.scale.set(r.w*k,bh,1);s.position.y=by}
    const tg=G.tg&&G.tg.includes(r.i),hv=tg&&G.ho===r.i;r.halo.visible=cur||tg;if(tg)r.halo.material.color.setRGB(1,hv?.75:.42,hv?.3:.1);else r.halo.material.color.setRGB(1,.48,.13);
-   r.cs.forEach(m=>{const v=Math.min(1,.5+.55*L);m.material.color.setRGB(v,v*.95,v*.84);m.material.opacity=m.userData.g?.45:1});r.pw.forEach(q=>q.material.color.copy(c));r.halo.scale.set(r.w*k*(tg?1.14+(hv?.1:.04*Math.sin(time*6)):1.1),bh*(hv?1.12:1.06),1);r.halo.position.y=by;
+   r.cs.forEach(m=>{const v=Math.min(1,.5+.55*L);m.material.color.setRGB(v,v*.95,v*.84);m.material.opacity=m.userData.g?.45:1});r.halo.scale.set(r.w*k*(tg?1.14+(hv?.1:.04*Math.sin(time*6)):1.1),bh*(hv?1.12:1.06),1);r.halo.position.y=by;
    const bq=(time+r.bl)%4.6,blink=bq<.13;r.eyes.visible=!blink;
    if(st>.05)r.eyes.material.color.setRGB(1,.25+.3*st,.05);else if(r.fade<.5)r.eyes.material.color.setRGB(.95,.75,.35);else r.eyes.material.color.setRGB(.05,.04,.03);
    const sl=.62;r.sm.scale.set(r.w*1.05,r.h*sl,1);r.sm.material.opacity=.6*r.fade;
@@ -724,7 +701,7 @@ function showPlay(p,c,verb=' zahrál',tgt=''){if(G.q||G.ff)return Promise.resolv
   G.P[p].last=verb===' zahrál'?DEF[c][0]:'uskočil (ŤAPŤAP)';
   e.innerHTML=`<div class="pw">${who}</div>${tgt?`<div class="pt">${tgt}</div>`:''}`;e.classList.add('on');hold(p,c);
   $('lastc').textContent=`${who}: ${DEF[c][0]}${tgt?' '+tgt.replace(/<[^>]*>/g,''):''}`;clearTimeout(pt);pt=setTimeout(()=>e.classList.remove('on'),(G.P[p].human?1500:2600)*SPD());
-  return wt(G.P[p].human?500:2000)}
+  return wt(G.P[p].human?430:1500)}
 function showResult(t,ms=1700){if(G.q||G.ff)return Promise.resolve();const e=$('played');let r=e.querySelector('.pr');if(!r){r=document.createElement('div');r.className='pr';e.append(r)}r.textContent=t;e.classList.add('on');clearTimeout(pt);pt=setTimeout(()=>e.classList.remove('on'),(ms+900)*SPD());return wt(ms)}
 function descPlay(p,c){const q=c==='PRAVA'?nxt(p,1):c==='LEVA'?nxt(p,-1):nxt(p),Z=Y(q);
   if(c==='PRAVA')return `Hra pokračuje DOPRAVA · další hraje ${Y(q)?'ty':nm(q)}`;
@@ -917,7 +894,7 @@ function table(){if(!G||G.q)return;for(let i=0;i<G.n;i++){const e=$('s'+i),tb=e&
   $('disc').innerHTML=t?`<div class="card mini" aria-hidden="true"><h3>${DEF[typ(t)][0]}</h3>${art(t)}</div><b>odhoz ${G.disc.length}</b>`:`<div class="empty"></div><b>odhoz ${G.disc.length}</b>`}
 function handR(){if(!G||G.q||DN)return;const V=G.view,vp=G.P[V],w=G.w,show=vp.human&&(G.H<2||G.act===V),can=!!(w&&w.cards),h=G.id['h'+V]||[];
   const ord=vp.hand.map((c,i)=>i).sort((a,b)=>ORD.indexOf(vp.hand[a])-ORD.indexOf(vp.hand[b])),gh=MODE==='game'&&vp.alive?Math.max(0,vp.max-vp.hand.length-(vp.domu?1:0)):0;
-  $('hand').innerHTML=show?ord.map(i=>card(vp.hand[i],i,can,h[i])).join('')+'<span class="card gh" aria-hidden="true"></span>'.repeat(gh):'';$('paws').hidden=!(show&&vp.alive&&vp.hand.length);if(show)G.seen=new Set(h.filter(x=>!AIR.has(x)));fanHand()}
+  $('hand').innerHTML=show?ord.map(i=>card(vp.hand[i],i,can,h[i])).join('')+'<span class="card gh" aria-hidden="true"></span>'.repeat(gh):'';if(show)G.seen=new Set(h.filter(x=>!AIR.has(x)));fanHand()}
 function render(msg,opts){if(!G||G.q)return;ids();const cur=G.cur,V=G.view,vp=G.P[V],w=G.w;
   for(let i=0;i<G.n;i++){const P=G.P[i],e=$('s'+i);if(!e)continue;e.classList.toggle('cur',i===cur);e.classList.toggle('out',!P.alive);
     e.querySelector('.rb').innerHTML=ic(P.boss||'cumi','fig'+(P.boss?' boss':''))+(P.tree?ic('strom','tr'):'');
