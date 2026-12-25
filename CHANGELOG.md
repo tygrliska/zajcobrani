@@ -1,5 +1,8 @@
 # Změny
 
+## 1.0.4 (25. 12. 2026)
+- Plácnutí karty je vidět: nápřah, tvrdý dopad, prach, otřes hromádky a scény.
+
 ## 1.0.3 (25. 12. 2026)
 - První kolo je normálně s útoky. KLIDNÉ PRVNÍ KOLO zůstává jako volitelná variace.
 
