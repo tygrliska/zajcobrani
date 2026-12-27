@@ -1,9 +1,9 @@
-# Zajcobraní 1.2
+# Zajcobraní 1.2.1
 
 Karetní hra o tom, kdo se schová, uskočí a zasadí tvrdé pohledy. Autor: Tygr Liška. Pro 2 a více hráčů, sada 32 karet.
 Repo obsahuje webovou hru, pravidla, karty k tisku a simulátor.
 
-## Co je ve verzi 1.2
+## Co je ve verzi 1.2.1
 | Část | Kde |
 |---|---|
 | Hra (3D, 2–5 hráčů, hotseat, režim Jedna noc) | `public/index.html` |

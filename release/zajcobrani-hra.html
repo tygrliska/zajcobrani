@@ -36,7 +36,7 @@ button.pri{background:var(--paper);color:var(--ink)}
 @media(max-width:1000px){#bLog{display:block}}
 @media(max-width:480px){.bar{gap:6px;padding:8px 10px}.bar h1{font-size:19px}.bar button{padding:6px 9px;font-size:14px}}
 </style>
-<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> 1.2</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bDisc" aria-expanded="false">Odhoz</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
+<header class="bar"><h1>Zajcobraní<small class="lab"> laboratoř 2D</small><small> 1.2.1</small></h1><button id="bSnd" aria-pressed="true">Zvuk</button><button id="bDisc" aria-expanded="false">Odhoz</button><button id="bLog" aria-expanded="false">Deník</button><button id="bMenu">Nová hra</button></header>
 <div class="pass" id="pass" hidden><div><h2 id="passN"></h2><p>Předej zařízení tomuto hráči a klepni.</p><button class="pri" id="passB">Jsem to já</button></div></div>
 
 <style>
@@ -209,6 +209,7 @@ input[type=number]{width:74px}
     <li>Všichni včetně začínajícího mají PLNOU TLAPKU (5 karet), začíná se doprava. <b>Variace PLNÉ BĚHY</b> (3 a více hráčů): začínající dostane jen 4 karty (4 prsty na zadní tlapce) a zvolí směr hry. <b>Variace KLIDNÉ PRVNÍ KOLO:</b> dokud každý nebyl jednou na tahu, ČUMÍ a ZÁDA nic neudělají.</li>
     <li>Cíl ČUMÍ nebo ZÁDA zvolíš kliknutím na jmenovku zajíce, nebo tlačítkem v liště.</li>
   </ol></div>
+  <label class="tgl"><input type="checkbox" id="ot" role="switch"><span><b>Otevřené karty</b> Co ČUMÍ pošle do odhozu, zůstane lícem nahoru až do konce hry. Platí pro Jednu noc i pro jednu partii.</span></label>
   <div class="nbox"><i class="ic" style="--m:var(--i-kral)"></i><div><h3>Jedna noc na sídlišti</h3><p>Pro jednoho. Tři dvory, tři soupeři, každý porušuje jedno pravidlo. Ztracené prsty si neseš dál.</p><button class="pri" id="bNight">Vyrazit do noci</button><span id="nst"></span></div></div>
   <h3>Jedna partie</h3>
   <div class="opts">
@@ -219,7 +220,6 @@ input[type=number]{width:74px}
     <label>Tempo <select id="spd"><option value="vslow">Velmi pomalu</option><option value="slow">Pomalu</option><option value="norm" selected>Normálně</option><option value="fast">Rychle</option><option value="step">Po krocích (klepni Dál)</option></select></label>
     <label><input type="checkbox" id="hc"> Variace PLNÉ BĚHY (3 a více hráčů): začínající má jen 4 karty a zvolí směr hry</label>
     <label><input type="checkbox" id="pc"> Variace KLIDNÉ PRVNÍ KOLO: dokud každý nebyl jednou na tahu, ČUMÍ a ZÁDA nic neudělají</label>
-    <label><input type="checkbox" id="ot"> Variace OTEVŘENÉ KARTY: co ČUMÍ pošle do odhozu, otočí se a zůstane lícem nahoru (nejlépe od 3 hráčů)</label>
     <label><input type="checkbox" id="c2"> Nejvýš 2 ČUMÍ za tah</label>
     <label><input type="checkbox" id="na"> Bez animací karet</label>
     <label class="lab"><input type="checkbox" id="oc"> Zkouška pravidla: jen 1 ČUMÍ za tah</label>
@@ -326,7 +326,7 @@ span.art{display:flex;align-items:center;justify-content:center;min-height:0;ove
 .m-game .hand .card .art{height:126px}
 .bk,.m-game .bk{display:flex;align-items:center;justify-content:center;width:26px;height:37px;margin-left:-9px;border:1.5px solid #14130f;border-radius:4px;background:#f1e6ca;color:#14130f;box-shadow:0 2px 0 rgba(0,0,0,.5);transform:rotate(var(--r,0deg));box-sizing:border-box}
 .bk:first-child{margin-left:0}.bk.gh,.m-game .bk.gh{background:none;border:1.5px dashed rgba(241,230,202,.5);box-shadow:none}
-.bk.up .art{width:100%;height:100%}.m-game .bk.up,.bk.up{background:#ff9a3d}.hand .card.open,.m-game .hand .card.open,.air .card.open{background:#ff9a3d}.bk.up .ic{width:100%;height:100%}
+.bk.up .art{width:100%;height:100%}.m-game .bk.up.open,.bk.up.open{background:#ff9a3d}.hand .card.open,.m-game .hand .card.open,.air .card.open,.card.mini.open,.m-game .card.mini.open{background:#ff9a3d}.bk.up .ic{width:100%;height:100%}
 .minis{display:inline-flex;vertical-align:middle;margin-left:6px}
 .pile .cb .bk{position:absolute;inset:0;width:auto;height:auto;margin:0;transform:none}
 .stage.gl .tbl{display:none}
@@ -389,6 +389,7 @@ body.m-game .bar button{border-color:#5d5747;border-width:1.5px}
 .m-game .stage.alarm::after{box-shadow:inset 0 0 70px 6px rgba(229,56,44,.6)}
 .m-game .dkbtn{width:clamp(56px,15vw,84px);height:clamp(66px,17vw,100px);transform:translate(-50%,-50%);border-radius:8px}
 @media(max-width:600px){.m-game .plate{font-size:13px}.paw svg{width:32px;height:26px}.bk{width:15px;height:21px;margin-left:-9px}.tbl{gap:4px;min-height:24px}.laid{width:32px}}
+.tgl{display:flex;align-items:center;gap:12px;margin:10px 0;cursor:pointer;line-height:1.3}.tgl b{display:block}.tgl input{appearance:none;-webkit-appearance:none;flex:none;width:48px;height:28px;margin:0;border-radius:14px;background:#6b665c;position:relative;cursor:pointer;transition:background .2s}.tgl input::after{content:'';position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}.tgl input:checked{background:#ff9a3d}.tgl input:checked::after{left:23px}.tgl input:focus-visible{outline:3px solid #ff8a3d;outline-offset:2px}
 </style>
 <script>console.warn( 'Scripts "build/three.js" and "build/three.min.js" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation' );
 /**
@@ -639,7 +640,7 @@ const S3=(()=>{
   rb.forEach(r=>{if(!r)return;const t=G.P[r.i].tree;if(t&&!r.tree.visible)r.tr=0;r.tree.visible=t});
   const hl=(G.id['l'+G.view]||[])[0];hm.visible=!!hl&&!AIR.has(hl);if(hl){hm.userData.m.material[4].map=face(hl);hm.userData.m.material[4].needsUpdate=true}
   const D=G.id.d||[],dl=Math.max(1,Math.ceil(D.length/3));dk.visible=D.length>0;dk.userData.m.scale.z=dl;dk.userData.m.position.z=.022*dl;if(D.length){const mt=dk.userData.m.material[4];mt.map=isUp(D[D.length-1])?open(D[D.length-1]):back(G.bm[D[D.length-1]]||0);mt.needsUpdate=true}
-  const O=(G.id.o||[]).filter(x=>!AIR.has(x)).slice(-9);dcs.forEach((m,i)=>{const id=O[i];m.visible=!!id;if(!id)return;const q=hsh(id);m.material.map=isUp(id)?back(G.bm[id]||0):face(id);m.material.needsUpdate=true;const o=off(id);m.rotation.z=o[2];m.position.set(o[0],CARD[1]/2+o[1],.012*i+.02)});
+  const O=(G.id.o||[]).filter(x=>!AIR.has(x)).slice(-9);dcs.forEach((m,i)=>{const id=O[i];m.visible=!!id;if(!id)return;const q=hsh(id);m.material.map=isUp(id)?open(id):face(id);m.material.needsUpdate=true;const o=off(id);m.rotation.z=o[2];m.position.set(o[0],CARD[1]/2+o[1],.012*i+.02)});
   rb.forEach(r=>{if(!r)return;const a=slots(r.i),n=a.length,st=Math.min(.62,2.35/Math.max(1,n)),ears=G.nt&&G.nt.ears&&r.i===G.nt.b;
    while(r.cs.length<n){const m=new T.Mesh(RG,new T.MeshBasicMaterial({alphaTest:.4,transparent:true}));r.row.add(m);r.cs.push(m)}
    r.cs.forEach((m,k)=>{m.visible=k<n;if(k>=n)return;const[id,t]=a[k],g=t==='g'||AIR.has(id),q=id?hsh(id)-.5:0;m.material.map=g?GH:isUp(id)?open(id):t==='f'||ears?small(id):back(G.bm[id]||0);m.material.needsUpdate=true;m.userData.g=g;
@@ -942,7 +943,7 @@ function seats(){const n=G.n,v=G.view;let h='';G.pos=[];G.pos[v]={x:50,y:94};
 function newG(n,H,q,nt){const deck=[],cnt=nt?nt.cnt:counts;ORD.forEach(k=>{for(let i=0;i<(cnt[k]||0);i++)deck.push(k)});
   const names=Array.from({length:n},(_,i)=>nt&&i>0?nt.who[i]:(H===1||nt)&&i===0?'Ty':i<H?`Hráč ${i+1}`:RAB[i-(H===1?1:H)]);
   if(!q)clearAir();
-  G={id:{},open:!nt&&$('ot').checked,up:new Set(),nid:{},bm:{},perm:shuffle(Array.from({length:32},(_,i)=>i)),deal:true,lock:-1,tg:[],ho:-1,pid:null,n,H,nt,cnt,ff:false,q:!!q,md:!q&&$('md').checked,view:0,act:-1,w:null,dir:1,deck:shuffle(deck),disc:[],log:[],last:null,cur:-1,pos:[],P:names.map((name,i)=>({name,human:i<H,max:5,hand:[],domu:false,tree:false,alive:true}))};
+  G={id:{},open:$('ot').checked,up:new Set(),nid:{},bm:{},perm:shuffle(Array.from({length:32},(_,i)=>i)),deal:true,lock:-1,tg:[],ho:-1,pid:null,n,H,nt,cnt,ff:false,q:!!q,md:!q&&$('md').checked,view:0,act:-1,w:null,dir:1,deck:shuffle(deck),disc:[],log:[],last:null,cur:-1,pos:[],P:names.map((name,i)=>({name,human:i<H,max:5,hand:[],domu:false,tree:false,alive:true}))};
   if(nt){G.P[0].max=nt.max;G.P[nt.b].max=nt.bmax;G.P[nt.b].boss=nt.art;G.P[nt.h].max=nt.hmax;
     nt.pack.forEach(c=>{const i=G.deck.indexOf(c);if(i>=0&&G.P[0].hand.length<nt.max)G.P[0].hand.push(...G.deck.splice(i,1))});
     G.P.forEach((P,i)=>{while(P.hand.length<P.max)draw(i)})}
@@ -1029,9 +1030,9 @@ const card=(c,i,can,id)=>`<button class="card${can?' can':''}${can&&i===selC?' s
 const slots=i=>{const P=G.P[i];if(!P.alive)return[];const h=(G.id['h'+i]||[]).slice().sort((a,b)=>isUp(a)-isUp(b)).map(x=>[x,'b']),g=Math.max(0,P.max-P.hand.length-(P.domu?1:0));for(let k=0;k<g;k++)h.push([null,'g']);if(P.domu)h.push([G.id['l'+i][0],'f']);return h};
 const topD=()=>(G.id.o||[]).filter(x=>!AIR.has(x)).pop();
 function table(){if(!G||G.q)return;for(let i=0;i<G.n;i++){const e=$('s'+i),tb=e&&e.querySelector('.tbl');if(!tb)continue;const a=slots(i),m=(a.length-1)/2;
-    tb.innerHTML=`<div class="bks">${a.map(([x,t],k)=>{const st=`--r:${((k-m)*6).toFixed(1)}deg`;return t==='g'||AIR.has(x)?`<i class="bk gh" style="${st}"></i>`:t==='f'||isUp(x)||(G.nt&&G.nt.ears&&i===G.nt.b)?`<i class="bk up" style="${st}">${art(x)}</i>`:backH(x,st)}).join('')}</div>`}
-  const d=G.id.d||[],t=topD();$('deck').innerHTML=`<div class="cb">${!d.length?'':isUp(d[d.length-1])?`<i class="bk up">${art(d[d.length-1])}</i>`:backH(d[d.length-1])}</div><b>balíček ${G.deck.length}</b>`;
-  $('disc').innerHTML=t?`${isUp(t)?`<div class="cb">${backH(t)}</div>`:`<div class="card mini" aria-hidden="true"><h3>${DEF[typ(t)][0]}</h3>${art(t)}</div>`}<b>odhoz ${G.disc.length}</b>`:`<div class="empty"></div><b>odhoz ${G.disc.length}</b>`}
+    tb.innerHTML=`<div class="bks">${a.map(([x,t],k)=>{const st=`--r:${((k-m)*6).toFixed(1)}deg`;return t==='g'||AIR.has(x)?`<i class="bk gh" style="${st}"></i>`:t==='f'||isUp(x)||(G.nt&&G.nt.ears&&i===G.nt.b)?`<i class="bk up${isUp(x)?' open':''}" style="${st}">${art(x)}</i>`:backH(x,st)}).join('')}</div>`}
+  const d=G.id.d||[],t=topD();$('deck').innerHTML=`<div class="cb">${!d.length?'':isUp(d[d.length-1])?`<i class="bk up open">${art(d[d.length-1])}</i>`:backH(d[d.length-1])}</div><b>balíček ${G.deck.length}</b>`;
+  $('disc').innerHTML=t?`<div class="card mini${isUp(t)?' open':''}" aria-hidden="true"><h3>${DEF[typ(t)][0]}</h3>${art(t)}</div><b>odhoz ${G.disc.length}</b>`:`<div class="empty"></div><b>odhoz ${G.disc.length}</b>`}
 function handR(){if(!G||G.q||DN)return;const V=G.view,vp=G.P[V],w=G.w,show=vp.human&&(G.H<2||G.act===V),can=!!(w&&w.cards),h=G.id['h'+V]||[];
   const ord=vp.hand.map((c,i)=>i).sort((a,b)=>ORD.indexOf(vp.hand[a])-ORD.indexOf(vp.hand[b])),gh=MODE==='game'&&vp.alive?Math.max(0,vp.max-vp.hand.length-(vp.domu?1:0)):0;
   $('hand').innerHTML=show?ord.map(i=>card(vp.hand[i],i,can,h[i])).join('')+'<span class="card gh" aria-hidden="true"></span>'.repeat(gh):'';if(show)G.seen=new Set(h.filter(x=>!AIR.has(x)));fanHand()}
