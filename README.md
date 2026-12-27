@@ -1,9 +1,9 @@
-# Zajcobraní 1.1
+# Zajcobraní 1.2
 
 Karetní hra o tom, kdo se schová, uskočí a zasadí tvrdé pohledy. Autor: Tygr Liška. Pro 2 a více hráčů, sada 32 karet.
 Repo obsahuje webovou hru, pravidla, karty k tisku a simulátor.
 
-## Co je ve verzi 1.1
+## Co je ve verzi 1.2
 | Část | Kde |
 |---|---|
 | Hra (3D, 2–5 hráčů, hotseat, režim Jedna noc) | `public/index.html` |
@@ -21,6 +21,7 @@ Repo obsahuje webovou hru, pravidla, karty k tisku a simulátor.
 - PLNÁ TLAPKA: všichni mají 5 karet. První hráč má výhodu (v simulaci vyhrává 56 / 43 / 28 / 23 % při 2–5 hráčích).
 - Variace PLNÉ BĚHY (3+ hráči): začínající má 4 karty a zvolí směr.
 - Variace KLIDNÉ PRVNÍ KOLO: dokud každý nebyl na tahu, ČUMÍ a ZÁDA nic neudělají. V simulaci 4 hráčů klesne podíl her, kde má někdo po prvním kole MAX 2 a méně, z 52 % na 0,1 %. V aplikaci je vypnutá, dá se zapnout v „Nová hra“.
+- Variace OTEVŘENÉ KARTY (nejlépe od 3 hráčů, vypnutá): co ČUMÍ pošle do odhozu, se otočí a zůstane lícem nahoru. V simulaci 3000 her (bez využití informace hráči) je na konci otevřených 34–52 % karet v rukách u 3–5 hráčů, ve dvou 17 %. Zatím jen ve hře, ne v tištěných pravidlech.
 - Víc ČUMÍ za tah je povoleno, všechny na téhož hráče. ZÁDA je jen jedna.
 - Kdo přijde o poslední kartu kvůli ČUMÍ nebo ZÁDA, je vyřazen.
 - Směr se určuje pravou a levou rukou hráče čelem do kruhu, ne hodinovými ručičkami.

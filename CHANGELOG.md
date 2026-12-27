@@ -1,5 +1,8 @@
 # Změny
 
+## 1.2 (27. 12. 2026)
+- Nová variace OTEVŘENÉ KARTY (vypnutá, „Nová hra“): karta ČUMÍ, která zasáhla, i karta, kterou oběť odhodí, se otočí a zůstane lícem nahoru až do konce hry. Vidí ji všichni (oranžová). ZÁDA bere naslepo ze skrytých, nebo kteroukoli otevřenou. Neplatí v režimu Jedna noc.
+
 ## 1.1 (25. 12. 2026)
 - Zajíci hrají, co je na kartě: koukají, kam jde kolo, při ČUMÍ vyvalí oči na cíl, při ŤAPŤAP běhají a skáčou, při DOMŮ zalezou do domečku, STROM na ně spadne, při ZÁDA se otočí zády. Kresby jsou z karet.
 - Krémová šipka se u soupeře objeví až po dohraném tahu, takže se neplete s útokem.
